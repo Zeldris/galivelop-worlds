@@ -53,7 +53,8 @@ def load_cases(path: "str | Path") -> list[dict]:
         if (not isinstance(expected, list) or not expected
                 or not all(isinstance(t, str) and t.strip() for t in expected)):
             raise RagError(f"{where}: «esperados» tiene que ser una lista no vacía de textos")
-        if not isinstance(case.get("debe_pasar"), bool):
+        case = {**case, "debe_pasar": case.get("debe_pasar", False)}  # como WMF: si falta, false
+        if not isinstance(case["debe_pasar"], bool):
             raise RagError(f"{where}: «debe_pasar» tiene que ser true o false")
         region = case.get("region")
         if region is not None and not isinstance(region, str):

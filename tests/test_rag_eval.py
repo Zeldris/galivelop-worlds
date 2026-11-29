@@ -165,10 +165,16 @@ class LoadTest(unittest.TestCase):
         self.assertIn("malos.jsonl:2", str(cm.exception))
         self.assertIn("esperados", str(cm.exception))
 
+    def test_sin_debe_pasar_vale_false_como_wmf(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "c.jsonl"
+            f.write_text(json.dumps({"id": "a", "pregunta": "¿gato?", "esperados": ["Gato"]}) + "\n", encoding="utf-8")
+            self.assertIs(load_cases(f)[0]["debe_pasar"], False)
+
     def test_json_roto_y_debe_pasar_malo(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "c.jsonl"
-            for line, word in (("{no", "JSON"), ('{"id":"a","pregunta":"q","esperados":["t"]}', "debe_pasar")):
+            for line, word in (("{no", "JSON"), ('{"id":"a","pregunta":"q","esperados":["t"],"debe_pasar":"si"}', "debe_pasar")):
                 path.write_text(line + "\n", encoding="utf-8")
                 with self.subTest(word=word), self.assertRaises(RagError) as cm:
                     load_cases(path)

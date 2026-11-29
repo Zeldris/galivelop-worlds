@@ -36,7 +36,7 @@ Decisiones (Q-54 a Q-58, 2026-11-29, todas a):
 
 - `gworld/rag_eval.py` (nuevo):
   - `load_cases(path) -> list[dict]`: JSONL de WMF; campos obligatorios `id`, `pregunta`, `esperados` (lista no
-    vacía de texto) y `debe_pasar` (bool); opcionales `lang`, `pair_id`, `origen`, `causa` y `region`. Una línea
+    vacía de texto); opcionales `debe_pasar` (bool; si falta, `false`, como `ragEval.ts`), `lang`, `pair_id`, `origen`, `causa` y `region`. Una línea
     mala da `RagError` con el archivo y el número de línea.
   - `load_mapping(path) -> dict[str, list[tuple[str, tuple[str, ...]]]]`: JSON `{"<título de WMF>": [{"file": …,
     "headings": [...]}, ...]}`; las claves se comparan con `strip().lower()`, como WMF.
