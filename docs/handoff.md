@@ -11,7 +11,7 @@
 | **Rama** | `claude/rag-3` (desde `ccr-8aaeec3a-h97oxt`, sesión de la nube parada según la persona el 2026-11-28) |
 | **Fase / tarea** | RAG-5 paso 1 hecho (`gworld/rag_eval.py`, `tools/rag_eval.py`, `tools/rag_mapa.py`, tests con `Embedder` falso y fixtures propios; la salida pasa por `read_rag_eval` del GVE). Faltan el paso 2 (tabla revisada) y el 3 (línea base con `bge-m3`, de la persona). Antes: RAG-4 hecho y revisado; RAG-1 a RAG-3 hechos y revisados; 0.2.0 en `main` (PR #5). Presupuesto de compactaciones: 1 |
 | **Último punto estable** | Revisión de bloque de RAG-4 (`Findings: 1`, commit de esta fila); antes, RAG-4 (`e34184d`) |
-| **Siguiente paso** | Respuesta a Q-59 (cómo se revisa la propuesta de la tabla: 90 títulos, 7 seguros, 48 claros, 25 flojos; se rehace con `python3 -m tools.rag_mapa --out <archivo>`) y, con ella, `tools/rag_mapa_tarkor.json`. Pendiente de la persona: la pasada real con Ollama y `bge-m3` (`python3 -m tools.rag_eval`) |
+| **Siguiente paso** | Q-59: a. Un subagente revisa la propuesta y deja `tools/rag_mapa_tarkor.json` y `docs/tasks/RAG-5/revision-tabla.md` (dudosos y muestra para la persona). |
 | **Check** | `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `python3 .claude/gw/scripts/tests-after-main.py`, `python3 -m unittest discover -s tests -t .`, `python3 .claude/gw/scripts/ci-local.py --validate`: verde (los tests ya van en el check) |
 
 ## Para la próxima publicación

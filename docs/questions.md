@@ -527,7 +527,9 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 
 ## Q-59
 - Refs: RAG-5
-- Status: open
+- Status: answered
 - Asked: 2026-11-29
 - Question: ¿Cómo se revisa la propuesta de la tabla? Son 90 títulos: 7 seguros (encabezado igual), 48 con un candidato claro (≥ 30 puntos y el triple que el segundo) y 25 flojos (< 10 puntos). a) un subagente decide por el texto de cada fragmento y tú revisas los dudosos y una muestra; b) tú revisas los 83 no seguros; c) se aceptan los 7 seguros y los 48 claros, y los 25 flojos quedan sin pareja
 - Recommendation: a: un subagente sonnet compara el texto de cada fragmento de loreChunks.ts de WMF con el de sus candidatos del canon y deja cada título como pareja (una o varias ubicaciones), sin pareja (el canon no lo trae) o dudoso, con una línea de motivo. Tú revisas solo los dudosos y una muestra de 10 de los demás; lo que corrijas en la muestra dice si hay que mirar el resto
+- Answer: a
+- Answered: 2026-11-29
