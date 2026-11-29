@@ -17,7 +17,7 @@ los artefactos `gworld.*` se congelan por huella. Cada versión sale de `main` c
 | 0.0 | W0 Diseño | — | — (cerrada: D1-D13, ADR 0001-0006) |
 | 0.1 | W1 Paquete y canon | 0.0 | — |
 | 0.2 | W4 Mapas | 0.1 | — |
-| 0.3 | W2 Comprobador | 0.1 | Leer el GVE (privado, sin acceso aún) |
+| 0.3 | W2 Comprobador | 0.1 | Batería de contradicciones del GVE (`../galivelop-evaluator` no la tiene aún: `gve/narration.py` solo mide cobertura de entidades, D19) |
 | 0.4 | W3 RAG | 0.1 | Turno de embeddings de grun (D7); mientras, `Embedder` propio |
 | 0.5 | W5 Mundo vivo | 0.1, 0.2 | Fin de la congelación de WMF (hito 0.3 «Reino profundo») |
 | 1.0 | W6 Narrador | 0.3, 0.4, 0.5 | grun en R5 y WMF fuera de su congelación |
@@ -59,7 +59,7 @@ Lo decide: tests. Invariante: 3.
 
 Lo decide: el GVE. Invariantes: 6 y 7.
 
-- [ ] CHK-1 Leer el GVE y fijar el formato de su batería de contradicciones (pendiente de acceso).
+- [ ] CHK-1 Leer el GVE y fijar el formato de su batería de contradicciones (el GVE está en `../galivelop-evaluator`, pero aún no la tiene, Q-58).
 - [ ] CHK-2 Esquema `gworld.check/0` (`fact_id` y fuente `required` en cada contradicción).
 - [ ] CHK-3 Capa determinista: nombres, fechas y relaciones de las tablas del canon; veredictos `clear`,
   `conflict` y `unknown` con la cita.

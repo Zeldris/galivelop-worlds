@@ -482,35 +482,45 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 
 ## Q-54
 - Refs: RAG-5
-- Status: open
+- Status: answered
 - Asked: 2026-11-29
 - Question: ¿Qué cuenta como acierto, si solo 2 de los 22 títulos esperados de rag-casos.jsonl (6 de 81 en rag-casos-b) casan con un encabezado del canon de docs/rpgtarkor? WMF compara títulos de loreChunks.ts, otro corpus. a) tabla de correspondencia título → fact_ids del canon, guardada en el repo; b) indexar el corpus de loreChunks de WMF tal cual (compara 1:1 con WMF, pero no mide nuestro canon); c) casos nuevos escritos sobre el canon
 - Recommendation: a: una tabla título de WMF → ids de hecho del canon, guardada en el repo; un script propone las parejas por encabezado y texto, y la persona revisa las dudosas. Así se mide el canon que Tarkor consumirá en W6. Los casos sin pareja quedan fuera y se cuentan aparte
+- Answer: a
+- Answered: 2026-11-29
 
 ## Q-55
 - Refs: RAG-5
-- Status: open
+- Status: answered
 - Asked: 2026-11-29
 - Question: ¿Con qué forma sale la medida? a) JSON con la forma de rag-eval --json de WMF, para gve record; b) un formato propio gworld.rageval/0 con su esquema; c) solo el resumen por pantalla
 - Recommendation: a: la misma forma que rag-eval --json de WMF (config con topK, trozo y modelo; casos con pregunta, esperados, devueltos y puesto), para que gve record --work/--reserve la lea sin cambios. Cada devuelto lleva su encabezado como titulo y el fact_id como campo extra
+- Answer: a
+- Answered: 2026-11-29
 
 ## Q-56
 - Refs: RAG-5
-- Status: open
+- Status: answered
 - Asked: 2026-11-29
 - Question: ¿Qué umbral decide RAG-5, si el GVE no tiene umbral absoluto? a) línea base propia en la primera pasada real, luego la regla de compare del GVE, y todos los casos con debe_pasar en el top 4; b) no quedar por debajo de WMF con bge-m3 (0,815/0,665 en work, 0,875 en reserva); c) umbral fijo de recall@4 ≥ 0,9
 - Recommendation: a: con otro corpus, los números de WMF no son comparables. La primera pasada real con bge-m3 fija la línea base de gworld (recall@4 y MRR por lote, apuntada en el registro); desde ahí se aplica la regla de compare del GVE (no bajar MRR ni recall@4 en work, ni MRR en reserva). Sale con 1 si un caso con debe_pasar no queda en el top 4, como rag-eval. Los 0,815/0,665 de WMF se apuntan solo como referencia
+- Answer: a
+- Answered: 2026-11-29
 
 ## Q-57
 - Refs: RAG-5
-- Status: open
+- Status: answered
 - Asked: 2026-11-29
 - Question: ¿De dónde se leen los casos y qué corre en CI? a) en su sitio, en WMF (wmf_dir()); lotes work y reserva como WMF; en CI, Embedder falso; la pasada real, pendiente de la persona; b) copiar los casos al repo como fixture; c) solo la pasada real, sin tests
 - Recommendation: a: los casos se leen en su sitio, en la carpeta de WMF (wmf_dir(), como PCK-7, sin copiar contenido CC BY-NC-SA). work = rag-casos + rag-casos-b y reserva aparte, como WMF. En CI, tests con Embedder falso y un canon de prueba; la pasada real con Ollama y bge-m3 queda pendiente de la persona en su equipo
+- Answer: a
+- Answered: 2026-11-29
 
 ## Q-58
 - Refs: RAG-5
-- Status: open
+- Status: answered
 - Asked: 2026-11-29
 - Question: ¿Se corrige el plan, que da el GVE por «sin acceso»? a) sí, con el motivo real del bloqueo de CHK-1 (no hay batería de contradicciones); b) no, se deja para CHK-1
 - Recommendation: a: sí. Corregir el plan (el GVE está en ../galivelop-evaluator) y apuntar que no tiene batería de contradicciones (narration.py solo mide cobertura de entidades, D19): CHK-1 sigue bloqueado por ese motivo, no por falta de acceso
+- Answer: a
+- Answered: 2026-11-29
