@@ -48,3 +48,8 @@ las crea una vez; desde entonces son del proyecto.
   actual (Q-37, pedido al flujo).
 - 2026-11-27, W1: 137 llamadas, contexto medio 107k, techo 152k, 14,6 M de entrada (98 % caché); subagentes 0,74 M.
 - 2026-11-26, F0: 82 llamadas, contexto medio 118k, techo 151k, 9,7 M de entrada (98 % caché); subagentes 1,5 M.
+- Comparar una propuesta `.gw-new` con el archivo del proyecto (gw-update): `diff -w --ignore-blank-lines` o
+  `git diff --no-index --word-diff=porcelain`, nunca el diff entero; un `AGENTS.md` que solo cambia el reparto de
+  párrafos daba 134 líneas (~5,6k tokens, ~100k arrastrados en 0.10.0). Más de ~200 líneas, a un subagente.
+- Esperar el CI tras un aviso del gancho `Stop`: la orden en segundo plano de Q-35 (`until … ci-status.py; do sleep 60;
+  done` con `run_in_background`), no `send_later`; el gancho admite las dos.
