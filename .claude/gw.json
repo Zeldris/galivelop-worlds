@@ -1,6 +1,6 @@
 {
   "$schema": "gw/schema/gw.schema.json",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "schemaVersion": 2,
   "languages": {
     "code": "en",
@@ -300,7 +300,10 @@
   "scoutMaxAgeDays": 30,
   "relatedTests": {
     "fast": [
-      {"command": "python3 -m unittest discover -s tests -t .", "paths": "^(gworld|tests)/.*\\.(py|json)$|^pyproject\\.toml$"}
+      {
+        "command": "python3 -m unittest discover -s tests -t .",
+        "paths": "^(gworld|tests)/.*\\.(py|json)$|^pyproject\\.toml$"
+      }
     ],
     "slow": []
   },
@@ -311,12 +314,27 @@
   },
   "testMap": {
     "rules": [
-      {"paths": "^gworld/schemas/", "tests": ["tests/test_package.py", "tests/test_schemas_pack_canon.py", "tests/test_schema_map.py"]},
-      {"paths": "^gworld/(?!schemas/)(?P<name>.+)\\.py$", "tests": ["tests/test_package.py", "tests/test_{name:id}.py"]}
+      {
+        "paths": "^gworld/schemas/",
+        "tests": [
+          "tests/test_package.py",
+          "tests/test_schemas_pack_canon.py",
+          "tests/test_schema_map.py"
+        ]
+      },
+      {
+        "paths": "^gworld/(?!schemas/)(?P<name>.+)\\.py$",
+        "tests": [
+          "tests/test_package.py",
+          "tests/test_{name:id}.py"
+        ]
+      }
     ],
     "command": "python3 -m unittest {files}"
   },
-  "plan": ["docs/plan.md"],
+  "plan": [
+    "docs/plan.md"
+  ],
   "taskId": "[A-Z]{2,5}-\\d+",
   "subagentCap": 30,
   "subagentCapStep": 10,
