@@ -133,6 +133,17 @@ class EvaluateTest(unittest.TestCase):
         out = evaluate([case], mapping, facts, store, emb)
         self.assertEqual({d["titulo"] for d in out["casos"][0]["devueltos"]}, {"El Gato Dormilón", "Perro", "Sol", "Luna"})
 
+    def test_encabezado_igual_a_un_esperado_sin_pareja_no_lo_cuenta_el_gve(self):
+        facts = read_facts(FIX / "canon")
+        emb, store = WordEmbedder(), MemStore()
+        index(facts, store, emb)
+        mapping = {"perro": [("animales.md", ("Animales", "Gato"))]}
+        case = {"id": "p", "pregunta": "¿a qué ladra el perro?", "esperados": ["Perro"], "debe_pasar": False}
+        got = evaluate([case], mapping, facts, store, emb)["casos"][0]
+        by_title = next((i for i, d in enumerate(got["devueltos"], 1) if d["titulo"] in got["esperados"]), None)
+        self.assertEqual(by_title, got["puesto"])  # el GVE cuenta por título exacto
+        self.assertIn("Perro (animales.md)", {d["titulo"] for d in got["devueltos"]})
+
     def test_forma_del_json(self):
         out, _ = setup()
         self.assertEqual({"modelo", "digest", "topK", "trozo", "forma_consulta"} - set(out["config"]), set())
@@ -214,6 +225,16 @@ class ToolTest(unittest.TestCase):
                     code, _, err = run_tool(*argv, embedder=emb)
                     self.assertEqual(code, 2)
                     self.assertIn(word, err)
+
+    def test_tabla_desfasada_falla_antes_de_indexar(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            old = Path(tmp) / "old.json"
+            old.write_text(json.dumps({"Amanecer": [{"file": "cielo.md", "headings": ["Cielo", "Nube"]}]}),
+                           encoding="utf-8")
+            emb = WordEmbedder()
+            code, _, err = run_tool(*base_args(mapa=str(old)), embedder=emb)
+            self.assertEqual((code, emb.queries), (2, []))
+            self.assertIn("desfasada", err)
 
     def test_sin_wmf_sale_con_2(self):
         old = os.environ.get("GW_WMF_DIR")

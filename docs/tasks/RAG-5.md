@@ -87,6 +87,8 @@ escritos sobre el canon, `gworld.rageval/0` como esquema propio.
 
 ## Change log
 
+- 2026-11-29: revisión del paso 1 en la sesión: la tabla desfasada falla antes de indexar (sin gastar GPU), y un devuelto sin pareja cuyo último encabezado coincide con un esperado del caso lleva el archivo en el título, para que el GVE no lo cuente como acierto.
+
 - 2026-11-29 — Paso 1: `gworld/rag_eval.py` (`load_cases`, `load_mapping`, `resolve`, `evaluate`), `tools/rag_eval.py`
   (`main` con `embedder` y `store` inyectables), `tools/rag_mapa.py` y `tests/test_rag_eval.py` con fixtures propios en
   `tests/fixtures/rag_eval/`; la salida pasa por `gve.evidence.read_rag_eval` con el mismo recall y MRR. Quedan el

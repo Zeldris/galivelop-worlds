@@ -117,6 +117,7 @@ def evaluate(cases: Sequence[dict], mapping: Mapping, facts: Sequence[Fact], sto
     facts = tuple(facts)
     resolved = resolve(mapping, facts)
     last_heading = {f.id: (f.headings[-1] if f.headings else f.file) for f in facts}
+    file_of = {f.id: f.file for f in facts}
     fact_titles: dict[str, list[str]] = {}  # fact_id -> títulos de la tabla (normalizados) que lo cubren
     for title, ids in resolved.items():
         for fact_id in ids:
@@ -132,6 +133,7 @@ def evaluate(cases: Sequence[dict], mapping: Mapping, facts: Sequence[Fact], sto
         if not wanted:
             no_match.append(case["id"])
             continue
+        expected_norms = {norm(t) for t in case["esperados"]}
         hits = retrieve(_query(case), k, store, embedder)
         returned, rank = [], None
         for position, hit in enumerate(hits, start=1):
@@ -144,6 +146,8 @@ def evaluate(cases: Sequence[dict], mapping: Mapping, facts: Sequence[Fact], sto
             if title is None:
                 mapped = sorted(fact_titles.get(fact_id, ()))
                 title = raw_titles.get(mapped[0], mapped[0]) if mapped else last_heading.get(fact_id, fact_id)
+                if norm(title) in expected_norms:  # no casa por la tabla: que el GVE tampoco lo cuente por título
+                    title = f"{title} ({file_of.get(fact_id, fact_id)})"
             returned.append({"titulo": title, "distancia": round(1 - hit.score, 6), "fact_id": fact_id})
             if rank is None and fact_id in wanted:
                 rank = position

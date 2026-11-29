@@ -17,7 +17,7 @@ from pathlib import Path
 from gworld.canon import read_facts
 from gworld.pack import PackError
 from gworld.rag import RagError
-from gworld.rag_eval import evaluate, load_cases, load_mapping
+from gworld.rag_eval import evaluate, load_cases, load_mapping, resolve
 from gworld.retrieval import index
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -73,6 +73,7 @@ def run(args, embedder, store) -> int:
     batches = {"work": [c for f in work_files for c in load_cases(f)],
                "reserve": load_cases(reserve_file) if reserve_file else []}
     facts = read_facts(canon)
+    resolve(mapping, facts)  # una tabla desfasada falla antes de gastar GPU en indexar
     index(facts, store, embedder)
     failed = False
     for name, cases in batches.items():
