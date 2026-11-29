@@ -9,9 +9,9 @@
 | Campo | Valor |
 |---|---|
 | **Rama** | `ccr-8aaeec3a-h97oxt` |
-| **Fase / tarea** | Flujo actualizado a v0.10.0 (gw-update; doctor sin FAIL, `--check` 0; fase 1 hecha (revisión sin graves ni medios, 6 leves a pendientes); fase 2: `gw-opt-tokens` aplicado, retro aprobada y aplicada, `docs/records/retro-2026-11-29-flujo-0-10-0.md`; falta la fase 3: `reviewed.sh`, subida y PR). Antes: RAG-2 hecho (`gworld/rag.py`: `Embedder`, `Store`, `IndexMeta`, `require_extra`; sin revisar aún). Antes: RAG-1 (`gworld/chunks.py`), MAP-6 hecho y con su revisión de bloque (1 hallazgo arreglado: ruta que no es objeto tumbaba el mapa). 0.2.0 en `main` (PR #5, `6c14104`); falta la etiqueta y la release `v0.2.0`, que crea la persona en GitHub. Presupuesto de compactaciones: 1 |
-| **Último punto estable** | RAG-2 (commit de esta fila); antes, revisión corta de RAG-1 (`Findings: 2`, `94440b9`) |
-| **Siguiente paso** | Fase 3 (`reviewed.sh`, subida, PR de la rama a `main`). Después: RAG-3 (`Store` SQLite y `Embedder` Ollama con `grun.lock/0`, ADR 0006). La persona publica la release `v0.2.0` sobre `6c14104` cuando pueda (no bloquea) |
+| **Fase / tarea** | Flujo actualizado a v0.10.0 (gw-update; doctor sin FAIL, `--check` 0; fase 1 hecha (revisión sin graves ni medios, 6 leves a pendientes); fase 2: `gw-opt-tokens` aplicado, retro aprobada y aplicada, `docs/records/retro-2026-11-29-flujo-0-10-0.md`; fase 3 hecha: PR #6 fusionado en `main` (`dbf868b`) el 2026-11-29 con el CI en verde y la confirmación de la persona. Antes: RAG-2 hecho (`gworld/rag.py`: `Embedder`, `Store`, `IndexMeta`, `require_extra`; sin revisar aún). Antes: RAG-1 (`gworld/chunks.py`), MAP-6 hecho y con su revisión de bloque (1 hallazgo arreglado: ruta que no es objeto tumbaba el mapa). 0.2.0 en `main` (PR #5, `6c14104`); falta la etiqueta y la release `v0.2.0`, que crea la persona en GitHub. Presupuesto de compactaciones: 1 |
+| **Último punto estable** | PR #6 fusionado en `main` (`dbf868b`): flujo v0.10.0 y RAG-2 |
+| **Siguiente paso** | RAG-3 (`Store` SQLite y `Embedder` Ollama con `grun.lock/0`, ADR 0006); después RAG-6. La persona publica la release `v0.2.0` sobre `6c14104` cuando pueda (no bloquea) |
 | **Check** | `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `python3 .claude/gw/scripts/tests-after-main.py`, `python3 -m unittest discover -s tests -t .`, `python3 .claude/gw/scripts/ci-local.py --validate`: verde (los tests ya van en el check) |
 
 ## Para la próxima publicación
