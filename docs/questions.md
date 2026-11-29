@@ -455,21 +455,27 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 
 ## Q-51
 - Refs: RAG-4
-- Status: open
+- Status: answered
 - Asked: 2026-11-29
 - Question: ¿Qué hace index(canon) con un índice ya hecho? a) lo rehace entero y lo sustituye de golpe (Store.replace atómico); b) añade o sustituye por id sin borrar los fragmentos que ya no están; c) incremental: solo embebe los fragmentos nuevos
 - Recommendation: a: index rehace el índice entero y lo cambia de golpe con un Store.replace (en SQLite, una transacción); así no quedan fragmentos de hechos borrados ni un índice a medias si falla, y reindexar con otro modelo es volver a indexar. Reutilizar vectores de fragmentos sin cambios queda para después
+- Answer: a
+- Answered: 2026-11-29
 
 ## Q-52
 - Refs: RAG-4
-- Status: open
+- Status: answered
 - Asked: 2026-11-29
 - Question: ¿Cómo se fija la versión del modelo frente a un ollama pull a mitad? a) meta leído antes y después de indexar, fallo si cambia; retrieve lo lee una vez; b) caché de version por instancia del Embedder; c) leer /api/tags bajo el candado en cada embed
 - Recommendation: a: leer embedder.meta antes y después de indexar y fallar si cambió; retrieve lo lee una vez y comprueba el índice antes de gastar GPU en la consulta. Queda una ventana pequeña (un ollama pull entre la lectura y el embed), apuntada como observación
+- Answer: a
+- Answered: 2026-11-29
 
 ## Q-53
 - Refs: RAG-4
-- Status: open
+- Status: answered
 - Asked: 2026-11-29
 - Question: ¿Qué leves de RAG-3 entran en RAG-4? a) reentrada del candado, search en transacción y ROLLBACK guardado; b) solo la reentrada del candado; c) todos los leves de RAG-3
 - Recommendation: a: entran la reentrada por hilo de machine_lock.hold, search en una transacción y el ROLLBACK solo con transacción activa en SqliteStore (son el camino de retrieve e index); los demás leves de RAG-3 siguen en pendientes
+- Answer: a
+- Answered: 2026-11-29
