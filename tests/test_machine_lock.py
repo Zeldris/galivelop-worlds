@@ -131,6 +131,58 @@ class HoldTest(StateEnvMixin, unittest.TestCase):
             self.assertTrue(machine_lock.busy())
         self.assertFalse(machine_lock.busy())
 
+    def test_generadores_intercalados_sueltan_al_salir_el_ultimo(self):
+        def gen(entry):
+            with machine_lock.hold(1, entry=entry):
+                yield
+
+        a, b = gen("a"), gen("b")
+        next(a)
+        next(b)  # b entra como anidado de a en el mismo hilo
+        a.close()  # sale primero el que tomó el candado
+        self.assertTrue(machine_lock.busy())  # b sigue dentro: no se ha soltado
+        b.close()
+        self.assertFalse(machine_lock.busy())
+        self.assertEqual(machine_lock.lock_path().read_text(), "")
+        with machine_lock.hold(1):  # el estado por hilo quedó limpio
+            self.assertTrue(machine_lock.busy())
+
+    def test_hijo_de_fork_no_hereda_el_candado(self):
+        if not hasattr(os, "fork"):
+            self.skipTest("sin os.fork")
+        with machine_lock.hold(1):
+            r, w = os.pipe()
+            pid = os.fork()
+            if pid == 0:  # hijo
+                code = 1
+                try:
+                    os.close(r)
+                    try:
+                        with machine_lock.hold(0.2):
+                            os.write(w, b"tomado")
+                    except LockBusyError as exc:
+                        os.write(w, ("busy:" + str(exc)).encode())
+                    code = 0
+                finally:
+                    os._exit(code)
+            os.close(w)
+            with os.fdopen(r, "rb") as f:
+                out = f.read().decode()
+            _, status = os.waitpid(pid, 0)
+            self.assertEqual(os.waitstatus_to_exitcode(status), 0)
+            self.assertTrue(out.startswith("busy:"), out)
+            self.assertIn("sigue ocupado", out)
+            self.assertTrue(machine_lock.busy())  # el hijo no soltó el del padre
+
+    def test_otra_ruta_no_cuenta_como_anidado(self):
+        with machine_lock.hold(1):
+            otro = self.state.parent / "otro-estado"
+            with mock.patch.dict(os.environ, {"GALIVELOP_STATE_HOME": str(otro)}):
+                with machine_lock.hold(1, entry="otro"):
+                    self.assertEqual(json.loads((otro / "gpu.lock").read_text())["entry"], "otro")
+                self.assertEqual((otro / "gpu.lock").read_text(), "")
+            self.assertTrue(machine_lock.busy())
+
     def test_no_se_puede_abrir_no_es_libre(self):
         self.state.parent.mkdir(parents=True, exist_ok=True)
         self.state.write_text("soy un archivo, no una carpeta")

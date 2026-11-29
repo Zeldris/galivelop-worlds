@@ -59,6 +59,9 @@ leves de RAG-3.
 
 ## Change log
 
+- Revisión de bloque (`Findings: 1`): `hold` guarda por hilo `{ruta: [fd, profundidad]}`, se reinicia tras un
+  `fork` (pid) y suelta el último que sale; tests de generadores intercalados, `fork` y otra ruta. 6 leves a
+  `docs/records/pending.md`.
 - `gworld/rag.py`: `EmptyIndexError`, `Store.replace` abstracto (contrato en el docstring) y `check_shape`, la
   validación de forma que comparten `check_add` y `replace`.
 - `gworld/retrieval.py` (nuevo): `index` (meta leído antes y después de embeber, `replace` de golpe) y `retrieve`
