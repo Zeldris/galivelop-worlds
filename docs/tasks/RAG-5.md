@@ -67,16 +67,16 @@ escritos sobre el canon, `gworld.rageval/0` como esquema propio.
 
 ## Acceptance
 
-- [ ] `evaluate` da el `puesto` del primer devuelto que casa y `null` si ninguno casa en el top k; recall@k y MRR como
+- [x] `evaluate` da el `puesto` del primer devuelto que casa y `null` si ninguno casa en el top k; recall@k y MRR como
   `ragEval.ts` de WMF (MRR = media de 1/puesto, 0 fuera del top k).
-- [ ] Un caso sin esperados con pareja no cuenta en `n` y sale en `sin_pareja`; una ubicación sin hecho falla con
+- [x] Un caso sin esperados con pareja no cuenta en `n` y sale en `sin_pareja`; una ubicación sin hecho falla con
   `RagError` que dice que la tabla está desfasada.
-- [ ] Con el GVE presente, `read_rag_eval` lee la salida y saca el mismo recall y MRR.
-- [ ] `tools/rag_eval.py` sale con 1 si un caso con `debe_pasar` queda fuera del top k y con 2 si no puede evaluar
+- [x] Con el GVE presente, `read_rag_eval` lee la salida y saca el mismo recall y MRR.
+- [x] `tools/rag_eval.py` sale con 1 si un caso con `debe_pasar` queda fuera del top k y con 2 si no puede evaluar
   (sin WMF, sin Ollama, tabla desfasada).
 - [ ] `tools/rag_mapa_tarkor.json` revisada; con WMF presente, todas sus ubicaciones resuelven.
-- [ ] Importar `gworld.rag_eval` no trae nada fuera de stdlib.
-- [ ] Los tests nuevos fallan sin su arreglo (`red-without-fix.sh`).
+- [x] Importar `gworld.rag_eval` no trae nada fuera de stdlib.
+- [x] Los tests nuevos fallan sin su arreglo (`red-without-fix.sh`).
 - [ ] Línea base con `bge-m3` (pendiente de la persona, en su equipo).
 
 ## Files
@@ -86,3 +86,17 @@ escritos sobre el canon, `gworld.rageval/0` como esquema propio.
 `docs/handoff.md`.
 
 ## Change log
+
+- 2026-11-29 — Paso 1: `gworld/rag_eval.py` (`load_cases`, `load_mapping`, `resolve`, `evaluate`), `tools/rag_eval.py`
+  (`main` con `embedder` y `store` inyectables), `tools/rag_mapa.py` y `tests/test_rag_eval.py` con fixtures propios en
+  `tests/fixtures/rag_eval/`; la salida pasa por `gve.evidence.read_rag_eval` con el mismo recall y MRR. Quedan el
+  paso 2 (la tabla revisada) y el 3 (línea base de la persona). El título de un devuelto sin pareja con el caso sale en
+  minúsculas si solo está en la tabla (las claves se normalizan).
+
+## Verification
+
+- `python3 -m unittest discover -s tests -t .`: OK (se salta la tabla de Tarkor, que es del paso 2).
+- `red-without-fix.sh` sobre `tests.test_rag_eval` (evaluate, herramienta, GVE) con `gworld/rag_eval.py`: rojo sin él
+  (de carga, módulo inexistente) y verde con él.
+- El GVE (`../galivelop-evaluator`) se lee, no se modifica; WMF, igual. La pasada real con Ollama y `bge-m3`, y su línea
+  base, son de la persona en su equipo (paso 3).

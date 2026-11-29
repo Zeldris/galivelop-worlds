@@ -1,0 +1,6 @@
+{
+  "El Gato Dormilón": [{"file": "animales.md", "headings": ["Animales", "Gato"]}],
+  "Amanecer": [{"file": "cielo.md", "headings": ["Cielo", "Sol"]}],
+  "luna llena ": [{"file": "cielo.md", "headings": ["Cielo", "Luna"]}],
+  "El perro nocturno": [{"file": "animales.md", "headings": ["Animales", "Perro"]}]
+}
