@@ -140,3 +140,43 @@ class StoreContract:
         self.assertEqual([h.chunk.id for h in s.search(M1, (1.0, 0.0), 2)], ["chunk:a", "chunk:b"])
         scores = [h.score for h in s.search(M1, (1.0, 0.2), 10)]
         self.assertEqual(scores, sorted(scores, reverse=True))
+
+    def test_replace_sustituye_filas_meta_y_dimension(self):
+        s = self.make_store()
+        s.add(M1, [chunk("a"), chunk("b")], [(1.0, 0.0), (0.0, 1.0)])
+        s.replace(M2, [chunk("c")], [(1.0, 0.0, 0.0)])
+        self.assertEqual((s.meta(), s.dimension()), (M2, 3))
+        self.assertEqual([h.chunk.id for h in s.search(M2, (1.0, 0.0, 0.0), 10)], ["chunk:c"])
+        with self.assertRaises(IndexMismatchError):
+            s.search(M1, (1.0, 0.0, 0.0), 1)
+
+    def test_replace_vacio_deja_el_indice_sin_meta(self):
+        s = self.make_store()
+        s.add(M1, [chunk("a")], [(1.0, 0.0)])
+        s.replace(M2, [], [])
+        self.assertIsNone(s.meta())
+        self.assertIsNone(s.dimension())
+        self.assertEqual(s.search(M1, (1.0, 0.0), 3), [])
+
+    def test_replace_con_forma_mala_falla_y_deja_el_indice(self):
+        casos = (
+            ([chunk("x"), chunk("y")], [(1.0, 0.0)], "2 fragmentos y 1 vectores"),
+            ([chunk("x"), chunk("y")], [(1.0, 0.0), (1.0,)], "misma longitud"),
+            ([chunk("x")], [(0.0, 0.0)], "norma 0"),
+            ([chunk("x")], [(1.0, float("nan"))], "no finit"),
+        )
+        for chunks, vectors, msg in casos:
+            with self.subTest(msg=msg):
+                s = self.make_store()
+                s.add(M1, [chunk("a")], [(1.0, 0.0)])
+                with self.assertRaises(StoreError) as cm:
+                    s.replace(M2, chunks, vectors)
+                self.assertIn(msg, str(cm.exception))
+                self.assertEqual((s.meta(), s.dimension()), (M1, 2))
+                self.assertEqual([h.chunk.id for h in s.search(M1, (1.0, 0.0), 5)], ["chunk:a"])
+
+    def test_replace_no_compara_con_el_meta_ni_la_dimension_actuales(self):
+        s = self.make_store()
+        s.add(M1, [chunk("a")], [(1.0, 0.0)])
+        s.replace(M2, [chunk("a")], [(1.0, 0.0, 0.0, 0.0)])  # otro modelo y otra dimensión: no falla
+        self.assertEqual((s.meta(), s.dimension()), (M2, 4))

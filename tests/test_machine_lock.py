@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -96,6 +97,40 @@ class HoldTest(StateEnvMixin, unittest.TestCase):
             child.stdin.close()
             child.stdout.close()
 
+    def test_anidado_en_el_mismo_hilo_no_se_bloquea_y_mantiene_el_candado(self):
+        path = machine_lock.lock_path()
+        with machine_lock.hold(1, entry="externo"):
+            with machine_lock.hold(0.2, entry="interno"):
+                self.assertEqual(json.loads(path.read_text())["entry"], "externo")  # no reescribe el registro
+            self.assertTrue(machine_lock.busy())  # tras salir del anidado sigue tomado
+            self.assertEqual(json.loads(path.read_text())["entry"], "externo")  # ni lo trunca
+            out = []
+
+            def otro():
+                try:
+                    with machine_lock.hold(0.2):
+                        out.append("tomado")
+                except LockBusyError as exc:
+                    out.append(exc)
+
+            t = threading.Thread(target=otro)
+            t.start()
+            t.join(10)
+            self.assertEqual(len(out), 1)
+            self.assertIsInstance(out[0], LockBusyError)
+        self.assertFalse(machine_lock.busy())
+        self.assertEqual(path.read_text(), "")
+        with machine_lock.hold(1):  # el contador por hilo volvió a 0
+            self.assertTrue(machine_lock.busy())
+
+    def test_anidado_con_error_dentro_no_suelta_el_externo(self):
+        with machine_lock.hold(1):
+            with self.assertRaises(RuntimeError):
+                with machine_lock.hold(0.2):
+                    raise RuntimeError("x")
+            self.assertTrue(machine_lock.busy())
+        self.assertFalse(machine_lock.busy())
+
     def test_no_se_puede_abrir_no_es_libre(self):
         self.state.parent.mkdir(parents=True, exist_ok=True)
         self.state.write_text("soy un archivo, no una carpeta")
@@ -113,7 +148,7 @@ class HoldTest(StateEnvMixin, unittest.TestCase):
         self.assertIn("necesita fcntl", str(cm.exception))
 
     def test_importar_no_trae_fuera_de_stdlib(self):
-        code = ("import sys, gworld.rag, gworld.sqlite_store, gworld.ollama, gworld.machine_lock;"
+        code = ("import sys, gworld.rag, gworld.sqlite_store, gworld.ollama, gworld.machine_lock, gworld.retrieval;"
                 "bad = [m for m in sys.modules if m.split('.')[0] in ('grun','requests','numpy','psycopg','psycopg2','pgvector')];"
                 "assert not bad, bad")
         r = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True)

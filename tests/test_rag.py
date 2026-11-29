@@ -54,6 +54,11 @@ class MemStore(Store):
         hits = [Hit(c, cosine(vector, v)) for c, v in self.rows.values()]
         return sorted(hits, key=lambda h: (-h.score, h.chunk.id))[:k]
 
+    def replace(self, meta, chunks, vectors):
+        dim = self.check_shape(chunks, vectors)
+        rows = {c.id: (c, tuple(v)) for c, v in zip(chunks, vectors)}
+        self._meta, self._dim, self.rows = (meta, dim, rows) if dim is not None else (None, None, {})
+
     def clear(self):
         self._meta, self._dim, self.rows = None, None, {}
 

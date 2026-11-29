@@ -40,16 +40,16 @@ leves de RAG-3.
 
 ## Acceptance
 
-- [ ] `index` sobre un canon de prueba guarda todos sus fragmentos; un segundo `index` con hechos de menos no deja
+- [x] `index` sobre un canon de prueba guarda todos sus fragmentos; un segundo `index` con hechos de menos no deja
   los fragmentos viejos; un `index` con otro modelo reindexa.
-- [ ] Un fallo del `Embedder` a mitad de `index` o un meta que cambia durante él dejan el índice anterior intacto.
-- [ ] `retrieve` con otro modelo o versión falla con `IndexMismatchError` que pide reindexar, sin llamar a `embed`;
+- [x] Un fallo del `Embedder` a mitad de `index` o un meta que cambia durante él dejan el índice anterior intacto.
+- [x] `retrieve` con otro modelo o versión falla con `IndexMismatchError` que pide reindexar, sin llamar a `embed`;
   índice vacío, consulta vacía y `k` malo fallan sin llamar a `embed`.
-- [ ] `retrieve` devuelve los `k` más cercanos en orden, con su `fact_id`.
-- [ ] `replace` pasa la suite de contrato en `MemStore` y `SqliteStore`; en SQLite es todo o nada.
-- [ ] `hold` anidado en el mismo hilo no se bloquea y mantiene el candado hasta el externo; otro hilo espera.
-- [ ] Importar `gworld.retrieval` no trae nada fuera de stdlib.
-- [ ] Los tests nuevos fallan sin su arreglo (`red-without-fix.sh`).
+- [x] `retrieve` devuelve los `k` más cercanos en orden, con su `fact_id`.
+- [x] `replace` pasa la suite de contrato en `MemStore` y `SqliteStore`; en SQLite es todo o nada.
+- [x] `hold` anidado en el mismo hilo no se bloquea y mantiene el candado hasta el externo; otro hilo espera.
+- [x] Importar `gworld.retrieval` no trae nada fuera de stdlib.
+- [x] Los tests nuevos fallan sin su arreglo (`red-without-fix.sh`).
 
 ## Files
 
@@ -59,6 +59,24 @@ leves de RAG-3.
 
 ## Change log
 
+- `gworld/rag.py`: `EmptyIndexError`, `Store.replace` abstracto (contrato en el docstring) y `check_shape`, la
+  validación de forma que comparten `check_add` y `replace`.
+- `gworld/retrieval.py` (nuevo): `index` (meta leído antes y después de embeber, `replace` de golpe) y `retrieve`
+  (query, `k`, índice vacío y meta antes de embeber).
+- `gworld/sqlite_store.py`: `replace` en `BEGIN IMMEDIATE`; `search` con comprobación y `SELECT` en un `BEGIN`;
+  `ROLLBACK` solo con `in_transaction`; la conexión se cierra si falla el esquema.
+- `gworld/machine_lock.py`: `hold` reentrante por hilo (`threading.local` con profundidad).
+- Tests: contrato de `replace`, `MemStore.replace`, `tests/test_retrieval.py`, reentrada de `hold`, transacciones de
+  `SqliteStore`.
+- `docs/records/pending.md`: quitados los tres leves de RAG-3 que esta tarea arregla; la observación sobre
+  `OllamaEmbedder.version` pasa a ser de RAG-4.
+
 ## Verification
+
+- `python3 -m unittest discover -s tests -t .`: 395 tests, OK.
+- `red-without-fix.sh` sobre `tests.test_retrieval`, `tests.test_sqlite_store`, `tests.test_machine_lock` y
+  `tests.test_rag` con los cuatro archivos del arreglo: rojo sin él (de carga, por el módulo y la clase nuevos) y
+  verde con él. Sobre `machine_lock.py` y `sqlite_store.py` solos: rojo de aserción sin ellos.
+- El candado de máquina real y Ollama no se prueban aquí (otra máquina): sin cambios respecto a RAG-3.
 
 Preguntas abiertas: van a [docs/questions.md](../questions.md), no aquí.

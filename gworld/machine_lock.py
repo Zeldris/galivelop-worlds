@@ -10,6 +10,8 @@ solo información.
 - ``hold`` crea la carpeta y el archivo (modo 0600), sondea cada ``POLL_S`` con ``LOCK_EX | LOCK_NB`` y vence con
   ``LockBusyError``. Escribe el registro del titular de una línea en el sitio y lo trunca al soltar. Nunca borra
   ni sustituye el archivo (cambiaría el inodo y dos titulares tendrían candados sobre dos archivos).
+- ``hold`` es reentrante por hilo: uno anidado en el mismo hilo no vuelve a tomar el ``flock`` ni toca el registro;
+  solo el más externo suelta. Otro hilo del mismo proceso espera (abre su propio descriptor).
 - No poder abrir el archivo es ``LockUnavailableError``, nunca «libre». Sin ``fcntl`` (fuera de POSIX), error claro.
 """
 
@@ -17,6 +19,7 @@ import contextlib
 import datetime
 import json
 import os
+import threading
 import time
 from pathlib import Path
 
@@ -90,10 +93,20 @@ def _write_holder(fd: int, app, entry) -> None:
         pass
 
 
+_local = threading.local()
+
+
 @contextlib.contextmanager
 def hold(timeout: float = DEFAULT_TIMEOUT_S, poll_s: float = POLL_S, *, app=APP, entry=None):
     """Toma el candado durante el bloque ``with``; espera hasta ``timeout`` segundos y vence con ``LockBusyError``."""
     lk = _require_fcntl()
+    if getattr(_local, "depth", 0) > 0:  # reentrada: este hilo ya lo tiene
+        _local.depth += 1
+        try:
+            yield
+        finally:
+            _local.depth -= 1
+        return
     path = lock_path()
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -116,9 +129,11 @@ def hold(timeout: float = DEFAULT_TIMEOUT_S, poll_s: float = POLL_S, *, app=APP,
                 raise LockUnavailableError(f"no se puede tomar el candado {path}: {exc.strerror or exc}") from exc
         held = True
         _write_holder(fd, app, entry)
+        _local.depth = 1
         yield
     finally:
         if held:
+            _local.depth = 0
             try:
                 os.ftruncate(fd, 0)  # aún bloqueado: se vacía el registro antes de soltar
             except OSError:

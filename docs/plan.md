@@ -78,7 +78,7 @@ Lo decide: el GVE con umbral. Invariantes: 12 y 13.
 - [x] RAG-2 Interfaces `Store` y `Embedder`; un extra que falte falla con la orden que lo instala.
 - [x] RAG-3 `Store` SQLite y `Embedder` con `bge-m3` y `grun.lock/1`, modelo y versión guardados en el
   índice (ADR 0006).
-- [ ] RAG-4 `index` y `retrieve(query, k)`; consultar con otro modelo falla y pide reindexar.
+- [x] RAG-4 `index` y `retrieve(query, k)`; consultar con otro modelo falla y pide reindexar.
 - [ ] RAG-5 Acierto de recuperación en el GVE, empezando por `rag-casos.jsonl` de WMF, y su umbral.
 - [ ] RAG-6 Barrido de leves de `gworld/canon.py` (líneas 20 a 22 de `docs/records/pending.md`: espacios en los encabezados, `_FENCE` con comilla invertida y `# #`, `.md` distinguiendo mayúsculas) y del grep de escrituras de `tests/test_canon.py` (línea 18); tras RAG-3, la persona elige cuáles entran.
 

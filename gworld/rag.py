@@ -34,6 +34,10 @@ class IndexMismatchError(RagError):
     """El índice se hizo con otro modelo o versión de embeddings: hay que reindexar."""
 
 
+class EmptyIndexError(RagError):
+    """El índice está vacío y sin estrenar: hay que indexar el canon antes de consultar."""
+
+
 class EmbedError(RagError):
     """El ``Embedder`` no devolvió lo pedido."""
 
@@ -162,6 +166,9 @@ class Store(ABC):
     - ``search``: ``k <= 0`` falla con ``StoreError``; un vector de otra dimensión, también; el resultado va
       de mayor a menor ``score`` y, a igualdad, por id.
     - Otro ``meta`` que el del índice falla con ``IndexMismatchError`` en ambos.
+    - ``replace``: valida la forma como ``add`` (longitudes, vectores válidos y de igual longitud) sin comparar
+      con el meta ni la dimensión del índice actual, y sustituye todo (filas, meta y dimensión) de golpe: todo o
+      nada. Vacío deja el índice sin meta, como ``clear``.
     """
 
     @abstractmethod
@@ -184,12 +191,17 @@ class Store(ABC):
         o la dimensión no es la del índice."""
 
     @abstractmethod
+    def replace(self, meta: IndexMeta, chunks: Sequence[Chunk], vectors: Sequence[Vector]) -> None:
+        """Sustituye el índice entero por estos fragmentos, su meta y su dimensión, todo o nada. Falla con
+        ``StoreError`` si la forma es mala (sin tocar el índice); no compara con el meta actual."""
+
+    @abstractmethod
     def clear(self) -> None:
         """Vacía el índice y olvida su ``IndexMeta`` (el paso previo a reindexar con otro modelo)."""
 
-    def check_add(self, meta: IndexMeta, chunks: Sequence[Chunk], vectors: Sequence[Vector]) -> int | None:
-        """Valida un ``add`` antes de guardar y devuelve la dimensión de los vectores (``None`` si no hay)."""
-        self.check_meta(meta)
+    def check_shape(self, chunks: Sequence[Chunk], vectors: Sequence[Vector]) -> int | None:
+        """Valida la forma de fragmentos y vectores (``add`` y ``replace``) y devuelve la dimensión (``None`` si
+        no hay vectores)."""
         if len(chunks) != len(vectors):
             raise StoreError(f"{len(chunks)} fragmentos y {len(vectors)} vectores: tienen que ser tantos como tantos")
         for v in vectors:
@@ -200,8 +212,14 @@ class Store(ABC):
         if len(dims) > 1 or 0 in dims:
             raise StoreError("los vectores tienen que ser no vacíos y de la misma longitud")
         (dim,) = dims
+        return dim
+
+    def check_add(self, meta: IndexMeta, chunks: Sequence[Chunk], vectors: Sequence[Vector]) -> int | None:
+        """Valida un ``add`` antes de guardar y devuelve la dimensión de los vectores (``None`` si no hay)."""
+        self.check_meta(meta)
+        dim = self.check_shape(chunks, vectors)
         have = self.dimension()
-        if have is not None and have != dim:
+        if dim is not None and have is not None and have != dim:
             raise StoreError(f"los vectores tienen dimensión {dim} y el índice {have}: reindexa si cambió el modelo")
         return dim
 
