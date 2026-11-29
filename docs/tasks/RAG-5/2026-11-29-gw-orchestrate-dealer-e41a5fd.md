@@ -4,7 +4,7 @@
 
 Q-59 a: la propuesta automática de la tabla se revisa comparando el texto de cada fragmento de `loreChunks.ts` de WMF
 con el de sus candidatos del canon. Resultado: 89 títulos con pareja y 1 dudoso; la persona revisa el dudoso y una
-muestra de 10 (`docs/tasks/RAG-5/revision-tabla.md`).
+muestra de 10 (`docs/records/rag-5-revision-tabla.md`).
 
 ## Alternatives
 

@@ -1,18 +1,6 @@
-# 2026-11-29 · gw-orchestrate-dealer · pending · RAG-5
+# RAG-5 · revisión de la tabla de títulos de WMF
 
-Revisión de la tabla de títulos de WMF.
-
-## Why
-
-La tabla título a ubicaciones se decide comparando texto; la persona revisa solo los dudosos y una muestra (Q-59 a).
-
-## Alternatives
-
-—
-
-## Changed because
-
-—
+La tabla se decidió comparando el texto de cada fragmento de WMF con el de sus candidatos (Q-59: a); la persona revisa solo los dudosos y una muestra.
 
 Tabla propuesta en `tools/rag_mapa_tarkor.json`: 90 títulos, **89 pareja / 0 sin pareja / 1 dudoso**. Los títulos son los de `loreChunks.ts` de WMF (`backend/src/scripts/`); cada ubicación es un hecho del canon (`docs/rpgtarkor` de WMF). La persona decide los dudosos y mira la muestra; hasta entonces «tabla revisada» sigue sin marcar en `docs/tasks/RAG-5.md`.
 
