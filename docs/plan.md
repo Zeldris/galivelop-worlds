@@ -65,7 +65,7 @@ Lo decide: el GVE. Invariantes: 6 y 7.
   `conflict` y `unknown` con la cita.
 - [ ] CHK-4 Interfaz `Judge` opcional, apuntada en `gworld.check/0` (D8).
 - [ ] CHK-5 Batería del GVE y su línea base.
-- [ ] MAP-6 Barrido de leves de `gworld/maps.py` (retro 0.2, Q-45): `parent: region:N` de una provincia con estado
+- [x] MAP-6 Barrido de leves de `gworld/maps.py` (retro 0.2, Q-45): `parent: region:N` de una provincia con estado
   borrado o 0, filtrado con `known` como `capitalOf`; `_MIN_RECORDS = 45` frente a los 46 de FMG (o el porqué) y
   `_C_RIVER` sin uso; una ruta de grupo no slug, una ruta de menos de 2 puntos o un burgo sin `name` no tumban el
   mapa entero. Los leves de `gworld/topology.py` siguen aparte.
@@ -74,12 +74,13 @@ Lo decide: el GVE. Invariantes: 6 y 7.
 
 Lo decide: el GVE con umbral. Invariantes: 12 y 13.
 
-- [ ] RAG-1 Troceado del canon en `Chunk` con los ids de hecho.
-- [ ] RAG-2 Interfaces `Store` y `Embedder`; un extra que falte falla con la orden que lo instala.
+- [x] RAG-1 Troceado del canon en `Chunk` con los ids de hecho.
+- [x] RAG-2 Interfaces `Store` y `Embedder`; un extra que falte falla con la orden que lo instala.
 - [ ] RAG-3 `Store` SQLite y `Embedder` con `nomic-embed-text` y `grun.lock/0`, modelo y versión guardados en el
   índice (ADR 0006).
 - [ ] RAG-4 `index` y `retrieve(query, k)`; consultar con otro modelo falla y pide reindexar.
 - [ ] RAG-5 Acierto de recuperación en el GVE, empezando por `rag-casos.jsonl` de WMF, y su umbral.
+- [ ] RAG-6 Barrido de leves de `gworld/canon.py` (líneas 20 a 22 de `docs/records/pending.md`: espacios en los encabezados, `_FENCE` con comilla invertida y `# #`, `.md` distinguiendo mayúsculas) y del grep de escrituras de `tests/test_canon.py` (línea 18); tras RAG-3, la persona elige cuáles entran.
 
 ## 0.5 — W5 Mundo vivo
 
