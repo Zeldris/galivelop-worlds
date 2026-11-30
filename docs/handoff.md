@@ -9,9 +9,9 @@
 | Campo | Valor |
 |---|---|
 | **Rama** | `ccr-8aaeec3a-h97oxt` (fusionada con `claude/rag-3`, 2026-11-29; esa rama queda sin usar) |
-| **Fase / tarea** | RAG-5 paso 1 hecho (`gworld/rag_eval.py`, `tools/rag_eval.py`, `tools/rag_mapa.py`, tests con `Embedder` falso y fixtures propios; la salida pasa por `read_rag_eval` del GVE). Faltan el paso 2 (tabla revisada) y el 3 (línea base con `bge-m3`, de la persona). Antes: RAG-4 hecho y revisado; RAG-1 a RAG-3 hechos y revisados; 0.2.0 en `main` (PR #5). Presupuesto de compactaciones: 1 |
+| **Fase / tarea** | RAG-5 paso 1 hecho y «trozo» en `gworld/rag_eval.py` (Q-60 a; Q-61 a: el dudoso queda sin pareja, ya no está en la tabla) (`gworld/rag_eval.py`, `tools/rag_eval.py`, `tools/rag_mapa.py`, tests con `Embedder` falso y fixtures propios; la salida pasa por `read_rag_eval` del GVE). Faltan el paso 2 (tabla revisada) y el 3 (línea base con `bge-m3`, de la persona). Antes: RAG-4 hecho y revisado; RAG-1 a RAG-3 hechos y revisados; 0.2.0 en `main` (PR #5). Presupuesto de compactaciones: 1 |
 | **Último punto estable** | Revisión de bloque de RAG-4 (`Findings: 1`, commit de esta fila); antes, RAG-4 (`e34184d`) |
-| **Siguiente paso** | Respuestas a Q-60 (trozo literal en los hechos compartidos de la tabla) y Q-61 (el dudoso); la persona mira la muestra de `docs/records/rag-5-revision-tabla.md`. Luego la revisión de bloque (pasa de 1000 líneas) y la pasada real con `bge-m3` (de la persona) |
+| **Siguiente paso** | Un subagente rellena los «trozos» de la tabla (npcs.md, Orcos, Faerus, Karot Veku; Q-60 a); la persona mira la muestra de `docs/records/rag-5-revision-tabla.md` y marca «tabla revisada». Luego la revisión de bloque (pasa de 1000 líneas) y la pasada real con `bge-m3` (de la persona) |
 | **Check** | `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `python3 .claude/gw/scripts/tests-after-main.py`, `python3 -m unittest discover -s tests -t .`, `python3 .claude/gw/scripts/ci-local.py --validate`: verde (los tests ya van en el check) |
 
 ## Para la próxima publicación

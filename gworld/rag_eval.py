@@ -20,12 +20,17 @@ from gworld.canon import Fact
 from gworld.rag import Embedder, RagError, Store
 from gworld.retrieval import retrieve
 
-Mapping = dict  # título normalizado -> list[(file, headings)]
+Mapping = dict  # título normalizado -> list[(file, headings) o (file, headings, trozo)]
 
 
 def norm(title: str) -> str:
     """Como ``norm`` de ``ragEval.ts``: ``trim`` y minúsculas."""
     return title.strip().lower()
+
+
+def _squash(text: str) -> str:
+    """Texto sin diferencias de espacios ni de mayúsculas, para buscar un «trozo»."""
+    return " ".join(text.split()).lower()
 
 
 def load_cases(path: "str | Path") -> list[dict]:
@@ -65,7 +70,9 @@ def load_cases(path: "str | Path") -> list[dict]:
 
 def load_mapping(path: "str | Path") -> Mapping:
     """Tabla ``{"<título de WMF>": [{"file": …, "headings": [...]}, ...]}``; las claves, con ``strip().lower()``.
-    Se ignoran las claves de más de cada ubicación (p. ej. las marcas de la propuesta de ``tools/rag_mapa.py``)."""
+    Una ubicación puede llevar ``"trozo"`` (RAG-5, Q-60): un fragmento literal del texto del hecho; con él, un
+    devuelto solo acierta si su texto lo contiene (para los hechos que comparten varios títulos y se trocean en
+    muchos fragmentos). Se ignoran las demás claves de más (p. ej. las marcas de la propuesta de ``tools/rag_mapa.py``)."""
     path = Path(path)
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
@@ -85,26 +92,61 @@ def load_mapping(path: "str | Path") -> Mapping:
                     or not isinstance(loc.get("headings"), list)
                     or not all(isinstance(h, str) for h in loc["headings"])):
                 raise RagError(f"la tabla {path}: una ubicación de «{title}» necesita «file» y «headings» (textos)")
-            out.append((loc["file"], tuple(loc["headings"])))
+            piece = loc.get("trozo")
+            if piece is None:
+                out.append((loc["file"], tuple(loc["headings"])))
+            elif isinstance(piece, str) and piece.strip():
+                out.append((loc["file"], tuple(loc["headings"]), piece))
+            else:
+                raise RagError(f"la tabla {path}: el «trozo» de una ubicación de «{title}» tiene que ser un texto no vacío")
         mapping.setdefault(norm(title), []).extend(out)
     return mapping
 
 
 def resolve(mapping: Mapping, facts: Iterable[Fact]) -> dict[str, set[str]]:
-    """Título -> ``fact_id``s. Una ubicación sin hecho es ``RagError`` (la tabla está desfasada)."""
-    by_place: dict[tuple[str, tuple[str, ...]], set[str]] = {}
+    """Título -> ``fact_id``s. Una ubicación sin hecho, o con un «trozo» que ya no está en su texto, es
+    ``RagError`` (la tabla está desfasada)."""
+    by_place: dict[tuple[str, tuple[str, ...]], list[Fact]] = {}
     for fact in facts:
-        by_place.setdefault((fact.file, tuple(fact.headings)), set()).add(fact.id)
+        by_place.setdefault((fact.file, tuple(fact.headings)), []).append(fact)
     resolved: dict[str, set[str]] = {}
     for title, locators in mapping.items():
         ids = resolved.setdefault(title, set())
-        for file, headings in locators:
+        for file, headings, *piece in locators:
             found = by_place.get((file, tuple(headings)))
             if not found:
                 raise RagError(f"la tabla está desfasada: «{title}» apunta a {file} > {' > '.join(headings)}, "
                                "que ya no está en el canon")
-            ids |= found
+            if piece and not any(_squash(piece[0]) in _squash(f.text) for f in found):
+                raise RagError(f"la tabla está desfasada: el trozo de «{title}» en {file} > {' > '.join(headings)} "
+                               "ya no está en el texto del hecho")
+            ids |= {f.id for f in found}
     return resolved
+
+
+def pieces(mapping: Mapping, facts: Iterable[Fact]) -> dict[str, dict[str, "tuple[str, ...] | None"]]:
+    """Título -> ``fact_id`` -> trozos que acotan el acierto (``None``: vale cualquier fragmento del hecho).
+    Si el título apunta al hecho por varias ubicaciones y una no lleva trozo, vale cualquier fragmento."""
+    by_place: dict[tuple[str, tuple[str, ...]], list[str]] = {}
+    for fact in facts:
+        by_place.setdefault((fact.file, tuple(fact.headings)), []).append(fact.id)
+    out: dict[str, dict[str, "tuple[str, ...] | None"]] = {}
+    for title, locators in mapping.items():
+        slot = out.setdefault(title, {})
+        for file, headings, *piece in locators:
+            for fact_id in by_place.get((file, tuple(headings)), ()):
+                if not piece:
+                    slot[fact_id] = None
+                elif slot.get(fact_id, ()) is not None:
+                    slot[fact_id] = tuple(slot.get(fact_id, ())) + (_squash(piece[0]),)
+    return out
+
+
+def _accepts(slot: "dict[str, tuple[str, ...] | None]", fact_id: str, text: str) -> bool:
+    if fact_id not in slot:
+        return False
+    needed = slot[fact_id]
+    return needed is None or any(piece in _squash(text) for piece in needed)
 
 
 def _query(case: dict) -> str:
@@ -117,6 +159,7 @@ def evaluate(cases: Sequence[dict], mapping: Mapping, facts: Sequence[Fact], sto
     """Evalúa ``cases`` sobre un ``store`` ya indexado con ``facts`` (``gworld.retrieval.index``)."""
     facts = tuple(facts)
     resolved = resolve(mapping, facts)
+    narrowed = pieces(mapping, facts)
     last_heading = {f.id: (f.headings[-1] if f.headings else f.file) for f in facts}
     file_of = {f.id: f.file for f in facts}
     fact_titles: dict[str, list[str]] = {}  # fact_id -> títulos de la tabla (normalizados) que lo cubren
@@ -141,16 +184,17 @@ def evaluate(cases: Sequence[dict], mapping: Mapping, facts: Sequence[Fact], sto
             fact_id = hit.chunk.fact_id
             title = None
             for expected in case["esperados"]:
-                if fact_id in resolved.get(norm(expected), ()):
+                if _accepts(narrowed.get(norm(expected), {}), fact_id, hit.chunk.text):
                     title = expected
                     break
+            matched = title is not None
             if title is None:
                 mapped = sorted(fact_titles.get(fact_id, ()))
                 title = raw_titles.get(mapped[0], mapped[0]) if mapped else last_heading.get(fact_id, fact_id)
                 if norm(title) in expected_norms:  # no casa por la tabla: que el GVE tampoco lo cuente por título
                     title = f"{title} ({file_of.get(fact_id, fact_id)})"
             returned.append({"titulo": title, "distancia": round(1 - hit.score, 6), "fact_id": fact_id})
-            if rank is None and fact_id in wanted:
+            if rank is None and matched:
                 rank = position
         results.append({
             "id": case["id"], "idioma": case.get("lang"), "par": case.get("pair_id"), "origen": case.get("origen"),

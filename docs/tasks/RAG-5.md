@@ -97,6 +97,8 @@ escritos sobre el canon, `gworld.rageval/0` como esquema propio.
   paso 2 (la tabla revisada) y el 3 (línea base de la persona). El título de un devuelto sin pareja con el caso sale en
   minúsculas si solo está en la tabla (las claves se normalizan).
 
+- 2026-11-29 — Q-60 a y Q-61 a: una ubicación de la tabla puede llevar `"trozo"` (fragmento literal del hecho; el devuelto solo acierta si su texto lo contiene; un trozo ausente del hecho es «tabla desfasada»); `pieces()` y `TrozoTest`. El dudoso «Relaciones entre facciones de Berig» queda sin pareja.
+
 ## Verification
 
 - `python3 -m unittest discover -s tests -t .`: OK (se salta la tabla de Tarkor, que es del paso 2).

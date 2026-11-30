@@ -53,6 +53,46 @@ def by_id(out):
     return {c["id"]: c for c in out["casos"]}
 
 
+class TrozoTest(unittest.TestCase):
+    """Q-60: una ubicación con «trozo» solo acierta con un fragmento cuyo texto lo contiene."""
+
+    def run_case(self, locator, question="¿qué perro vigila?"):
+        facts = read_facts(FIX / "canon")
+        emb, store = WordEmbedder(), MemStore()
+        index(facts, store, emb)
+        case = {"id": "p", "pregunta": question, "esperados": ["Ladrido"], "debe_pasar": False}
+        out = evaluate([case], {"ladrido": [locator]}, facts, store, emb)["casos"][0]
+        by_text = {f.id: f.text for f in facts}
+        return out, by_text
+
+    def test_sin_trozo_vale_cualquier_hecho_de_la_ubicacion(self):
+        out, _ = self.run_case(("animales.md", ("Animales", "Perro")))
+        self.assertEqual(out["puesto"], 1)
+
+    def test_con_trozo_solo_acierta_el_hecho_que_lo_contiene(self):
+        out, text = self.run_case(("animales.md", ("Animales", "Perro"), "LADRA  a la\nluna"))
+        ladra = next(i for i, d in enumerate(out["devueltos"], 1) if "ladra" in text[d["fact_id"]])
+        self.assertEqual(out["puesto"], ladra)
+        self.assertGreater(ladra, 1)  # el hecho del guardián va delante y ya no cuenta
+
+    def test_trozo_ausente_es_tabla_desfasada(self):
+        facts = read_facts(FIX / "canon")
+        with self.assertRaises(RagError) as cm:
+            resolve({"ladrido": [("animales.md", ("Animales", "Perro"), "el perro canta")]}, facts)
+        self.assertIn("desfasada", str(cm.exception))
+        self.assertIn("trozo", str(cm.exception))
+
+    def test_load_mapping_lee_el_trozo_y_rechaza_uno_vacio(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "mapa.json"
+            path.write_text(json.dumps({"A": [{"file": "a.md", "headings": ["A"], "trozo": "x y"}]}), encoding="utf-8")
+            self.assertEqual(load_mapping(path)["a"], [("a.md", ("A",), "x y")])
+            path.write_text(json.dumps({"A": [{"file": "a.md", "headings": ["A"], "trozo": " "}]}), encoding="utf-8")
+            with self.assertRaises(RagError) as cm:
+                load_mapping(path)
+        self.assertIn("trozo", str(cm.exception))
+
+
 class EvaluateTest(unittest.TestCase):
     def test_puesto_recall_y_mrr(self):
         out, _ = setup()

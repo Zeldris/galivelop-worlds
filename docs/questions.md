@@ -536,14 +536,18 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 
 ## Q-60
 - Refs: RAG-5
-- Status: open
+- Status: answered
 - Asked: 2026-11-29
 - Question: ¿Cómo se evita que un hecho grande compartido infle el acierto? 11 títulos apuntan al mismo hecho de npcs.md, que da 20 fragmentos: una consulta sobre un personaje acierta con un fragmento de cualquier otro. a) ubicaciones con «trozo» literal, que el devuelto tiene que contener, en los hechos compartidos; b) se deja así y se mira el acierto por tipo de caso en la pasada real; c) dejar sin pareja los títulos que caen en un hecho compartido
 - Recommendation: a: una ubicación puede llevar «trozo», un fragmento literal del texto del hecho; con él, un devuelto solo acierta si su texto lo contiene. Se usa en los hechos que comparten varios títulos y se trocean en muchos fragmentos (npcs.md: 11 títulos sobre 20 fragmentos; Orcos de razas.md: 4 sobre 16); un subagente rellena los trozos. Las demás ubicaciones siguen igual
+- Answer: a
+- Answered: 2026-11-29
 
 ## Q-61
 - Refs: RAG-5
-- Status: open
+- Status: answered
 - Asked: 2026-11-29
 - Question: ¿Qué se hace con el único dudoso de la tabla, «Relaciones entre facciones de Berig (posturas iniciales y conflicto abierto)»? a) sin pareja; b) pareja con sus dos candidatos de facciones-diplomacia.md
 - Recommendation: a: sin pareja. Queda fuera de la medida y se cuenta aparte: el canon solo trae el bando del conflicto, no la matriz de posturas, y con esos candidatos el caso premiaría hechos que no responden la pregunta
+- Answer: a
+- Answered: 2026-11-29

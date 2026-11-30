@@ -6,7 +6,8 @@
         "Las Llanuras del Viento Rojo",
         "Asentamientos",
         "Karot Veku (el Campamento del Clan Serhu)"
-      ]
+      ],
+      "trozo": "los vigías Serhu detectan a cualquiera que se acerque por la"
     }
   ],
   "Armamento orco típico": [
@@ -50,7 +51,8 @@
         "Las Llanuras del Viento Rojo",
         "Asentamientos",
         "Karot Veku (el Campamento del Clan Serhu)"
-      ]
+      ],
+      "trozo": "vigías apostados en las torres de la entrada"
     }
   ],
   "Ciénaga Troncal": [
@@ -197,7 +199,17 @@
         "Las Llanuras del Viento Rojo",
         "Asentamientos",
         "Karot Veku (el Campamento del Clan Serhu)"
-      ]
+      ],
+      "trozo": "plaza central de tierra apisonada, con sendas marcadas por el paso constante"
+    },
+    {
+      "file": "lore-mundo/regiones/llanuras-del-viento-rojo.md",
+      "headings": [
+        "Las Llanuras del Viento Rojo",
+        "Asentamientos",
+        "Karot Veku (el Campamento del Clan Serhu)"
+      ],
+      "trozo": "donde la Terk'ikar y el Kort'ikar reciben a quien cruza la entrada"
     }
   ],
   "Edificios de oficio: un taller por cada oficio": [
@@ -263,7 +275,26 @@
         "Helek Sirik — Razas",
         "Las razas en detalle (añadido 2026-07-19, Claude)",
         "Faerus — \"Los furiosos\""
-      ]
+      ],
+      "trozo": "quien la manada deja sentarse, casi siempre el más fuerte o el más viejo"
+    },
+    {
+      "file": "lore-mundo/razas.md",
+      "headings": [
+        "Helek Sirik — Razas",
+        "Las razas en detalle (añadido 2026-07-19, Claude)",
+        "Faerus — \"Los furiosos\""
+      ],
+      "trozo": "se resuelve con el olfato y no a golpes: el que huele a miedo"
+    },
+    {
+      "file": "lore-mundo/razas.md",
+      "headings": [
+        "Helek Sirik — Razas",
+        "Las razas en detalle (añadido 2026-07-19, Claude)",
+        "Faerus — \"Los furiosos\""
+      ],
+      "trozo": "un acuerdo no obliga a quien se siente"
     },
     {
       "file": "lore-mundo/regiones/margen-silencioso.md",
@@ -311,7 +342,22 @@
       "file": "personajes/npcs.md",
       "headings": [
         "Helek Sirik — NPCs del Presente"
-      ]
+      ],
+      "trozo": "uno de los tres guerreros Serhu pagados en secreto por los Goirntes"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "Se arrancó él mismo la pintura de su clan"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "ataca al primer contacto sin intentar hablar"
     }
   ],
   "El Pacto de la Primera Pieza y la fundación de Kegi (~2.300, provisional)": [
@@ -398,7 +444,17 @@
         "Helek Sirik — Razas",
         "Las razas en detalle (añadido 2026-07-19, Claude)",
         "Orcos — Hijos del Estallido"
-      ]
+      ],
+      "trozo": "Solo tres vías dan ese derecho"
+    },
+    {
+      "file": "lore-mundo/razas.md",
+      "headings": [
+        "Helek Sirik — Razas",
+        "Las razas en detalle (añadido 2026-07-19, Claude)",
+        "Orcos — Hijos del Estallido"
+      ],
+      "trozo": "sin armadura, solo un hacha orca simple, y a muerte"
     }
   ],
   "El arco de Tarkor (mito remoto, no participa en el presente)": [
@@ -634,7 +690,17 @@
         "Helek Sirik — Razas",
         "Las razas en detalle (añadido 2026-07-19, Claude)",
         "Faerus — \"Los furiosos\""
-      ]
+      ],
+      "trozo": "la de la llanura, la más sociable, la mejor curtidora y"
+    },
+    {
+      "file": "lore-mundo/razas.md",
+      "headings": [
+        "Helek Sirik — Razas",
+        "Las razas en detalle (añadido 2026-07-19, Claude)",
+        "Faerus — \"Los furiosos\""
+      ],
+      "trozo": "la única que comercia de verdad, en El Vergel de Kegi"
     },
     {
       "file": "lore-mundo/regiones/llanuras-del-viento-rojo.md",
@@ -652,7 +718,26 @@
         "Helek Sirik — Razas",
         "Las razas en detalle (añadido 2026-07-19, Claude)",
         "Faerus — \"Los furiosos\""
-      ]
+      ],
+      "trozo": "vive en el corazón de la selva y los pantanos donde nació la especie"
+    },
+    {
+      "file": "lore-mundo/razas.md",
+      "headings": [
+        "Helek Sirik — Razas",
+        "Las razas en detalle (añadido 2026-07-19, Claude)",
+        "Faerus — \"Los furiosos\""
+      ],
+      "trozo": "con un pelaje denso y tupido en tonos de corteza y musgo"
+    },
+    {
+      "file": "lore-mundo/razas.md",
+      "headings": [
+        "Helek Sirik — Razas",
+        "Las razas en detalle (añadido 2026-07-19, Claude)",
+        "Faerus — \"Los furiosos\""
+      ],
+      "trozo": "Desde entonces los Faerus de Hashma no talan los árboles viejos"
     },
     {
       "file": "lore-mundo/cronologia-mitica.md",
@@ -838,7 +923,22 @@
       "file": "personajes/npcs.md",
       "headings": [
         "Helek Sirik — NPCs del Presente"
-      ]
+      ],
+      "trozo": "la encontró desorientada en pleno desierto a sus 10 años"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "la deuda de honor de Uhuld hacia la causa Maktor"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "Gloria y honor a los Maktor"
     }
   ],
   "Gorhorn, guerrero del Clan Maktor (único personaje jugable)": [
@@ -855,7 +955,22 @@
       "file": "personajes/npcs.md",
       "headings": [
         "Helek Sirik — NPCs del Presente"
-      ]
+      ],
+      "trozo": "minero y tallador de hielo sílice del Clan Helsig"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "el único amigo de verdad que Gorhorn hizo"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "Hagar es su puerta de entrada natural al clan"
     }
   ],
   "Idiomas de Helek Sirik": [
@@ -904,7 +1019,15 @@
       "file": "personajes/npcs.md",
       "headings": [
         "Helek Sirik — NPCs del Presente"
-      ]
+      ],
+      "trozo": "Lee el agua metiendo la pierna hasta la rodilla"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "Negocia la madera con la Terk'ikar Doshka de igual a igual"
     }
   ],
   "Keseg Sael (los Nabieus del Margen)": [
@@ -928,7 +1051,15 @@
       "file": "personajes/npcs.md",
       "headings": [
         "Helek Sirik — NPCs del Presente"
-      ]
+      ],
+      "trozo": "repite, con una voz que es poco más que aire"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "se sabe de memoria cientos de tablillas del Archivo del Refugio"
     }
   ],
   "Kort'ikar Torgash Ketg, del Clan Serhu": [
@@ -936,7 +1067,22 @@
       "file": "personajes/npcs.md",
       "headings": [
         "Helek Sirik — NPCs del Presente"
-      ]
+      ],
+      "trozo": "líder de guerra orco que busca unificar las facciones"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "Ascendió a Kort'ikar cuando su predecesor murió en el frente"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "Carga en silencio con el peso de la incursión Goirnte"
     }
   ],
   "La Hondonada del Eco (Llanuras del Viento Rojo) — lugar seguro para acampar o descansar": [
@@ -1135,7 +1281,22 @@
       "file": "personajes/npcs.md",
       "headings": [
         "Helek Sirik — NPCs del Presente"
-      ]
+      ],
+      "trozo": "Intenta frenar a los radicales desde la política interna"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "exactamente lo que Dessa vio, lo que Kael Dorn sabe"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "cita de memoria las leyes de los obeliscos, artículo y línea"
     }
   ],
   "Lugares nuevos de la Meseta: El Puesto del Corredor y Las Canteras del Eje": [
@@ -1199,7 +1360,17 @@
         "Las Llanuras del Viento Rojo",
         "Asentamientos",
         "Karot Veku (el Campamento del Clan Serhu)"
-      ]
+      ],
+      "trozo": "cumpla la reputación mínima y una misión propia todavía por definir; protegido, no capturable"
+    },
+    {
+      "file": "lore-mundo/regiones/llanuras-del-viento-rojo.md",
+      "headings": [
+        "Las Llanuras del Viento Rojo",
+        "Asentamientos",
+        "Karot Veku (el Campamento del Clan Serhu)"
+      ],
+      "trozo": "que produciría ese recurso para el Reino del jugador"
     }
   ],
   "Matorral de Cuerno (Llanuras del Viento Rojo)": [
@@ -1218,7 +1389,50 @@
       "file": "personajes/npcs.md",
       "headings": [
         "Helek Sirik — NPCs del Presente"
-      ]
+      ],
+      "trozo": "Ejecuta órdenes radicales en público, pero en privado sospecha que la versión oficial es mentira"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "líder de la facción radical y, por tanto, de la Concordia"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "exmiembro de la facción radical que ayudó a romper el sello"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "cita de memoria las leyes de los obeliscos, artículo y línea"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "repite, con una voz que es poco más que aire"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "cazadora mayor de Jeyselt y quien trata con los Goshg"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "líder de guerra orco que busca unificar las facciones"
     }
   ],
   "NPCs del presente (Berig): los Faerus de Hashma y de Kegi": [
@@ -1226,7 +1440,43 @@
       "file": "personajes/npcs.md",
       "headings": [
         "Helek Sirik — NPCs del Presente"
-      ]
+      ],
+      "trozo": "con el pelaje encanecido en el hocico"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "Pasa las noches en el dosel en forma de Hetris"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "Cuida en una plataforma aparte a los heridos de la manada"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "joven de pelaje menos denso que el resto porque tiene madre de Kegi"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "con una muesca en la oreja izquierda"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "Es el único Faerus que regatea, y lo hace fatal"
     },
     {
       "file": "lore-mundo/regiones/margen-silencioso.md",
@@ -1242,7 +1492,43 @@
       "file": "personajes/npcs.md",
       "headings": [
         "Helek Sirik — NPCs del Presente"
-      ]
+      ],
+      "trozo": "Manipula la Alianza de la Rama Blanca para que su familia acabe gobernando"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "contrabandista del estrecho — uno de los poquísimos que cruza la Niebla"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "ha detectado patrones anómalos en cómo la magia salvaje altera los cuerpos"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "compañera de Cassia en la comisión; decidió callar para salvar su vida"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "El primero en avistar \"luces anómalas\" en el fondo marino"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "traficante de información independiente. Yerin la conoce y sabe que no tiene lealtades"
     }
   ],
   "Objetos de la tanda de Kegi y las Llanuras: Ashi'krul, Desollador de sílice, Ungüento de Espina, Manto de Cornisa, Incisivos de Miruina": [
@@ -1312,7 +1598,26 @@
         "Helek Sirik — Razas",
         "Las razas en detalle (añadido 2026-07-19, Claude)",
         "Orcos — Hijos del Estallido"
-      ]
+      ],
+      "trozo": "un orco no busca venganza, busca redención"
+    },
+    {
+      "file": "lore-mundo/razas.md",
+      "headings": [
+        "Helek Sirik — Razas",
+        "Las razas en detalle (añadido 2026-07-19, Claude)",
+        "Orcos — Hijos del Estallido"
+      ],
+      "trozo": "Un favor hecho a un orco no se olvida: crea una deuda de honor"
+    },
+    {
+      "file": "lore-mundo/razas.md",
+      "headings": [
+        "Helek Sirik — Razas",
+        "Las razas en detalle (añadido 2026-07-19, Claude)",
+        "Orcos — Hijos del Estallido"
+      ],
+      "trozo": "Un orco es fuerte y debe demostrarlo"
     }
   ],
   "Por qué la arena de las Llanuras es magnética": [
@@ -1332,7 +1637,26 @@
         "Helek Sirik — Razas",
         "Las razas en detalle (añadido 2026-07-19, Claude)",
         "Orcos — Hijos del Estallido"
-      ]
+      ],
+      "trozo": "les selló el canalizador con el que cualquier otra raza nace de serie"
+    },
+    {
+      "file": "lore-mundo/razas.md",
+      "headings": [
+        "Helek Sirik — Razas",
+        "Las razas en detalle (añadido 2026-07-19, Claude)",
+        "Orcos — Hijos del Estallido"
+      ],
+      "trozo": "ningún orco lance magia en crudo con las manos"
+    },
+    {
+      "file": "lore-mundo/razas.md",
+      "headings": [
+        "Helek Sirik — Razas",
+        "Las razas en detalle (añadido 2026-07-19, Claude)",
+        "Orcos — Hijos del Estallido"
+      ],
+      "trozo": "absorbieron durante generaciones la misma magia salvaje del Estallido"
     }
   ],
   "Puntos de interés nuevos de Las Llanuras del Viento Rojo": [
@@ -1404,7 +1728,22 @@
       "file": "personajes/npcs.md",
       "headings": [
         "Helek Sirik — NPCs del Presente"
-      ]
+      ],
+      "trozo": "jefa del Clan Serhu; gobierna asentamiento, pastoreo y migraciones"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "Fue ella quien decidió no acoger supervivientes Maktor tras la aniquilación"
+    },
+    {
+      "file": "personajes/npcs.md",
+      "headings": [
+        "Helek Sirik — NPCs del Presente"
+      ],
+      "trozo": "Fría en el cálculo, cálida en el trato, en ese orden"
     }
   ],
   "Toparse con jóvenes orcos cazando en una carrera ritual": [
@@ -1458,7 +1797,17 @@
         "Helek Sirik — Razas",
         "Las razas en detalle (añadido 2026-07-19, Claude)",
         "Orcos — Hijos del Estallido"
-      ]
+      ],
+      "trozo": "su cuerpo se quema y se deja un tótem marcando el lugar donde cayó"
+    },
+    {
+      "file": "lore-mundo/razas.md",
+      "headings": [
+        "Helek Sirik — Razas",
+        "Las razas en detalle (añadido 2026-07-19, Claude)",
+        "Orcos — Hijos del Estallido"
+      ],
+      "trozo": "es la propia tribu quien juzga, después, si vivió con honor"
     },
     {
       "file": "lore-mundo/clanes-orcos.md",
