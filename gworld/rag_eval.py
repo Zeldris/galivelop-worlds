@@ -170,6 +170,7 @@ def evaluate(cases: Sequence[dict], mapping: Mapping, facts: Sequence[Fact], sto
 
     results: list[dict] = []
     no_match: list[str] = []
+    must_pass = {case["id"]: case["debe_pasar"] for case in cases}
     for case in cases:
         wanted: set[str] = set()
         for title in case["esperados"]:
@@ -211,6 +212,7 @@ def evaluate(cases: Sequence[dict], mapping: Mapping, facts: Sequence[Fact], sto
                    "forma_consulta": "accion+region"},
         "casos": results,
         "resumen": {"k": k, "n": n, "recall": recall, "mrr": mrr,
-                    "fallan_obligatorios": [r["id"] for r in results if r["debe_pasar"] and r["puesto"] is None],
+                    "fallan_obligatorios": [r["id"] for r in results if r["debe_pasar"] and r["puesto"] is None]
+                                           + [i for i in no_match if must_pass[i]],  # sin pareja no es un pase
                     "sin_pareja": no_match},
     }

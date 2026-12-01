@@ -11,6 +11,7 @@ Sale con 0, con 1 si un caso con ``debe_pasar`` queda fuera del top k y con 2 si
 import argparse
 import json
 import os
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -105,7 +106,7 @@ def main(argv=None, *, embedder=None, store=None) -> int:
             from gworld.sqlite_store import SqliteStore
             store = SqliteStore(args.db)
         return run(args, embedder, store)
-    except (RagError, PackError, OSError, ValueError) as exc:
+    except (RagError, PackError, OSError, ValueError, sqlite3.Error) as exc:
         print(f"no se puede evaluar: {exc}", file=sys.stderr)
         return 2
 

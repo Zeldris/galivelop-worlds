@@ -1,4 +1,4 @@
 {"id": "gato", "lang": "es", "pair_id": "gato", "pregunta": "¿dónde duerme el gato?", "esperados": ["El Gato Dormilón"], "origen": "semilla", "causa": null, "debe_pasar": true}
 {"id": "sol", "lang": "es", "pair_id": "sol", "pregunta": "¿por dónde sale el sol?", "esperados": ["Amanecer"], "origen": "semilla", "causa": null, "debe_pasar": true}
 {"id": "luna", "lang": "es", "pair_id": "luna", "pregunta": "¿qué alumbra el bosque?", "esperados": ["Luna llena"], "origen": "B", "causa": null, "debe_pasar": false, "region": "el valle"}
-{"id": "dragon", "lang": "es", "pair_id": "dragon", "pregunta": "¿dónde vive el dragón?", "esperados": ["Dragón de Berig"], "origen": "B", "causa": null, "debe_pasar": true}
+{"id": "dragon", "lang": "es", "pair_id": "dragon", "pregunta": "¿dónde vive el dragón?", "esperados": ["Dragón de Berig"], "origen": "B", "causa": null, "debe_pasar": false}

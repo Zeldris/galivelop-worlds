@@ -58,3 +58,9 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 - Leve (revisión RAG-4): tests que esperan un fallo y no comprueban el motivo: `tests/test_sqlite_store.py:65` (`ProgrammingError` sin «not supported»), `:94` (`StoreError` con `k=0`), `:101` (`OperationalError` «disco lleno»), `tests/test_retrieval.py:140` (`test_k_malo_gana_al_indice_vacio`), `tests/store_contract.py:150` (`IndexMismatchError`).
 - Observación (revisión RAG-4): `index` no envuelve sus lotes en un `machine_lock.hold`: cada `embed_checked` toma y suelta el candado, así que otra app puede quedarse la GPU entre dos lotes (con esperas de hasta `lock_timeout` en cada uno). Decidir si `index` sostiene el candado todo el bucle (la reentrada ya lo permite).
 - Leve (revisión RAG-2): `tests/test_rag.py` `test_fallo_interno_no_se_disfraza_de_extra` no limpia `sys.modules["gw_rota_mod"]` al acabar.
+- Leve (revisión de bloque RAG-5): `gworld/rag_eval.py:149` un `trozo` puede cruzar fragmentos y nunca acertar; comprobarlo en `resolve`/`evaluate`.
+- Leve (revisión de bloque RAG-5): `gworld/rag_eval.py:157-158,209` `max_words` duplicado entre `evaluate` e `index`; un dato, un sitio.
+- Leve (revisión de bloque RAG-5): `tools/rag_eval.py:73-74,89` un lote vacío no escribe `rag-eval-reserve.json` ni avisa.
+- Leve (revisión de bloque RAG-5): `tools/rag_eval.py:52-55` exige WMF aunque la reserva sea opcional.
+- Leve (revisión de bloque RAG-5): `tools/rag_mapa.py:187` `if f.exists()` descarta en silencio un `--casos` explícito mal escrito.
+- Leve (revisión de bloque RAG-5): `tests/test_rag_eval.py:358-359` `skipTest` si falta la tabla y `assertTrue` tautológico; afirmar que ningún título queda sin `fact_id`.

@@ -137,6 +137,16 @@ class EvaluateTest(unittest.TestCase):
         self.assertNotIn("dragon", by_id(out))
         self.assertEqual(out["resumen"]["n"], 3)
 
+    def test_obligatorio_sin_pareja_cuenta_como_fallo(self):
+        facts = read_facts(FIX / "canon")
+        emb, store = WordEmbedder(), MemStore()
+        index(facts, store, emb)
+        case = {"id": "h", "pregunta": "¿dragón?", "esperados": ["Sin pareja"], "debe_pasar": True}
+        soft = dict(case, id="s", debe_pasar=False)
+        out = evaluate([case, soft], load_mapping(FIX / "mapa.json"), facts, store, emb, k=4)
+        self.assertEqual(out["resumen"]["fallan_obligatorios"], ["h"])
+        self.assertEqual(out["resumen"]["sin_pareja"], ["h", "s"])
+
     def test_ubicacion_inexistente_es_tabla_desfasada(self):
         facts = read_facts(FIX / "canon")
         with tempfile.TemporaryDirectory() as tmp:
@@ -281,6 +291,25 @@ class ToolTest(unittest.TestCase):
             code, _, err = run_tool(*base_args(mapa=str(old)), embedder=emb)
             self.assertEqual((code, emb.queries), (2, []))
             self.assertIn("desfasada", err)
+
+    def test_db_invalida_sale_con_2_y_dice_por_que(self):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = tool.main([*base_args(), "--db", "/no/existe/x.db"], embedder=WordEmbedder())
+        self.assertEqual(code, 2)
+        self.assertIn("no se puede evaluar", err.getvalue())
+        self.assertIn("unable to open database file", err.getvalue())
+
+    def test_obligatorio_sin_pareja_sale_con_1(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cases = Path(tmp) / "c.jsonl"
+            cases.write_text(json.dumps({"id": "huerfano", "pregunta": "¿y el dragón?",
+                                         "esperados": ["Sin pareja"], "debe_pasar": True}) + "\n", encoding="utf-8")
+            args = base_args()
+            args[args.index("--casos") + 1] = str(cases)
+            code, out, _ = run_tool(*args)
+        self.assertEqual(code, 1)
+        self.assertIn("huerfano", out)
 
     def test_sin_wmf_sale_con_2(self):
         old = os.environ.get("GW_WMF_DIR")
