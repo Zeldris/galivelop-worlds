@@ -74,7 +74,7 @@ escritos sobre el canon, `gworld.rageval/0` como esquema propio.
 - [x] Con el GVE presente, `read_rag_eval` lee la salida y saca el mismo recall y MRR.
 - [x] `tools/rag_eval.py` sale con 1 si un caso con `debe_pasar` queda fuera del top k y con 2 si no puede evaluar
   (sin WMF, sin Ollama, tabla desfasada).
-- [ ] `tools/rag_mapa_tarkor.json` revisada; con WMF presente, todas sus ubicaciones resuelven.
+- [x] `tools/rag_mapa_tarkor.json` revisada; con WMF presente, todas sus ubicaciones resuelven.
 - [x] Importar `gworld.rag_eval` no trae nada fuera de stdlib.
 - [x] Los tests nuevos fallan sin su arreglo (`red-without-fix.sh`).
 - [ ] Línea base con `bge-m3` (pendiente de la persona, en su equipo).

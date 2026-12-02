@@ -9,9 +9,9 @@
 | Campo | Valor |
 |---|---|
 | **Rama** | `ccr-8aaeec3a-h97oxt` (fusionada con `claude/rag-3`, 2026-11-29; esa rama queda sin usar) |
-| **Fase / tarea** | RAG-5 paso 1 hecho y «trozo» en `gworld/rag_eval.py` (Q-60 a; Q-61 a: el dudoso queda sin pareja, ya no está en la tabla) (`gworld/rag_eval.py`, `tools/rag_eval.py`, `tools/rag_mapa.py`, tests con `Embedder` falso y fixtures propios; la salida pasa por `read_rag_eval` del GVE). Faltan el paso 2 (tabla revisada) y el 3 (línea base con `bge-m3`, de la persona). Antes: RAG-4 hecho y revisado; RAG-1 a RAG-3 hechos y revisados; 0.2.0 en `main` (PR #5). Presupuesto de compactaciones: 1 |
+| **Fase / tarea** | RAG-5 paso 1 hecho y «trozo» en `gworld/rag_eval.py` (Q-60 a; Q-61 a: el dudoso queda sin pareja, ya no está en la tabla) (`gworld/rag_eval.py`, `tools/rag_eval.py`, `tools/rag_mapa.py`, tests con `Embedder` falso y fixtures propios; la salida pasa por `read_rag_eval` del GVE). Paso 2 hecho (tabla revisada por la persona, 2026-12-02; resuelve entera contra WMF). Falta el 3 (línea base con `bge-m3`, de la persona). Antes: RAG-4 hecho y revisado; RAG-1 a RAG-3 hechos y revisados; 0.2.0 en `main` (PR #5). Presupuesto de compactaciones: 1 |
 | **Último punto estable** | RAG-6 hecho (`b708738`: 3 leves de `canon.py` y el grep del invariante 4 con `ast`); sin revisión de bloque aún. Antes, revisión de bloque de RAG-5 (`Findings: 2`) |
-| **Siguiente paso** | La persona marca «tabla revisada» de RAG-5; pasada real con `bge-m3`. CHK-1 espera el acceso al GVE. Si cambian ids del canon de Tarkor por RAG-6, comprobarlo en local con `GW_WMF_DIR` |
+| **Siguiente paso** | Pasada real con `bge-m3` (la persona). CHK-1 espera el acceso al GVE. Si cambian ids del canon de Tarkor por RAG-6, comprobarlo en local con `GW_WMF_DIR` |
 | **Check** | `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `python3 .claude/gw/scripts/tests-after-main.py`, `python3 -m unittest discover -s tests -t .`, `python3 .claude/gw/scripts/ci-local.py --validate`: verde (los tests ya van en el check) |
 
 ## Para la próxima publicación
