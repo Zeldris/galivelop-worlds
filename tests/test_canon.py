@@ -42,7 +42,9 @@ def write_calls(code: str) -> list[int]:
         name = fn.id if isinstance(fn, ast.Name) else fn.attr if isinstance(fn, ast.Attribute) else ""
         owner = fn.value.id if isinstance(fn, ast.Attribute) and isinstance(fn.value, ast.Name) else ""
         if name == "open" and owner != "os":
-            mode = node.args[1] if len(node.args) > 1 else next(
+            # open(file, mode) y io.open(file, mode) llevan el modo en segundo lugar; Path.open(mode), en primero
+            pos = 0 if isinstance(fn, ast.Attribute) and owner not in {"io", "codecs"} else 1
+            mode = node.args[pos] if len(node.args) > pos else next(
                 (k.value for k in node.keywords if k.arg == "mode"), None)
             if mode is not None and not (isinstance(mode, ast.Constant) and isinstance(mode.value, str)
                                          and not set(mode.value) & set("wax+")):
@@ -135,9 +137,11 @@ class CanonTest(unittest.TestCase):
         bad = ("import shutil, os\n"
                "open('a', 'w')\nopen('a', mode='ab')\nopen('a', 'r+')\n"
                "shutil.copyfile(1, 2)\nos.replace(1, 2)\np.unlink()\np.touch()\n"
-               "os.open('a', 1)\np.write_text('x')\np.write_bytes(b'')\n")
-        self.assertEqual(len(write_calls(bad)), 10)
-        self.assertEqual(write_calls("open('a')\nopen('a', 'rb')\nopen('a', mode='r')\nx.read_bytes()\n"), [])
+               "os.open('a', 1)\np.write_text('x')\np.write_bytes(b'')\n"
+               "p.open('w')\nPath('a').open('a')\nio.open('a', 'w')\n")
+        self.assertEqual(len(write_calls(bad)), 13)
+        self.assertEqual(write_calls("open('a')\nopen('a', 'rb')\nopen('a', mode='r')\nx.read_bytes()\n"
+                                     "p.open()\np.open('rb')\nio.open('a', 'r')\n"), [])
 
     def test_heading_spaces_normalized(self):
         a = self.ids_of(b"# A   B\nx\n")
