@@ -1,5 +1,5 @@
+import ast
 import os
-import re
 import shutil
 import stat
 import tempfile
@@ -25,6 +25,31 @@ Otra ciudad.
 ## Ciudad
 Una ciudad.
 """
+
+
+_WRITE_METHODS = {"write_text", "write_bytes", "unlink", "touch"}  # métodos de Path, cualquier dueño
+_WRITE_FUNCS = {"os": {"replace", "rename", "remove", "unlink", "open"},
+                "shutil": {"copy", "copy2", "copyfile", "copyfileobj", "copytree", "move", "rmtree"}}
+
+
+def write_calls(code: str) -> list[int]:
+    """Líneas de las llamadas que escriben: open con modo de escritura, os.open, shutil, etc."""
+    found = []
+    for node in ast.walk(ast.parse(code)):
+        if not isinstance(node, ast.Call):
+            continue
+        fn = node.func
+        name = fn.id if isinstance(fn, ast.Name) else fn.attr if isinstance(fn, ast.Attribute) else ""
+        owner = fn.value.id if isinstance(fn, ast.Attribute) and isinstance(fn.value, ast.Name) else ""
+        if name == "open" and owner != "os":
+            mode = node.args[1] if len(node.args) > 1 else next(
+                (k.value for k in node.keywords if k.arg == "mode"), None)
+            if mode is not None and not (isinstance(mode, ast.Constant) and isinstance(mode.value, str)
+                                         and not set(mode.value) & set("wax+")):
+                found.append(node.lineno)
+        elif name in _WRITE_METHODS or name in _WRITE_FUNCS.get(owner, ()):
+            found.append(node.lineno)
+    return found
 
 
 class CanonTest(unittest.TestCase):
@@ -96,18 +121,47 @@ class CanonTest(unittest.TestCase):
                 p.chmod(p.stat().st_mode | stat.S_IWUSR)
 
     def test_no_write_modes_in_module(self):
-        # Invariante 4: ningún módulo del kit abre archivos en escritura. Cuando un
-        # módulo tenga que escribir artefactos derivados, se añade aquí con su motivo.
+        # Invariante 4: ningún módulo del kit escribe en disco. Cuando un módulo tenga
+        # que escribir artefactos derivados, se añade aquí con su motivo.
         root = Path(__file__).resolve().parent.parent / "gworld"
+        allowed = {"machine_lock.py"}  # abre el archivo de candado (os.open O_RDWR|O_CREAT), no el canon
         for src in sorted(root.rglob("*.py")):
-            code = src.read_text(encoding="utf-8")
-            # quita el docstring del módulo para no coincidir con su prosa
-            if code.lstrip().startswith('"""'):
-                code = code.split('"""', 2)[2]
+            if src.name in allowed:
+                continue
             with self.subTest(module=str(src.relative_to(root))):
-                self.assertIsNone(re.search(r"open\([^)]*['\"][^'\"]*[wax+][^'\"]*['\"]", code))
-                self.assertNotIn("write_text", code)
-                self.assertNotIn("write_bytes", code)
+                self.assertEqual(write_calls(src.read_text(encoding="utf-8")), [])
+
+    def test_write_detector_sees_writes(self):
+        bad = ("import shutil, os\n"
+               "open('a', 'w')\nopen('a', mode='ab')\nopen('a', 'r+')\n"
+               "shutil.copyfile(1, 2)\nos.replace(1, 2)\np.unlink()\np.touch()\n"
+               "os.open('a', 1)\np.write_text('x')\np.write_bytes(b'')\n")
+        self.assertEqual(len(write_calls(bad)), 10)
+        self.assertEqual(write_calls("open('a')\nopen('a', 'rb')\nopen('a', mode='r')\nx.read_bytes()\n"), [])
+
+    def test_heading_spaces_normalized(self):
+        a = self.ids_of(b"# A   B\nx\n")
+        self.assertEqual(a, self.ids_of(b"# A B\nx\n"))
+        self.assertEqual(a[0].headings, ("A B",))
+
+    def test_backtick_info_string_does_not_open_fence(self):
+        (self.canon / "f.md").write_bytes(b"# T\n```a`b\n## real\n~~~a`b\n# oculto\n~~~\n")
+        f = [f for f in read_facts(self.canon) if f.file == "f.md"]
+        self.assertEqual([x.headings for x in f], [("T",), ("T", "real")])
+        self.assertIn("# oculto", f[1].text)
+
+    def test_closing_sequence_alone(self):
+        (self.canon / "h.md").write_bytes(b"# #\na\n## ##\nb\n# c #\nd\n# e#\nf\n")
+        f = [f for f in read_facts(self.canon) if f.file == "h.md"]
+        self.assertEqual([x.headings for x in f], [("",), ("", ""), ("c",), ("e#",)])
+
+    def test_uppercase_extension_not_a_fact_source(self):
+        (self.canon / "U.MD").write_bytes(b"# U\nhola\n")
+        self.assertIn("U.MD", [f.file for f in read_facts(self.canon)])
+
+    def ids_of(self, data):
+        (self.canon / "z.md").write_bytes(data)
+        return [f for f in read_facts(self.canon) if f.file == "z.md"]
 
     def test_index_valid(self):
         make(self.d, canon_files={"a.md": DOC, "sub/b.md": b"# B\nhola\n"})

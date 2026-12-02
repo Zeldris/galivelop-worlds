@@ -37,8 +37,10 @@ from gworld.pack import PackError, WorldPack, canon_digest
 from gworld.schema import validate
 from gworld.schemas import load_schema
 
-_HEADING = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$")
-_FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+_HEADING = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*))?$")
+_CLOSING = re.compile(r"(?:^|[ \t]+)#+$")
+# CommonMark: la info string de una valla de comillas invertidas no lleva comillas invertidas
+_FENCE = re.compile(r"^ {0,3}(`{3,}(?=[^`]*$)|~{3,})")
 
 
 @dataclass(frozen=True)
@@ -101,7 +103,8 @@ def split_sections(source: str) -> list[tuple[tuple[str, ...], str]]:
             level = len(h.group(1))
             while stack and stack[-1][0] >= level:
                 stack.pop()
-            stack.append((level, (h.group(2) or "").strip()))
+            title = _CLOSING.sub("", (h.group(2) or "").strip())
+            stack.append((level, re.sub(r"[ \t]+", " ", title).strip()))
             continue
         buf.append(line)
     flush()
@@ -119,7 +122,7 @@ def _files(path: Path) -> list[tuple[str, Path]]:
     for dirpath, dirnames, filenames in os.walk(path, followlinks=False, onerror=onerror):
         for name in filenames:
             f = Path(dirpath, name)
-            if not name.endswith(".md") or not f.is_file():
+            if not name.lower().endswith(".md") or not f.is_file():
                 continue
             if f.is_symlink() and base not in f.resolve().parents:
                 raise PackError("canon_outside", f"el archivo del canon {f} apunta fuera del canon")
