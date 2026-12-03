@@ -37,7 +37,9 @@ Saber por qué 6 casos con `debe_pasar` de WMF quedan fuera del top 4 de `retrie
   - **`lugar-acampar`: recuperación.** El texto de `La Hondonada del Eco` no contiene ni «Hondonada» ni «acampar»: el
     nombre solo vive en el encabezado, que no se embebe. Gana un hecho de una frase («Especies que aparecen…»).
   - Experimento: embeber la ruta de encabezados + texto deja work en 0,532 / 0,408 (29 casos ganan, 29 pierden), baja la
-    reserva a 0,400 / 0,317 y solo arregla `lugar-acampar` (puesto 4). No es un arreglo limpio.
+    reserva a 0,400 / 0,317 y solo arregla `lugar-acampar` (puesto 4). Solo el último encabezado: work 0,521 / 0,402 (22 ganan, 27
+    pierden), reserva 0,475 / 0,371, y rompe `lugar-acampar-en`, `a-geografia-global-de-helek-sirik-1-en` y
+    `a-fauna-de-cristal-helado-1-en`. Ninguna de las dos es un arreglo limpio. Arreglo pendiente de Q-68 a Q-70.
 
 ## Verification
 

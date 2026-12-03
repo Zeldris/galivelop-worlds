@@ -605,3 +605,24 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: a) investigar primero los 6 debe_pasar en una tarea nueva (RAG-7), sin tocar la línea base; la orden sigue saliendo con 1 hasta entonces
 - Answer: a
 - Answered: 2026-12-03
+
+## Q-68
+- Refs: RAG-7
+- Status: open
+- Asked: 2026-12-03
+- Question: Hagar (×2) y Maktor (×3) fallan porque la tabla solo admite una sección y los devueltos del top 4 también responden. Propuesta de parejas nuevas: «Hagar Kiugh, del Clan Helsig» → clanes-orcos.md > Clan Helsig (trozo «forjó una amistad real con un orco de la tribu») y personajes.md > 5. ORCOS — Gorhorn (trozo «con quien entabló amistad durante esos 3 meses»); «Clan Maktor — aniquilado dos veces» → clanes-orcos.md > Historia profunda > El primer golpe (sin trozo) y > Clan Serhu (trozo «aniquilaban lo que quedaba de los Maktor»). ¿a) añadirlas, b) añadir solo algunas (di cuáles), c) no tocar la tabla y llevar los 5 a RAG-8?
+- Recommendation: a) se amplía la tabla con trozo (acotado a lo que responde, no a la sección entera); con eso pasan los 5 casos y la línea base solo puede subir. La revisas tú antes de medir
+
+## Q-69
+- Refs: RAG-7
+- Status: open
+- Asked: 2026-12-03
+- Question: lugar-acampar falla por recuperación: el texto de La Hondonada del Eco no contiene ni «Hondonada» ni «acampar» (solo el encabezado, que no se embebe). Embeber encabezados lo arregla pero no mejora el total (ruta entera: work 0,532 igual y reserva 0,425→0,400; solo el último: work 0,521 y rompe 3 debe_pasar). ¿a) dejarlo como fallo conocido y llevarlo a RAG-8, b) seguir probando variantes en RAG-7 (p. ej. encabezado solo en hechos cortos), c) otra?
+- Recommendation: a) acampar se queda como fallo conocido y pasa a RAG-8 junto con el troceo de npcs.md; RAG-7 se cierra con la orden saliendo con 1 solo por ese caso (cambia su criterio de aceptación)
+
+## Q-70
+- Refs: RAG-7
+- Status: open
+- Asked: 2026-12-03
+- Question: ¿La 0.4 (W3 RAG) va a main a) antes de seguir con RAG-7, b) al cerrar RAG-7, o c) después de RAG-8?
+- Recommendation: b) la 0.4 va a main al cerrar RAG-7, antes de RAG-8: RAG-8 es una investigación abierta y no tiene por qué retener lo ya revisado
