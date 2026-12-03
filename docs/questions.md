@@ -578,3 +578,10 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: a) quitar la pareja 2 (Ciénaga Troncal: Lodo Negro, Holdo y tributo), que encaja a medias y sin trozo; dejar la 1 (tormenta magnética), que el trozo ya acota
 - Answer: a
 - Answered: 2026-12-03
+
+## Q-65
+- Refs: RAG-6
+- Status: open
+- Asked: 2026-12-03
+- Question: ¿Qué leves entran en RAG-6? a) los 4: (1) espacios en los encabezados normalizados, que cambia ids si algún encabezado del canon tiene espacios dobles; (2) _FENCE sin comilla invertida en el info string y '# #' sin dar un encabezado '#'; (3) .md sin distinguir mayúsculas, y canon_digest hashea solo lo que da hechos; (4) el grep de escrituras de tests/test_canon.py sin falsos positivos con open() de lectura y viendo shutil.copy*, os.replace, unlink, touch y os.open; b) solo (2), (3) y (4), y (1) sigue como pendiente; c) otra selección (di los números)
+- Recommendation: a) entran los 4; el de los espacios solo si no cambia ningún id del mundo de ejemplo, de Tarkor ni de la tabla de RAG-5 (lo compruebo con un test antes de tocar nada)
