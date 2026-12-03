@@ -94,6 +94,7 @@ escritos sobre el canon, `gworld.rageval/0` como esquema propio.
 
 - 2026-11-29 — Paso 2: `tools/rag_mapa_tarkor.json` propuesta por un subagente (89 pareja, 0 sin pareja, 1 dudoso) y `docs/records/rag-5-revision-tabla.md` para la persona (dudoso y muestra de 10, semilla 59); «tabla revisada» sigue sin marcar hasta que la persona revise.
 - 2026-12-03 — Q-60: a (campo `trozo` en las ubicaciones, con tests) y Q-61: a (el dudoso de relaciones entre facciones de Berig queda sin pareja; ya no estaba en la tabla).
+- 2026-12-03 — Trozos: 50 ubicaciones de la tabla llevan `trozo` (los 12 hechos compartidos; cada trozo cae en un solo fragmento del hecho). Sin trozo quedan «Ciénaga Troncal» y «Clan Serhu y la casta de Ketg» (su título ocupa el hecho entero), «NPCs del presente (Berig)» y «Los Ciclos históricos de Helek Sirik» (resumen de la mayor parte del hecho) y los títulos de hechos que no comparten, que no se tocan.
 
 - 2026-11-29 — Paso 1: `gworld/rag_eval.py` (`load_cases`, `load_mapping`, `resolve`, `evaluate`), `tools/rag_eval.py`
   (`main` con `embedder` y `store` inyectables), `tools/rag_mapa.py` y `tests/test_rag_eval.py` con fixtures propios en
