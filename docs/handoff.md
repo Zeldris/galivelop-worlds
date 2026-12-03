@@ -11,7 +11,7 @@
 | **Rama** | `claude/rag-3` (desde `ccr-8aaeec3a-h97oxt`, sesión de la nube parada según la persona el 2026-11-28) |
 | **Fase / tarea** | RAG-6 hecho y revisado (Q-65: a; revisión de bloque con 6 arreglos, `9fc00b3`). RAG-5 pasos 1 y 2 hechos; falta el paso 3 (línea base con `bge-m3`, de la persona). Antes: RAG-1 a RAG-4 hechos y revisados; 0.2.0 en `main` (PR #5). Presupuesto de compactaciones: 1 |
 | **Último punto estable** | Revisión de bloque de RAG-6 (`Findings: 6`, `9fc00b3`); check en verde (440 tests, Tarkor en local) |
-| **Siguiente paso** | Paso 3 de RAG-5: la persona corre `python3 -m tools.rag_eval` con `bge-m3` en su equipo (con WMF y Ollama) y se apunta la línea base; con ella se cierra RAG-5 y la 0.4 (W3 RAG) queda lista para las fases antes de `main`. CHK-1 sigue esperando Q-58 (batería del GVE) |
+| **Siguiente paso** | Esperar Q-66 y Q-67 (línea base de RAG-5 con `bge-m3`, ya medida: work 0,532 / 0,405, reserva 0,425 / 0,350, 6 `debe_pasar` fuera del top 4; detalle en `docs/tasks/RAG-5.md`). Con la respuesta se cierra RAG-5 o se abre la tarea de estudio; luego la 0.4 (W3 RAG) a las fases antes de `main`. CHK-1 sigue esperando Q-58 (batería del GVE) |
 | **Check** | `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `python3 .claude/gw/scripts/tests-after-main.py`, `python3 -m unittest discover -s tests -t .`, `python3 .claude/gw/scripts/ci-local.py --validate`: verde (los tests ya van en el check) |
 
 ## Para la próxima publicación
