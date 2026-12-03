@@ -80,7 +80,7 @@ Lo decide: el GVE con umbral. Invariantes: 12 y 13.
   índice (ADR 0006).
 - [x] RAG-4 `index` y `retrieve(query, k)`; consultar con otro modelo falla y pide reindexar.
 - [ ] RAG-5 Acierto de recuperación en el GVE, empezando por `rag-casos.jsonl` de WMF, y su umbral.
-- [x] RAG-6 Barrido de leves de `gworld/canon.py` (líneas 20 a 22 de `docs/records/pending.md`: espacios en los encabezados, `_FENCE` con comilla invertida y `# #`, `.md` distinguiendo mayúsculas) y del grep de escrituras de `tests/test_canon.py` (línea 18); tras RAG-3, la persona elige cuáles entran.
+- [x] RAG-6 Barrido de leves de `gworld/canon.py` (espacios en los encabezados, `_FENCE` con comilla invertida y `# #`, `.md` sin distinguir mayúsculas, también en la huella del canon) y del grep de escrituras de `tests/test_canon.py`; los que entran los decidió la persona en Q-65 (`docs/questions.md`); detalle en [RAG-6](tasks/RAG-6.md).
 
 ## 0.5 — W5 Mundo vivo
 

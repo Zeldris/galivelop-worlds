@@ -9,7 +9,7 @@ from unittest import mock
 from pathlib import Path
 
 from gworld.canon import canon_index, normalize, read_facts
-from gworld.pack import PackError, load_pack
+from gworld.pack import PackError, canon_digest, load_pack
 from tests.test_pack import make
 
 DOC = b"""intro
@@ -32,12 +32,52 @@ _WRITE_ATTRS = {"write_text", "write_bytes", "unlink", "touch", "mkdir", "makedi
                 "rmdir", "removedirs", "truncate", "symlink_to", "hardlink_to", "chmod"}
 # Nombres que también tiene ``str`` o un almacén propio: solo cuentan sobre ``os``/``shutil``.
 _WRITE_ATTRS_MODULE = {"replace", "rename", "copy", "move", "remove"}
-# Módulos que escriben a propósito, con su motivo (fuera del canon, que es de solo lectura).
-_WRITES_ALLOWED = {"machine_lock.py": "fichero de cerrojo en el estado de la máquina, nunca en el canon"}
+# Funciones de módulo que escriben (o crean archivos) llamadas como ``mod.f`` o importadas sueltas.
+_WRITE_FUNCS = {
+    "os": {"open", "write", "ftruncate", "symlink", "link", "mkfifo", "replace", "rename", "remove", "unlink",
+           "makedirs", "mkdir", "rmdir", "removedirs", "truncate", "chmod"},
+    "shutil": {"copy", "copy2", "copyfile", "copyfileobj", "copymode", "copystat", "copytree",
+               "move", "rmtree"},
+    "sqlite3": {"connect"},
+    "tempfile": {"mkstemp", "mkdtemp", "NamedTemporaryFile", "TemporaryFile"},
+}
+# Módulos de gworld/ que escriben a propósito (nunca en el canon, que es de solo lectura): ruta
+# relativa a gworld/ -> (llamadas permitidas, motivo). Cualquier otra escritura en ellos falla.
+_WRITES_ALLOWED = {
+    "machine_lock.py": ({"os.open", "os.write", "os.ftruncate", "mkdir"},
+                        "fichero de cerrojo en el estado de la máquina, nunca en el canon"),
+    "sqlite_store.py": ({"sqlite3.connect"}, "índice RAG en SQLite, nunca en el canon"),
+}
 
 
-def write_calls(code: str) -> list[int]:
-    """Líneas de las llamadas que escriben en disco (AST: no mira comentarios ni cadenas)."""
+def write_calls(code: str, named: bool = False) -> list:
+    """Llamadas que escriben en disco (AST: no mira comentarios ni cadenas).
+
+    Devuelve las líneas o, con ``named``, pares ``(línea, nombre)`` (``os.open``, ``mkdir``…).
+
+    Límites conocidos: es un análisis sintáctico, sin tipos. No ve escrituras indirectas
+    (``getattr(os, "remove")``, funciones guardadas en variables, ``Path.open`` con modo calculado
+    en otra parte cuenta como escritura por prudencia), ni librerías que escriben por dentro.
+    ``x.open(arg)`` de un objeto cualquiera (``tarfile``, ``gzip``, ``Image``…) solo cuenta con un
+    modo de escritura explícito; ``x.replace(a)`` / ``x.rename(a)`` cuentan como ``Path`` solo con
+    un único argumento posicional sin keywords, y nunca sobre ``dataclasses``.
+    """
+    tree = ast.parse(code)
+    # alias de módulos (``import os as o``) y nombres sueltos (``from shutil import copy as c``)
+    mod_alias: dict[str, str] = {m: m for m in _WRITE_FUNCS}
+    loose: dict[str, str] = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for a in node.names:
+                if a.name in _WRITE_FUNCS:
+                    mod_alias[a.asname or a.name] = a.name
+        elif isinstance(node, ast.ImportFrom) and node.module in _WRITE_FUNCS:
+            for a in node.names:
+                if a.name in _WRITE_FUNCS[node.module]:
+                    loose[a.asname or a.name] = f"{node.module}.{a.name}"
+                elif node.module == "os" and a.name == "fdopen":
+                    loose[a.asname or a.name] = "os.fdopen"
+
     def writes_mode(call: ast.Call, pos: int) -> bool:
         mode = call.args[pos] if len(call.args) > pos else next(
             (k.value for k in call.keywords if k.arg == "mode"), None)
@@ -48,29 +88,45 @@ def write_calls(code: str) -> list[int]:
         return True  # modo no literal: no se puede garantizar que sea de lectura
 
     hits = []
-    for node in ast.walk(ast.parse(code)):
+    for node in ast.walk(tree):
         if not isinstance(node, ast.Call):
             continue
         f = node.func
+        name = None
+        mod = mod_alias.get(f.value.id) if isinstance(f, ast.Attribute) and isinstance(f.value, ast.Name) else None
         if isinstance(f, ast.Name) and f.id == "open":
-            bad = writes_mode(node, 1)
-        elif isinstance(f, ast.Attribute) and f.attr == "open":
-            # os.open(path, flags): cualquier llamada; Path.open(mode) / io.open(path, mode)
-            if isinstance(f.value, ast.Name) and f.value.id == "os":
-                bad = True
-            elif isinstance(f.value, ast.Name) and f.value.id in {"io", "codecs"}:
-                bad = writes_mode(node, 1)
+            name = "open" if writes_mode(node, 1) else None
+        elif isinstance(f, ast.Name) and f.id in loose:
+            full = loose[f.id]
+            if full == "os.fdopen":
+                name = full if writes_mode(node, 1) else None
             else:
-                bad = writes_mode(node, 0)
+                name = full
+        elif isinstance(f, ast.Attribute) and mod is not None:
+            if mod == "os" and f.attr == "fdopen":
+                name = "os.fdopen" if writes_mode(node, 1) else None
+            elif f.attr in _WRITE_FUNCS[mod]:
+                name = f"{mod}.{f.attr}"
+        elif isinstance(f, ast.Attribute) and f.attr == "open":
+            # io.open(path, mode) / codecs.open; Path.open(mode) y cualquier otro x.open(...)
+            # solo con un modo de escritura explícito.
+            if isinstance(f.value, ast.Name) and f.value.id in {"io", "codecs"}:
+                name = "open" if writes_mode(node, 1) else None
+            else:
+                mode = node.args[0] if node.args else next(
+                    (k.value for k in node.keywords if k.arg == "mode"), None)
+                if (isinstance(mode, ast.Constant) and isinstance(mode.value, str)
+                        and any(c in mode.value for c in "wax+")):
+                    name = "open"
         elif isinstance(f, ast.Attribute):
-            bad = f.attr in _WRITE_ATTRS or (
-                f.attr in _WRITE_ATTRS_MODULE and isinstance(f.value, ast.Name) and f.value.id in {"os", "shutil"}
-            ) or (f.attr in {"replace", "rename"} and len(node.args) + len(node.keywords) == 1
-                  and not (isinstance(f.value, ast.Constant) or isinstance(f.value, ast.JoinedStr)))
-        else:
-            bad = False
-        if bad:
-            hits.append(node.lineno)
+            if f.attr in _WRITE_ATTRS:
+                name = f.attr
+            elif (f.attr in {"replace", "rename"} and len(node.args) == 1 and not node.keywords
+                  and not isinstance(f.value, (ast.Constant, ast.JoinedStr))
+                  and not (isinstance(f.value, ast.Name) and f.value.id == "dataclasses")):
+                name = f.attr
+        if name is not None:
+            hits.append((node.lineno, name) if named else node.lineno)
     return hits
 
 
@@ -143,26 +199,46 @@ class CanonTest(unittest.TestCase):
                 p.chmod(p.stat().st_mode | stat.S_IWUSR)
 
     def test_no_write_modes_in_module(self):
-        # Invariante 4: ningún módulo del kit escribe en disco. Cuando un
-        # módulo tenga que escribir artefactos derivados, se añade aquí con su motivo.
+        # Invariante 4: ningún módulo del kit escribe en el canon. Los que escriben fuera de él
+        # (cerrojo, índice RAG) están en _WRITES_ALLOWED con sus llamadas permitidas y su motivo.
         root = Path(__file__).resolve().parent.parent / "gworld"
         for src in sorted(root.rglob("*.py")):
-            if src.name in _WRITES_ALLOWED:
-                continue
-            with self.subTest(module=str(src.relative_to(root))):
-                self.assertEqual(write_calls(src.read_text(encoding="utf-8")), [])
+            rel = src.relative_to(root).as_posix()
+            allowed = _WRITES_ALLOWED.get(rel, (set(), ""))[0]
+            with self.subTest(module=rel):
+                calls = write_calls(src.read_text(encoding="utf-8"), named=True)
+                self.assertEqual([c for c in calls if c[1] not in allowed], [])
+
+    def test_writes_allowed_are_used(self):
+        root = Path(__file__).resolve().parent.parent / "gworld"
+        for rel, (allowed, _why) in _WRITES_ALLOWED.items():
+            with self.subTest(module=rel):
+                names = {n for _, n in write_calls((root / rel).read_text(encoding="utf-8"), named=True)}
+                self.assertEqual(names, allowed)
 
     def test_write_detector_sees_writes(self):
         for code in ("open(p, 'w')", "open(p, mode='a+')", "os.open(p, 1)", "shutil.copyfile(a, b)",
                      "shutil.copytree(a, b)", "os.replace(a, b)", "os.rename(a, b)", "p.unlink()",
                      "p.touch()", "p.mkdir()", "shutil.rmtree(p)", "p.write_text('x')",
-                     "p.write_bytes(b'x')", "p.open('wb')", "p.replace(q)", "p.rename(q)", "shutil.move(a, b)"):
+                     "p.write_bytes(b'x')", "p.open('wb')", "p.replace(q)", "p.rename(q)", "shutil.move(a, b)",
+                     "sqlite3.connect(p)", "os.write(fd, b'x')", "os.symlink(a, b)", "os.link(a, b)",
+                     "os.mkfifo(p)", "os.ftruncate(fd, 0)", "os.fdopen(fd, 'w')", "tempfile.mkstemp()", "tempfile.mkdtemp()",
+                     "tempfile.NamedTemporaryFile()", "tempfile.TemporaryFile()",
+                     "from shutil import copy\ncopy(a, b)", "from os import remove as rm\nrm(p)",
+                     "import sqlite3 as sq\nsq.connect(p)", "from tempfile import mkstemp\nmkstemp()"):
             with self.subTest(code=code):
                 self.assertEqual(len(write_calls(code)), 1, code)
 
     def test_write_detector_ignores_reads(self):
         code = "open(p)\nopen(p, 'rb')\nopen(p, mode='r')\np.read_bytes()\n'a'.replace('a', 'b')\ns.replace('a', 'b')\n# open(p, 'w')\ns = \"open(p, 'w')\""
         self.assertEqual(write_calls(code), [])
+
+    def test_write_detector_no_false_positives(self):
+        for code in ("datetime.now().replace(microsecond=0)", "dataclasses.replace(o, x=1)",
+                     "tarfile.open(p)", "gzip.open(p)", "Image.open(p)", "os.fdopen(fd)",
+                     "os.fdopen(fd, 'rb')", "d.replace(tzinfo=None)", "s.replace(a, b, 1)"):
+            with self.subTest(code=code):
+                self.assertEqual(write_calls(code), [], code)
 
     def test_heading_whitespace_collapsed(self):
         (self.canon / "x.md").write_bytes(b"# A   B\t C\nhola\n")
@@ -191,6 +267,21 @@ class CanonTest(unittest.TestCase):
         (self.canon / "n.Md").write_bytes(b"# N\nhola\n")
         files = {f.file for f in read_facts(self.canon)}
         self.assertTrue({"m.MD", "n.Md"} <= files)
+
+    def test_digest_only_md_files(self):
+        before = canon_digest(self.canon)
+        (self.canon / "notes.txt").write_bytes(b"no es canon")
+        self.assertEqual(canon_digest(self.canon), before)
+        (self.canon / "X.MD").write_bytes(b"# X\n")
+        self.assertNotEqual(canon_digest(self.canon), before)
+
+    def test_digest_checks_non_md_symlinks(self):
+        (self.d / "fuera.txt").write_bytes(b"x")
+        (self.canon / "l.txt").symlink_to(self.d / "fuera.txt")
+        with self.assertRaises(PackError) as cm:
+            canon_digest(self.canon)
+        self.assertEqual(cm.exception.code, "canon_outside")
+        self.assertIn("apunta fuera del canon", str(cm.exception))
 
     def test_index_valid(self):
         make(self.d, canon_files={"a.md": DOC, "sub/b.md": b"# B\nhola\n"})

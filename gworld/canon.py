@@ -33,7 +33,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from gworld.pack import PackError, WorldPack, canon_digest
+from gworld.pack import PackError, WorldPack, canon_digest, is_canon_file
 from gworld.schema import validate
 from gworld.schemas import load_schema
 
@@ -123,7 +123,7 @@ def _files(path: Path) -> list[tuple[str, Path]]:
     for dirpath, dirnames, filenames in os.walk(path, followlinks=False, onerror=onerror):
         for name in filenames:
             f = Path(dirpath, name)
-            if not name.lower().endswith(".md") or not f.is_file():
+            if not is_canon_file(name) or not f.is_file():
                 continue
             if f.is_symlink() and base not in f.resolve().parents:
                 raise PackError("canon_outside", f"el archivo del canon {f} apunta fuera del canon")
