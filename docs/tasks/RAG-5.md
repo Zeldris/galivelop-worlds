@@ -39,7 +39,10 @@ Decisiones (Q-54 a Q-58, 2026-11-29, todas a):
     vacía de texto); opcionales `debe_pasar` (bool; si falta, `false`, como `ragEval.ts`), `lang`, `pair_id`, `origen`, `causa` y `region`. Una línea
     mala da `RagError` con el archivo y el número de línea.
   - `load_mapping(path) -> dict[str, list[tuple[str, tuple[str, ...]]]]`: JSON `{"<título de WMF>": [{"file": …,
-    "headings": [...]}, ...]}`; las claves se comparan con `strip().lower()`, como WMF.
+    "headings": [...]}, ...]}`; las claves se comparan con `strip().lower()`, como WMF. Una ubicación puede llevar
+    `trozo` (Q-60: a), un fragmento literal del texto del hecho: un devuelto de ese hecho solo acierta si su texto lo
+    contiene. Se usa en los hechos que comparten varios títulos y se trocean en 3 o más fragmentos; un trozo que no
+    está en ningún fragmento del hecho es tabla desfasada.
   - `resolve(mapping, facts) -> dict[str, set[str]]`: título → `fact_id`s; una ubicación sin hecho da `RagError`
     que nombra la ubicación y dice que la tabla está desfasada.
   - `evaluate(cases, mapping, facts, store, embedder, *, k=4, max_words=200) -> dict`: por caso, consulta
@@ -90,6 +93,7 @@ escritos sobre el canon, `gworld.rageval/0` como esquema propio.
 - 2026-11-29: revisión del paso 1 en la sesión: la tabla desfasada falla antes de indexar (sin gastar GPU), y un devuelto sin pareja cuyo último encabezado coincide con un esperado del caso lleva el archivo en el título, para que el GVE no lo cuente como acierto.
 
 - 2026-11-29 — Paso 2: `tools/rag_mapa_tarkor.json` propuesta por un subagente (89 pareja, 0 sin pareja, 1 dudoso) y `docs/records/rag-5-revision-tabla.md` para la persona (dudoso y muestra de 10, semilla 59); «tabla revisada» sigue sin marcar hasta que la persona revise.
+- 2026-12-03 — Q-60: a (campo `trozo` en las ubicaciones, con tests) y Q-61: a (el dudoso de relaciones entre facciones de Berig queda sin pareja; ya no estaba en la tabla).
 
 - 2026-11-29 — Paso 1: `gworld/rag_eval.py` (`load_cases`, `load_mapping`, `resolve`, `evaluate`), `tools/rag_eval.py`
   (`main` con `embedder` y `store` inyectables), `tools/rag_mapa.py` y `tests/test_rag_eval.py` con fixtures propios en

@@ -108,6 +108,45 @@ class EvaluateTest(unittest.TestCase):
         self.assertIn("desfasada", str(cm.exception))
         self.assertIn("Lobo", str(cm.exception))
 
+    def _trozo(self, piece, max_words=3):
+        facts = read_facts(FIX / "canon")
+        emb, store = WordEmbedder(), MemStore()
+        index(facts, store, emb, max_words=max_words)
+        mapping = {"el gato dormilón": [("animales.md", ("Animales", "Gato"), piece)]}
+        case = load_cases(FIX / "casos.jsonl")[0]
+        return evaluate([case], mapping, facts, store, emb, k=4, max_words=max_words)["casos"][0]
+
+    def test_trozo_acierta_solo_con_el_fragmento_que_lo_contiene(self):
+        got = self._trozo("gato\n  duerme")  # los espacios se colapsan
+        self.assertEqual(got["puesto"], 1)
+        got = self._trozo("de la torre.")
+        first = got["devueltos"][0]
+        self.assertNotEqual(first["titulo"], "El Gato Dormilón")  # mismo hecho, otro fragmento: no acierta
+        self.assertNotEqual(got["puesto"], 1)
+        self.assertEqual(sum(d["titulo"] == "El Gato Dormilón" for d in got["devueltos"]),
+                         1 if got["puesto"] else 0)  # el GVE saca el mismo puesto por título
+
+    def test_trozo_que_no_esta_es_tabla_desfasada(self):
+        with self.assertRaises(RagError) as cm:
+            self._trozo("el gato vuela")
+        self.assertIn("desfasada", str(cm.exception))
+        self.assertIn("el gato vuela", str(cm.exception))
+
+    def test_trozo_partido_entre_fragmentos_es_tabla_desfasada(self):
+        with self.assertRaises(RagError) as cm:
+            self._trozo("duerme en")  # «El gato duerme» | «en el tejado»
+        self.assertIn("troceado a 3 palabras", str(cm.exception))
+
+    def test_trozo_vacio_o_no_texto_falla_al_cargar(self):
+        for bad in ("  ", 3):
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "mapa.json"
+                path.write_text(json.dumps({"Gato": [{"file": "a.md", "headings": [], "trozo": bad}]}),
+                                encoding="utf-8")
+                with self.assertRaises(RagError) as cm:
+                    load_mapping(path)
+            self.assertIn("«trozo»", str(cm.exception))
+
     def test_titulos_se_comparan_sin_mayusculas_ni_bordes(self):
         facts = read_facts(FIX / "canon")
         ids = resolve(load_mapping(FIX / "mapa.json"), facts)
