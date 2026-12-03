@@ -57,6 +57,14 @@ Diez títulos con pareja, elegidos al azar con semilla fija 59 (`random.seed(59)
    - `items-y-catalogo/items.md` > Armamento y loot — Llanuras del Viento Rojo (añadido 2026-07-17, Claude)
    - Motivo: Armamento y loot de las Llanuras.
 
+## Parejas débiles (al poner los trozos, 2026-12-03)
+
+Las vio el subagente que puso los trozos de Q-60; siguen en la tabla hasta que la persona diga otra cosa.
+
+1. **Tormenta de arena magnética durante un viaje** → `lore-mundo/genesis.md` > … > Por qué la arena de las Llanuras es magnética. WMF habla del obstáculo de viaje (orientarse, resistencia, refugio); el hecho explica la causa física. El trozo lo acota al fragmento de las tormentas.
+2. **Ciénaga Troncal: Marismas de Lodo Negro y Holdo, Senda del Sílice y tributo por mar** → `lore-mundo/regiones/cienaga-troncal.md` > Ciénaga Troncal > Lugares. El hecho no describe el tributo ni el Holdo con detalle. Encaja a medias, y no lleva trozo (el hecho tiene 3 fragmentos).
+3. **Ciénaga Troncal** y **Clan Serhu y la casta de Ketg**, **NPCs del presente (Berig)**, **Los Ciclos históricos de Helek Sirik**: sin trozo a propósito, porque ocupan el hecho entero o casi.
+
 ## Sin pareja
 
 Ninguno. El único caso con contenido solo parcial en el canon es el dudoso 1.
