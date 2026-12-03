@@ -2,7 +2,7 @@
 
 La tabla se decidió comparando el texto de cada fragmento de WMF con el de sus candidatos (Q-59: a); la persona revisa solo los dudosos y una muestra.
 
-Tabla propuesta en `tools/rag_mapa_tarkor.json`: 90 títulos, **89 pareja / 0 sin pareja / 1 dudoso**. Los títulos son los de `loreChunks.ts` de WMF (`backend/src/scripts/`); cada ubicación es un hecho del canon (`docs/rpgtarkor` de WMF). La persona decide los dudosos y mira la muestra; hasta entonces «tabla revisada» sigue sin marcar en `docs/tasks/RAG-5.md`.
+Tabla propuesta en `tools/rag_mapa_tarkor.json`: 90 títulos, **89 pareja / 0 sin pareja / 1 dudoso**. Los títulos son los de `loreChunks.ts` de WMF (`backend/src/scripts/`); cada ubicación es un hecho del canon (`docs/rpgtarkor` de WMF). **Revisada el 2026-12-03:** dudoso 1 sin pareja (Q-61, Q-62: a), muestra correcta (Q-63: ok) y quitada la pareja débil 2 (Q-64: a).
 
 ## Dudosos
 
@@ -59,7 +59,7 @@ Diez títulos con pareja, elegidos al azar con semilla fija 59 (`random.seed(59)
 
 ## Parejas débiles (al poner los trozos, 2026-12-03)
 
-Las vio el subagente que puso los trozos de Q-60; siguen en la tabla hasta que la persona diga otra cosa.
+Las vio el subagente que puso los trozos de Q-60. Q-64: a: la 2 sale de la tabla (el título conserva Holdo y la conexión con Berig); la 1 se queda con su trozo.
 
 1. **Tormenta de arena magnética durante un viaje** → `lore-mundo/genesis.md` > … > Por qué la arena de las Llanuras es magnética. WMF habla del obstáculo de viaje (orientarse, resistencia, refugio); el hecho explica la causa física. El trozo lo acota al fragmento de las tormentas.
 2. **Ciénaga Troncal: Marismas de Lodo Negro y Holdo, Senda del Sílice y tributo por mar** → `lore-mundo/regiones/cienaga-troncal.md` > Ciénaga Troncal > Lugares. El hecho no describe el tributo ni el Holdo con detalle. Encaja a medias, y no lleva trozo (el hecho tiene 3 fragmentos).
@@ -67,7 +67,7 @@ Las vio el subagente que puso los trozos de Q-60; siguen en la tabla hasta que l
 
 ## Sin pareja
 
-Ninguno. El único caso con contenido solo parcial en el canon es el dudoso 1.
+El dudoso 1, «Relaciones entre facciones de Berig» (Q-62: a): queda fuera de la medida y se cuenta aparte.
 
 ## Qué mirar de la tabla entera
 

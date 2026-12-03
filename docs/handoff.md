@@ -9,9 +9,9 @@
 | Campo | Valor |
 |---|---|
 | **Rama** | `claude/rag-3` (desde `ccr-8aaeec3a-h97oxt`, sesión de la nube parada según la persona el 2026-11-28) |
-| **Fase / tarea** | RAG-5 paso 2 hecho salvo la decisión de la persona (tabla con 50 trozos en `2e7f462`/`916a1aa`; Q-62 a Q-64 abiertas); falta el paso 3 (línea base con `bge-m3`, de la persona). Antes: RAG-4 hecho y revisado; RAG-1 a RAG-3 hechos y revisados; 0.2.0 en `main` (PR #5). Presupuesto de compactaciones: 1 |
-| **Último punto estable** | Revisión de bloque de RAG-5 (`Findings: 2`, commit de esta fila); antes, RAG-4 hecho y revisado |
-| **Siguiente paso** | Respuestas a Q-62 a Q-64 y aplicarlas a `tools/rag_mapa_tarkor.json` y a `docs/records/rag-5-revision-tabla.md`; luego la pasada con `bge-m3` (de la persona) |
+| **Fase / tarea** | RAG-5 pasos 1 y 2 hechos (tabla revisada: Q-62: a, Q-63: ok, Q-64: a); falta el paso 3 (línea base con `bge-m3`, de la persona). Antes: RAG-4 hecho y revisado; RAG-1 a RAG-3 hechos y revisados; 0.2.0 en `main` (PR #5). Presupuesto de compactaciones: 1 |
+| **Último punto estable** | Tabla revisada (commit de esta fila); antes, revisión de bloque de RAG-5 (`Findings: 2`, `a705aa0`) |
+| **Siguiente paso** | Paso 3 de RAG-5: la persona corre `python3 -m tools.rag_eval` con `bge-m3` en su equipo (con WMF y Ollama) y se apunta la línea base; mientras, la siguiente tarea del plan |
 | **Check** | `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `python3 .claude/gw/scripts/tests-after-main.py`, `python3 -m unittest discover -s tests -t .`, `python3 .claude/gw/scripts/ci-local.py --validate`: verde (los tests ya van en el check) |
 
 ## Para la próxima publicación

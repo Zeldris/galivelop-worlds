@@ -77,7 +77,7 @@ escritos sobre el canon, `gworld.rageval/0` como esquema propio.
 - [x] Con el GVE presente, `read_rag_eval` lee la salida y saca el mismo recall y MRR.
 - [x] `tools/rag_eval.py` sale con 1 si un caso con `debe_pasar` queda fuera del top k y con 2 si no puede evaluar
   (sin WMF, sin Ollama, tabla desfasada).
-- [ ] `tools/rag_mapa_tarkor.json` revisada; con WMF presente, todas sus ubicaciones resuelven.
+- [x] `tools/rag_mapa_tarkor.json` revisada; con WMF presente, todas sus ubicaciones resuelven.
 - [x] Importar `gworld.rag_eval` no trae nada fuera de stdlib.
 - [x] Los tests nuevos fallan sin su arreglo (`red-without-fix.sh`).
 - [ ] Línea base con `bge-m3` (pendiente de la persona, en su equipo).
@@ -93,6 +93,7 @@ escritos sobre el canon, `gworld.rageval/0` como esquema propio.
 - 2026-11-29: revisión del paso 1 en la sesión: la tabla desfasada falla antes de indexar (sin gastar GPU), y un devuelto sin pareja cuyo último encabezado coincide con un esperado del caso lleva el archivo en el título, para que el GVE no lo cuente como acierto.
 
 - 2026-11-29 — Paso 2: `tools/rag_mapa_tarkor.json` propuesta por un subagente (89 pareja, 0 sin pareja, 1 dudoso) y `docs/records/rag-5-revision-tabla.md` para la persona (dudoso y muestra de 10, semilla 59); «tabla revisada» sigue sin marcar hasta que la persona revise.
+- 2026-12-03 — Tabla revisada: Q-62: a (facciones sin pareja), Q-63: ok (muestra), Q-64: a (fuera la ubicación «Lugares» de la Ciénaga Troncal). Falta el paso 3, la línea base con `bge-m3` (de la persona).
 - 2026-12-03 — Q-60: a (campo `trozo` en las ubicaciones, con tests) y Q-61: a (el dudoso de relaciones entre facciones de Berig queda sin pareja; ya no estaba en la tabla).
 - 2026-12-03 — Trozos: 50 ubicaciones de la tabla llevan `trozo` (los 12 hechos compartidos; cada trozo cae en un solo fragmento del hecho). Sin trozo quedan «Ciénaga Troncal» y «Clan Serhu y la casta de Ketg» (su título ocupa el hecho entero), «NPCs del presente (Berig)» y «Los Ciclos históricos de Helek Sirik» (resumen de la mayor parte del hecho) y los títulos de hechos que no comparten, que no se tocan.
 
