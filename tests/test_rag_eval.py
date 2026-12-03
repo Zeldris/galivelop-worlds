@@ -62,7 +62,7 @@ class EvaluateTest(unittest.TestCase):
         self.assertEqual(cases["luna"]["puesto"], 1)
         s = out["resumen"]
         self.assertEqual((s["n"], s["k"], s["recall"], s["mrr"]), (3, 4, 1.0, 1.0))
-        self.assertEqual(s["fallan_obligatorios"], [])
+        self.assertEqual(s["fallan_obligatorios"], ["dragon"])  # obligatorio sin pareja
 
     def test_fuera_del_top_k_es_null_y_cuenta_cero(self):
         extra = dict(load_cases(FIX / "casos.jsonl")[0], id="x", esperados=["Amanecer"])
@@ -96,6 +96,11 @@ class EvaluateTest(unittest.TestCase):
         self.assertEqual(out["resumen"]["sin_pareja"], ["dragon"])
         self.assertNotIn("dragon", by_id(out))
         self.assertEqual(out["resumen"]["n"], 3)
+
+    def test_obligatorio_sin_pareja_es_fallo_obligatorio(self):
+        out, _ = setup()
+        self.assertEqual(out["resumen"]["fallan_obligatorios"], ["dragon"])
+        self.assertEqual(out["resumen"]["sin_pareja"], ["dragon"])  # sigue listado como sin pareja
 
     def test_ubicacion_inexistente_es_tabla_desfasada(self):
         facts = read_facts(FIX / "canon")
@@ -232,10 +237,18 @@ def base_args(cases="casos.jsonl", mapa="mapa.json"):
             "--mapa", str(FIX / mapa)]
 
 
+def sin_dragon(tmp):
+    """Los casos del fixture sin el obligatorio sin pareja (``dragon``), para una pasada que sale con 0."""
+    lines = [ln for ln in (FIX / "casos.jsonl").read_text(encoding="utf-8").splitlines() if '"dragon"' not in ln]
+    path = Path(tmp) / "sin-dragon.jsonl"
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return str(path)
+
+
 class ToolTest(unittest.TestCase):
     def test_sale_con_0_y_escribe_un_json_por_lote(self):
         with tempfile.TemporaryDirectory() as tmp:
-            code, out, _ = run_tool(*base_args(), "--json", tmp)
+            code, out, _ = run_tool(*base_args(sin_dragon(tmp)), "--json", tmp)
             self.assertEqual(code, 0, out)
             self.assertTrue((Path(tmp) / "rag-eval-work.json").is_file())
             reserve = json.loads((Path(tmp) / "rag-eval-reserve.json").read_text(encoding="utf-8"))
@@ -251,6 +264,31 @@ class ToolTest(unittest.TestCase):
             code, out, _ = run_tool(*args, "--k", "1")
         self.assertEqual(code, 1)
         self.assertIn("malo", out)
+
+    def test_obligatorio_sin_pareja_sale_con_1_y_dice_el_motivo(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cases = Path(tmp) / "c.jsonl"
+            cases.write_text(json.dumps({"id": "huerfano", "pregunta": "¿dónde vive el dragón?",
+                                         "esperados": ["Dragón de Berig"], "debe_pasar": True}) + "\n",
+                             encoding="utf-8")
+            args = base_args()
+            args[args.index("--casos") + 1] = str(cases)
+            code, out, _ = run_tool(*args)
+        self.assertEqual(code, 1)
+        self.assertIn("no tiene pareja en la tabla: huerfano", out)
+
+    def test_lote_vacio_borra_su_salida_vieja(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            old = Path(tmp) / "rag-eval-reserve.json"
+            old.write_text("{}", encoding="utf-8")
+            empty = Path(tmp) / "vacio.jsonl"
+            empty.write_text("", encoding="utf-8")
+            args = base_args(sin_dragon(tmp))
+            args[args.index("--reserva") + 1] = str(empty)
+            code, out, _ = run_tool(*args, "--json", tmp)
+            self.assertEqual(code, 0, out)
+            self.assertFalse(old.exists(), "quedó el rag-eval-reserve.json de una pasada anterior")
+            self.assertTrue((Path(tmp) / "rag-eval-work.json").is_file())
 
     def test_sale_con_2_y_dice_por_que(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -78,13 +78,16 @@ def run(args, embedder, store) -> int:
     failed = False
     for name, cases in batches.items():
         if not cases:
+            if args.out:  # sin casos no hay salida nueva: la de una pasada anterior engañaría
+                (Path(args.out) / f"rag-eval-{name}.json").unlink(missing_ok=True)
             continue
         out = evaluate(cases, mapping, facts, store, embedder, k=args.k)
         summary = out["resumen"]
         print(f"{name}: n={summary['n']} recall@{args.k}={summary['recall']:.3f} mrr={summary['mrr']:.3f} "
               f"sin pareja={len(summary['sin_pareja'])}")
         for case_id in summary["fallan_obligatorios"]:
-            print(f"  debe pasar y no sale en el top {args.k}: {case_id}")
+            why = "no tiene pareja en la tabla" if case_id in summary["sin_pareja"] else f"no sale en el top {args.k}"
+            print(f"  debe pasar y {why}: {case_id}")
         failed = failed or bool(summary["fallan_obligatorios"])
         if args.out:
             folder = Path(args.out)

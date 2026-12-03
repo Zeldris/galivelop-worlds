@@ -162,9 +162,12 @@ def evaluate(cases: Sequence[dict], mapping: Mapping, facts: Sequence[Fact], sto
 
     results: list[dict] = []
     no_match: list[str] = []
+    unpaired_required: list[str] = []
     for case in cases:
         if not any(targets.get(norm(t)) for t in case["esperados"]):
             no_match.append(case["id"])
+            if case["debe_pasar"]:  # un obligatorio sin pareja no se puede medir: cuenta como fallo
+                unpaired_required.append(case["id"])
             continue
         expected_norms = {norm(t) for t in case["esperados"]}
         hits = retrieve(_query(case), k, store, embedder)
@@ -195,6 +198,7 @@ def evaluate(cases: Sequence[dict], mapping: Mapping, facts: Sequence[Fact], sto
                    "forma_consulta": "accion+region"},
         "casos": results,
         "resumen": {"k": k, "n": n, "recall": recall, "mrr": mrr,
-                    "fallan_obligatorios": [r["id"] for r in results if r["debe_pasar"] and r["puesto"] is None],
+                    "fallan_obligatorios": [r["id"] for r in results if r["debe_pasar"] and r["puesto"] is None]
+                    + unpaired_required,
                     "sin_pareja": no_match},
     }
