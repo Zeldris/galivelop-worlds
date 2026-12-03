@@ -460,3 +460,4 @@
 {"agent":"main","branch":"claude/rag-3","cacheRead":95996,"cacheWrite":730,"date":"2026-12-03","input":2,"model":"claude-opus-5-5","output":68,"recorded":"2026-12-03T18:44:28Z","refs":["RAG-6"],"session":"0d7cc95c"}
 {"agent":"main","branch":"claude/rag-3","cacheRead":193975,"cacheWrite":591,"date":"2026-12-03","input":6,"model":"claude-opus-5-5","output":901,"recorded":"2026-12-03T18:45:06Z","refs":["RAG-6"],"session":"0d7cc95c"}
 {"agent":"main","branch":"claude/rag-3","cacheRead":126067,"cacheWrite":27251,"date":"2026-12-03","input":8,"model":"claude-opus-5-5","output":1337,"recorded":"2026-12-03T18:46:28Z","refs":["RAG-6"],"session":"dd13c88c"}
+{"agent":"main","branch":"claude/rag-3","cacheRead":417580,"cacheWrite":11375,"date":"2026-12-03","input":20,"model":"claude-opus-5-5","output":4433,"recorded":"2026-12-03T18:54:00Z","refs":["RAG-5"],"session":"dd13c88c"}

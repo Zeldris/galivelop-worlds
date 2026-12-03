@@ -1,5 +1,9 @@
 # RAG-5 · acierto de recuperación en el GVE
 
+Related: RAG-8
+
+Related: RAG-7
+
 ## Goal
 
 Medir el acierto de `retrieve` sobre el canon de Tarkor con los casos de WMF (`backend/ia/rag-casos*.jsonl`) y sacar
@@ -80,7 +84,7 @@ escritos sobre el canon, `gworld.rageval/0` como esquema propio.
 - [x] `tools/rag_mapa_tarkor.json` revisada; con WMF presente, todas sus ubicaciones resuelven.
 - [x] Importar `gworld.rag_eval` no trae nada fuera de stdlib.
 - [x] Los tests nuevos fallan sin su arreglo (`red-without-fix.sh`).
-- [ ] Línea base con `bge-m3` (pendiente de la persona, en su equipo).
+- [x] Línea base con `bge-m3`: work 0,532 / 0,405, reserva 0,425 / 0,350 (2026-12-03, Q-66: a).
 
 ## Files
 
@@ -93,6 +97,7 @@ escritos sobre el canon, `gworld.rageval/0` como esquema propio.
 - 2026-11-29: revisión del paso 1 en la sesión: la tabla desfasada falla antes de indexar (sin gastar GPU), y un devuelto sin pareja cuyo último encabezado coincide con un esperado del caso lleva el archivo en el título, para que el GVE no lo cuente como acierto.
 
 - 2026-11-29 — Paso 2: `tools/rag_mapa_tarkor.json` propuesta por un subagente (89 pareja, 0 sin pareja, 1 dudoso) y `docs/records/rag-5-revision-tabla.md` para la persona (dudoso y muestra de 10, semilla 59); «tabla revisada» sigue sin marcar hasta que la persona revise.
+- 2026-12-03 — Q-66: a (esa pasada es la línea base de gworld; RAG-5 cerrada; la diferencia con WMF va a [RAG-8](RAG-8.md)) y Q-67: a (los 6 `debe_pasar` van a [RAG-7](RAG-7.md); no se les quita la marca).
 - 2026-12-03 — Paso 3, primera pasada real en el equipo de la persona (`python3 -m tools.rag_eval`, `bge-m3` digest `7907646426070047…`, top 4, trozo 200, 5 min 23 s): work n=466, recall@4 0,532, MRR 0,405, 6 sin pareja; reserva n=40, recall@4 0,425, MRR 0,350. Sale con 1: 6 casos con `debe_pasar` fuera del top 4 (`lugar-acampar`, `p272-ulkha-maktor`, `-compuesta`, `-en`, `a-hagar-kiugh-del-clan-helsig-amigo-de-gor-1` y `-en`). Muy por debajo de la referencia de WMF; si vale como línea base lo deciden Q-66 y Q-67.
 - 2026-12-03 — Tabla revisada: Q-62: a (facciones sin pareja), Q-63: ok (muestra), Q-64: a (fuera la ubicación «Lugares» de la Ciénaga Troncal). Falta el paso 3, la línea base con `bge-m3` (de la persona).
 - 2026-12-03 — Q-60: a (campo `trozo` en las ubicaciones, con tests) y Q-61: a (el dudoso de relaciones entre facciones de Berig queda sin pareja; ya no estaba en la tabla).

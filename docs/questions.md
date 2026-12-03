@@ -590,14 +590,18 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 
 ## Q-66
 - Refs: RAG-5
-- Status: open
+- Status: answered
 - Asked: 2026-12-03
 - Question: Línea base de RAG-5 con bge-m3 (digest 79076464…, top 4, trozo 200): work n=466 recall@4 0,532 MRR 0,405 (6 sin pareja); reserva n=40 recall@4 0,425 MRR 0,350. Muy por debajo de la referencia de WMF (0,815 / 0,665; reserva 0,875). ¿a) apuntarla tal cual como línea base y cerrar RAG-5, o b) no cerrar y estudiar antes la diferencia?
 - Recommendation: a) se apunta tal cual como línea base de gworld (Q-56 lo fija así) y la diferencia con WMF se abre como tarea aparte; los 6 debe_pasar quedan apuntados como fallos conocidos
+- Answer: a
+- Answered: 2026-12-03
 
 ## Q-67
 - Refs: RAG-5
-- Status: open
+- Status: answered
 - Asked: 2026-12-03
 - Question: La orden sale con 1: 6 casos con debe_pasar quedan fuera del top 4 (lugar-acampar, p272-ulkha-maktor, su -compuesta y -en, a-hagar-kiugh-del-clan-helsig-amigo-de-gor-1 y su -en). ¿a) tarea nueva para estudiarlos (tabla o recuperación), o b) quitarles debe_pasar en gworld?
 - Recommendation: a) investigar primero los 6 debe_pasar en una tarea nueva (RAG-7), sin tocar la línea base; la orden sigue saliendo con 1 hasta entonces
+- Answer: a
+- Answered: 2026-12-03
