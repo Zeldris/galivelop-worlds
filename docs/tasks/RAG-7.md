@@ -23,7 +23,21 @@ Saber por qué 6 casos con `debe_pasar` de WMF quedan fuera del top 4 de `retrie
 
 ## Change log
 
-—
+- 2026-12-03 — Diagnóstico (pasada repetida en el equipo de la persona, mismos números de la línea base). Puesto del
+  esperado con k=40: `lugar-acampar` 13; `p272-ulkha-maktor` 23 (18 sin región), `-en` 16 (14), `-compuesta` 24 (fuera
+  del top 40 sin región); Hagar 34 y `-en` 28. Causas:
+  - **Hagar (×2): tabla incompleta + troceo.** Los dos primeros devueltos, `clanes-orcos.md > Clan Helsig` (#1) y
+    `personajes.md > 5. ORCOS — Gorhorn` (#3), responden la pregunta («forjó una amistad con Hagar… esos 3 meses»), y la
+    tabla solo admite la ficha de `npcs.md`. Además `npcs.md` es un único hecho de 3424 palabras (los NPC van en lista
+    numerada, sin encabezados): 20 fragmentos troceados a ciegas, y la ficha de Hagar queda partida entre el 6 y el 7.
+  - **Maktor (×3): tabla incompleta + forma de consulta.** Devuelven `clanes-orcos.md > … > El primer golpe` (la primera
+    aniquilación) y `Clan Serhu` (la segunda, «se quedaron mirando mientras los Goirntes aniquilaban…»); la tabla solo
+    admite `Los cuatro clanes > Clan Maktor`. La parte «Le pregunto a Ulkha Ketg» y la región (`Hogar Ketg`) tiran hacia
+    Ketg y los Serhu.
+  - **`lugar-acampar`: recuperación.** El texto de `La Hondonada del Eco` no contiene ni «Hondonada» ni «acampar»: el
+    nombre solo vive en el encabezado, que no se embebe. Gana un hecho de una frase («Especies que aparecen…»).
+  - Experimento: embeber la ruta de encabezados + texto deja work en 0,532 / 0,408 (29 casos ganan, 29 pierden), baja la
+    reserva a 0,400 / 0,317 y solo arregla `lugar-acampar` (puesto 4). No es un arreglo limpio.
 
 ## Verification
 

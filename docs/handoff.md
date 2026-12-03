@@ -9,9 +9,9 @@
 | Campo | Valor |
 |---|---|
 | **Rama** | `claude/rag-3` (desde `ccr-8aaeec3a-h97oxt`, sesión de la nube parada según la persona el 2026-11-28) |
-| **Fase / tarea** | RAG-5 cerrada (línea base con `bge-m3`, Q-66: a); RAG-7 y RAG-8 abiertas (Q-67: a). Antes: RAG-1 a RAG-4 y RAG-6 hechos y revisados; 0.2.0 en `main` (PR #5). Presupuesto de compactaciones: 1 |
+| **Fase / tarea** | RAG-7 en curso: diagnóstico de los 6 casos hecho (causas en `docs/tasks/RAG-7.md`), falta decidir el arreglo. RAG-5 cerrada (línea base con `bge-m3`, Q-66: a); RAG-7 y RAG-8 abiertas (Q-67: a). Antes: RAG-1 a RAG-4 y RAG-6 hechos y revisados; 0.2.0 en `main` (PR #5). Presupuesto de compactaciones: 1 |
 | **Último punto estable** | Revisión de bloque de RAG-6 (`Findings: 6`, `9fc00b3`); check en verde (440 tests, Tarkor en local) |
-| **Siguiente paso** | RAG-7: diagnosticar los 6 `debe_pasar` fuera del top 4 (detalle en `docs/tasks/RAG-7.md`); luego RAG-8 (diferencia con WMF). Decidir con la persona si la 0.4 (W3 RAG) va a `main` antes o después de RAG-7/8. CHK-1 sigue esperando Q-58 (batería del GVE) |
+| **Siguiente paso** | RAG-7: medir la variante «último encabezado + texto» y preguntar a la persona el arreglo (tabla para Hagar y Maktor; recuperación para `lugar-acampar`); luego RAG-8 (diferencia con WMF). Decidir con la persona si la 0.4 (W3 RAG) va a `main` antes o después de RAG-7/8. CHK-1 sigue esperando Q-58 (batería del GVE) |
 | **Check** | `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `python3 .claude/gw/scripts/tests-after-main.py`, `python3 -m unittest discover -s tests -t .`, `python3 .claude/gw/scripts/ci-local.py --validate`: verde (los tests ya van en el check) |
 
 ## Para la próxima publicación
