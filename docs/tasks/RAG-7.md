@@ -14,8 +14,9 @@ Saber por qué 6 casos con `debe_pasar` de WMF quedan fuera del top 4 de `retrie
 
 ## Acceptance
 
-- [ ] Causa de cada uno de los 6 casos, apuntada en el Change log.
-- [ ] Con `bge-m3`, `python3 -m tools.rag_eval` sale con 0; la línea base no baja (regla de `compare` del GVE).
+- [x] Causa de cada uno de los 6 casos, apuntada en el Change log.
+- [x] Con `bge-m3`, `python3 -m tools.rag_eval` solo falla por `lugar-acampar` (criterio cambiado en Q-69: a; el caso pasa a
+  RAG-8) y la línea base no baja (regla de `compare` del GVE).
 
 ## Files
 
@@ -40,9 +41,14 @@ Saber por qué 6 casos con `debe_pasar` de WMF quedan fuera del top 4 de `retrie
     reserva a 0,400 / 0,317 y solo arregla `lugar-acampar` (puesto 4). Solo el último encabezado: work 0,521 / 0,402 (22 ganan, 27
     pierden), reserva 0,475 / 0,371, y rompe `lugar-acampar-en`, `a-geografia-global-de-helek-sirik-1-en` y
     `a-fauna-de-cristal-helado-1-en`. Ninguna de las dos es un arreglo limpio. Arreglo pendiente de Q-68 a Q-70.
+- 2026-12-03 — Arreglo (Q-68: a, Q-69: a, Q-70: b). Tabla ampliada con 4 ubicaciones: para Hagar, `clanes-orcos.md >
+  Clan Helsig` y `personajes.md > 5. ORCOS — Gorhorn` con trozo; para Maktor, `Historia profunda > El primer golpe` y
+  `Clan Serhu` con trozo. Medido con `bge-m3` (digest `7907646426070047…`, top 4, trozo 200): work n=466 recall@4
+  0,552 MRR 0,423 (antes 0,532 / 0,405); reserva n=40 0,425 / 0,350, igual. Solo falla `lugar-acampar` (sale con 1),
+  que pasa a RAG-8 con el troceo de `npcs.md`. Cerrada.
 
 ## Verification
 
-—
+`python3 -m tools.rag_eval` en el equipo de la persona (2026-12-03): números del Change log; `python3 -m unittest tests.test_rag_eval` en verde.
 
 Preguntas abiertas: van a [docs/questions.md](../questions.md), no aquí.

@@ -81,7 +81,7 @@ Lo decide: el GVE con umbral. Invariantes: 12 y 13.
 - [x] RAG-4 `index` y `retrieve(query, k)`; consultar con otro modelo falla y pide reindexar.
 - [x] RAG-5 Acierto de recuperación en el GVE, empezando por `rag-casos.jsonl` de WMF, y su umbral; línea base con `bge-m3` (Q-66): work recall@4 0,532 / MRR 0,405, reserva 0,425 / 0,350; detalle en [RAG-5](tasks/RAG-5.md).
 - [x] RAG-6 Barrido de leves de `gworld/canon.py` (espacios en los encabezados, `_FENCE` con comilla invertida y `# #`, `.md` sin distinguir mayúsculas, también en la huella del canon) y del grep de escrituras de `tests/test_canon.py`; los que entran los decidió la persona en Q-65 (`docs/questions.md`); detalle en [RAG-6](tasks/RAG-6.md).
-- [ ] RAG-7 Los 6 casos con `debe_pasar` fuera del top 4 (Q-67); detalle en [RAG-7](tasks/RAG-7.md).
+- [x] RAG-7 Los 6 casos con `debe_pasar` fuera del top 4 (Q-67): tabla ampliada para Hagar y Maktor (Q-68: a), `lugar-acampar` pasa a RAG-8 (Q-69: a); work 0,552 / 0,423, reserva 0,425 / 0,350; detalle en [RAG-7](tasks/RAG-7.md).
 - [ ] RAG-8 Diferencia de acierto con WMF (Q-66); detalle en [RAG-8](tasks/RAG-8.md).
 
 ## 0.5 — W5 Mundo vivo

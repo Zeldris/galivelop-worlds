@@ -10,7 +10,11 @@ Entender la diferencia de acierto entre gworld y WMF con el mismo modelo (Q-66: 
 
 - Comparar corpus (`loreChunks.ts` frente a `docs/rpgtarkor`), trozo, forma de consulta y criterio de acierto (títulos frente a ubicaciones).
 - Cada cambio se mide con `python3 -m tools.rag_eval` y no baja la línea base.
-- Después de RAG-7.
+- Después de RAG-7. Línea base desde RAG-7: work 0,552 / 0,423, reserva 0,425 / 0,350.
+- `lugar-acampar` (Q-69: a): el nombre «La Hondonada del Eco» solo está en el encabezado, que no se embebe; embeber la
+  ruta o el último encabezado no mejoró el total (medidas en [RAG-7](RAG-7.md)).
+- Troceo de `personajes/npcs.md`: un único hecho de 3424 palabras (NPC en lista numerada, sin encabezados) que se trocea a
+  ciegas y parte fichas, como la de Hagar.
 
 ## Acceptance
 
