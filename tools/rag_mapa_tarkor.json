@@ -96,6 +96,23 @@
         "Los cuatro clanes",
         "Clan Maktor"
       ]
+    },
+    {
+      "file": "lore-mundo/clanes-orcos.md",
+      "headings": [
+        "Helek Sirik — Los clanes orcos de Berig",
+        "Historia profunda: de los cuatro primeros orcos a Gorhorn",
+        "El primer golpe: la guerra interna y los 1.200 guerreros"
+      ]
+    },
+    {
+      "file": "lore-mundo/clanes-orcos.md",
+      "headings": [
+        "Helek Sirik — Los clanes orcos de Berig",
+        "Los cuatro clanes",
+        "Clan Serhu"
+      ],
+      "trozo": "aniquilaban lo que quedaba de los Maktor"
     }
   ],
   "Clan Serhu y la casta de Ketg": [
@@ -901,6 +918,23 @@
         "Helek Sirik — NPCs del Presente"
       ],
       "trozo": "minero y tallador de hielo sílice del Clan Helsig"
+    },
+    {
+      "file": "lore-mundo/clanes-orcos.md",
+      "headings": [
+        "Helek Sirik — Los clanes orcos de Berig",
+        "Los cuatro clanes",
+        "Clan Helsig"
+      ],
+      "trozo": "forjó una amistad real con un orco de la tribu"
+    },
+    {
+      "file": "personajes/personajes.md",
+      "headings": [
+        "Helek Sirik — Personajes del Presente",
+        "5. ORCOS — Gorhorn (del clan Maktor)"
+      ],
+      "trozo": "con quien entabló amistad durante esos 3 meses"
     }
   ],
   "Idiomas de Helek Sirik": [
