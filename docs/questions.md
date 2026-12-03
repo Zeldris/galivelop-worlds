@@ -551,3 +551,24 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: a: sin pareja. Queda fuera de la medida y se cuenta aparte: el canon solo trae el bando del conflicto, no la matriz de posturas, y con esos candidatos el caso premiaría hechos que no responden la pregunta
 - Answer: a
 - Answered: 2026-12-03
+
+## Q-62
+- Refs: RAG-5
+- Status: open
+- Asked: 2026-12-03
+- Question: Dudoso 1, «Relaciones entre facciones de Berig»: a) sin pareja (fuera de la medida, contado aparte) o b) aceptar los dos candidatos de facciones-diplomacia.md como pareja?
+- Recommendation: a) sin pareja: el canon solo tiene el bando del conflicto, no la matriz de posturas; con esos candidatos el caso premiaría hechos que no responden
+
+## Q-63
+- Refs: RAG-5
+- Status: open
+- Asked: 2026-12-03
+- Question: Muestra de 10 parejas al azar (semilla 59) en la hoja de revisión: ¿están bien (ok) o cuáles corriges?
+- Recommendation: ok, si al mirar las 10 parejas de la muestra (docs/records/rag-5-revision-tabla.md) ninguna está mal; si corriges 2 o más, reviso la tabla entera
+
+## Q-64
+- Refs: RAG-5
+- Status: open
+- Asked: 2026-12-03
+- Question: Parejas débiles: a) quitar la 2 y dejar la 1, b) dejar las dos, c) quitar las dos?
+- Recommendation: a) quitar la pareja 2 (Ciénaga Troncal: Lodo Negro, Holdo y tributo), que encaja a medias y sin trozo; dejar la 1 (tormenta magnética), que el trozo ya acota
