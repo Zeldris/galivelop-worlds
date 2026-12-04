@@ -11,12 +11,12 @@
 | **Rama** | `claude/rag-3` (desde `ccr-8aaeec3a-h97oxt`, sesión de la nube parada según la persona el 2026-11-28) |
 | **Fase / tarea** | RAG-7 cerrada (tabla ampliada, Q-68 a Q-70: a, a, b): work 0,552 / 0,423, reserva 0,425 / 0,350; solo falla `lugar-acampar`, llevado a RAG-8. Antes: RAG-1 a RAG-6 hechos; 0.2.0 en `main` (PR #5); flujo 0.10.1 (PR #7) fusionado en la rama. Presupuesto de compactaciones: 1 |
 | **Último punto estable** | Fase 1 de la 0.4: revisión desde `9fc00b3` sin graves ni medios, 5 leves (4 a pendientes, la bitácora arreglada); check en verde (440 tests) y CI de `0422dfe` en verde |
-| **Siguiente paso** | Llevar la 0.4 a `main` (Q-70: b) retro y versión decididas (Q-71 a Q-73: a, a, b) y aplicadas; queda la fase 3 (`reviewed.sh`, PR y confirmación de la persona para fusionar). Notas en `docs/releases/v0.4.0.md`. Luego RAG-8. CHK-1 sigue esperando Q-58 |
+| **Siguiente paso** | Llevar la 0.4 a `main` (Q-70: b) retro y versión decididas (Q-71 a Q-73: a, a, b) y aplicadas; fase 3 hecha con PR de `claude/rag-3` a `main`; falta que la persona confirme la fusión (con el CI en verde). Tras fusionar: etiqueta y release `v0.4.0` si la persona lo pide. Notas en `docs/releases/v0.4.0.md`. Luego RAG-8. CHK-1 sigue esperando Q-58 |
 | **Check** | `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `python3 .claude/gw/scripts/tests-after-main.py`, `python3 -m unittest discover -s tests -t .`, `python3 .claude/gw/scripts/ci-local.py --validate`: verde (los tests ya van en el check) |
 
 ## Para la próxima publicación
 
-- 0.4 (W3 RAG), RAG-1 a RAG-7: troceo del canon, `Store` SQLite y `Embedder` Ollama con `grun.lock/1`, `index`/`retrieve`, evaluación con umbral y línea base con `bge-m3`, y leves de `gworld/canon.py`. RAG-8 queda abierta.
+- 0.4.0 (W3 RAG), RAG-1 a RAG-7: troceo del canon, `Store` SQLite y `Embedder` Ollama con `grun.lock/1`, `index`/`retrieve`, evaluación con umbral y línea base con `bge-m3`, y leves de `gworld/canon.py`. RAG-8 queda abierta.
 
 ## Hecho (5 últimas)
 

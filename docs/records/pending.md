@@ -28,6 +28,7 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 - Leve (revisión de fase 1 de la 0.4): `docs/tasks/RAG-8.md:7` da como baseline la de RAG-5 (0,532 / 0,405) y el Scope la de RAG-7 (0,552 / 0,423); dejar una sola referencia. La subida de RAG-7 viene de aceptar más ubicaciones como acierto, no de recuperar mejor.
 - Leve (revisión de fase 1 de la 0.4): `docs/tasks/RAG-7.md:31` dice «Los dos primeros devueltos» y da los puestos #1 y #3.
 - Leve (revisión de fase 1 de la 0.4): `docs/tasks/RAG-7.md:7` y `docs/tasks/RAG-8.md:7` copian la referencia de WMF (0,815 / 0,665, reserva 0,875) sin fecha ni commit, y sin el MRR de la reserva; enlazar a `docs/tasks/RAG-5.md`.
+- Leve (fase 3 de la 0.4): el comentario de `pyproject.toml` sobre los extras («los traerán como extras en W2») está caducado: el RAG de la 0.4 va solo con la biblioteca estándar.
 
 ## Leve (revisión de bloque MAP-4)
 
