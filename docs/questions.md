@@ -635,21 +635,27 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 
 ## Q-71
 - Refs: RAG-7
-- Status: open
+- Status: answered
 - Asked: 2026-12-04
 - Question: Retro de la 0.4 (docs/records/retro-2026-12-04-0-4-rag.md): a) aplicar 1 (regla de revisión en gw-selector.md) y 2 (notas de gw-opt-tokens), 3 y 4 al flujo y barrido RAG-9; b) otra selección; c) rechazar?
 - Recommendation: a: aplicar 1 y 2, mandar 3 y 4 al flujo y abrir RAG-9
+- Answer: a
+- Answered: 2026-12-04
 
 ## Q-72
 - Refs: RAG-7
-- Status: open
+- Status: answered
 - Asked: 2026-12-04
 - Question: ¿Con qué versión va la 0.4 a main? a) 0.4.0 con notas en docs/releases/v0.4.0.md; b) 0.3.0; c) sin subir versión (se queda 0.2.0)
 - Recommendation: a: 0.4.0 (sigue la numeración del plan; la 0.3 queda pendiente)
+- Answer: a
+- Answered: 2026-12-04
 
 ## Q-73
 - Refs: RAG-7
-- Status: open
+- Status: answered
 - Asked: 2026-12-04
 - Question: Hubo medidas con un modelo de IA local (bge-m3): a) lanzas /gw-opt-ai antes del PR; b) se sigue sin ella
 - Recommendation: b: seguir sin ella; la 0.4 solo cambió la tabla de evaluación desde la última medida
+- Answer: b
+- Answered: 2026-12-04

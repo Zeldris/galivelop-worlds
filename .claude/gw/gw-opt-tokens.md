@@ -29,9 +29,7 @@ las crea una vez; desde entonces son del proyecto.
 - Revisiones: `/code-review` desde la sesión principal, sin envolverlo en un `gw-reviewer` Opus que solo lo lanza
   (Q-19).
 
-- Esperar el CI (Q-35): hasta que el flujo tenga `ci-status.py --wait`, una sola orden en segundo plano
-  (`until python3 .claude/gw/scripts/ci-status.py >/dev/null; do sleep 60; done`, con `run_in_background`); nunca
-  `send_later` + `ReadNotifications` (0.2: ~20 llamadas, ~2,4 M).
+- Esperar el CI (Q-71): `python3 .claude/gw/scripts/ci-status.py --wait` en segundo plano (`run_in_background`).
 - Revisiones (Q-36, refuerza Q-19): ningún `gw-reviewer` con Opus que solo lance `/code-review` (0.2: 5).
 - `gw-worker` con `sonnet` también para el esquema de una tarea y los arreglos de revisión (Q-38); `opus` solo para
   ganchos, guardas, seguridad y los scripts que los llaman.
@@ -43,6 +41,8 @@ las crea una vez; desde entonces son del proyecto.
 ## Referencias medidas
 
 <!-- Cifras medidas con las que comparar: fecha, sesión, contexto medio, llamadas, total. -->
+- 2026-12-04, fase 1 de la 0.4 en local (Steam Deck): 21 llamadas, contexto medio 76k, 1,60 M de entrada;
+  arranque fijo ~27k por llamada (el ~89k es de la nube); revisión con envoltorio, 1,35 M en dos Opus.
 - 2026-11-27, 0.2 (W4): 267 llamadas, contexto medio 119k, techo 161k, 31,8 M de entrada (98 % caché); subagentes
   17,6 M en 25 registros (sonnet 12,7 M, opus 4,9 M), sumados a mano: `measure.py` solo ve la carpeta de la sesión
   actual (Q-37, pedido al flujo).
@@ -51,5 +51,4 @@ las crea una vez; desde entonces son del proyecto.
 - Comparar una propuesta `.gw-new` con el archivo del proyecto (gw-update): `diff -w --ignore-blank-lines` o
   `git diff --no-index --word-diff=porcelain`, nunca el diff entero; un `AGENTS.md` que solo cambia el reparto de
   párrafos daba 134 líneas (~5,6k tokens, ~100k arrastrados en 0.10.0). Más de ~200 líneas, a un subagente.
-- Esperar el CI tras un aviso del gancho `Stop`: la orden en segundo plano de Q-35 (`until … ci-status.py; do sleep 60;
-  done` con `run_in_background`), no `send_later`; el gancho admite las dos.
+- Esperar el CI tras un aviso del gancho `Stop`: la misma orden de Q-71.
