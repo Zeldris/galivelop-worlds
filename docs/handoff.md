@@ -8,23 +8,23 @@
 
 | Campo | Valor |
 |---|---|
-| **Rama** | `claude/gw-update-0.10.1-pr` (solo la actualización del flujo a 0.10.1, desde `main`; el trabajo de RAG sigue en `ccr-8aaeec3a-h97oxt`) |
-| **Fase / tarea** | Flujo actualizado a v0.10.0 (gw-update; doctor sin FAIL, `--check` 0; fase 1 hecha (revisión sin graves ni medios, 6 leves a pendientes); fase 2: `gw-opt-tokens` aplicado, retro aprobada y aplicada, `docs/records/retro-2026-11-29-flujo-0-10-0.md`; falta la fase 3: `reviewed.sh`, subida y PR). Antes: RAG-2 hecho (`gworld/rag.py`: `Embedder`, `Store`, `IndexMeta`, `require_extra`; sin revisar aún). Antes: RAG-1 (`gworld/chunks.py`), MAP-6 hecho y con su revisión de bloque (1 hallazgo arreglado: ruta que no es objeto tumbaba el mapa). 0.2.0 en `main` (PR #5, `6c14104`); falta la etiqueta y la release `v0.2.0`, que crea la persona en GitHub. Presupuesto de compactaciones: 1 |
-| **Último punto estable** | RAG-2 (commit de esta fila); antes, revisión corta de RAG-1 (`Findings: 2`, `94440b9`) |
-| **Siguiente paso** | Fase 3 de la actualización 0.10.1 (`reviewed.sh`, subida, PR a `main`, la persona confirma). Antes de la actualización: fase 3 (`reviewed.sh`, subida, PR de la rama a `main`). Después: RAG-3 (`Store` SQLite y `Embedder` Ollama con `grun.lock/0`, ADR 0006). La persona publica la release `v0.2.0` sobre `6c14104` cuando pueda (no bloquea) |
+| **Rama** | `claude/rag-3` (desde `ccr-8aaeec3a-h97oxt`, sesión de la nube parada según la persona el 2026-11-28) |
+| **Fase / tarea** | RAG-7 cerrada (tabla ampliada, Q-68 a Q-70: a, a, b): work 0,552 / 0,423, reserva 0,425 / 0,350; solo falla `lugar-acampar`, llevado a RAG-8. Antes: RAG-1 a RAG-6 hechos; 0.2.0 en `main` (PR #5); flujo 0.10.1 (PR #7) fusionado en la rama. Presupuesto de compactaciones: 1 |
+| **Último punto estable** | Fase 1 de la 0.4: revisión desde `9fc00b3` sin graves ni medios, 5 leves (4 a pendientes, la bitácora arreglada); check en verde (440 tests) y CI de `0422dfe` en verde |
+| **Siguiente paso** | Llevar la 0.4 a `main` (Q-70: b) retro y versión decididas (Q-71 a Q-73: a, a, b) y aplicadas; fase 3 hecha con PR de `claude/rag-3` a `main`; falta que la persona confirme la fusión (con el CI en verde). Tras fusionar: etiqueta y release `v0.4.0` si la persona lo pide. Notas en `docs/releases/v0.4.0.md`. Luego RAG-8. CHK-1 sigue esperando Q-58 |
 | **Check** | `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `python3 .claude/gw/scripts/tests-after-main.py`, `python3 -m unittest discover -s tests -t .`, `python3 .claude/gw/scripts/ci-local.py --validate`: verde (los tests ya van en el check) |
 
 ## Para la próxima publicación
 
-_(nada todavía: 0.3 empieza con MAP-6)_
+- 0.4.0 (W3 RAG), RAG-1 a RAG-7: troceo del canon, `Store` SQLite y `Embedder` Ollama con `grun.lock/1`, `index`/`retrieve`, evaluación con umbral y línea base con `bge-m3`, y leves de `gworld/canon.py`. RAG-8 queda abierta.
 
 ## Hecho (5 últimas)
 
-1. 2026-11-28 — MAP-6: `gworld/maps.py` salta rutas inválidas y burgos sin nombre, `parent` solo de regiones existentes, `_C_RIVER` fuera y `_MIN_RECORDS = 45` explicado; `code_of` comprueba el mensaje.
-2. 2026-11-28 — 0.2.0 publicada en `main` (PR #5, `6c14104`): versión 0.2.0 y notas en `docs/releases/v0.2.0.md`; la etiqueta y la release, pendientes de la persona.
-3. 2026-11-28 — 0.2 fusionada en `main` (PR #4, `45884d4`) con el CI en verde; fase 2 aplicada (Q-35 a Q-45: notas de ahorro, `tests/wmf.py`, MAP-6 en 0.3).
-4. 2026-11-27 — MAP-5: equivalencia con `map-generator/` de WMF sobre Helek (import, medidas, reglas, caminos); fixtures en `tests/fixtures/helek/`; revisión de bloque con 2 arreglos.
-5. 2026-11-27 — MAP-4: comprobador de mapas contra el canon (gworld.maprules/0, geometría, motor check_rules, conversor de Tarkor; humo con Helek 13+9 ok, 3 sin decidir); revisión de bloque con 12 arreglos
+1. 2026-12-03 — RAG-7: 4 ubicaciones nuevas en `tools/rag_mapa_tarkor.json` (Hagar y Maktor); work 0,532 → 0,552, reserva igual; `lugar-acampar` y el troceo de `npcs.md` pasan a RAG-8.
+2. 2026-12-03 — RAG-5: primera pasada real y línea base con `bge-m3` (Q-66, Q-67); detalle en [RAG-5](tasks/RAG-5.md).
+3. 2026-12-03 — RAG-6: leves de `gworld/canon.py` (espacios en encabezados, `_FENCE`, `# #`, `.md` sin mayúsculas) y `canon_digest` solo de `.md`; detector de escrituras con `ast` y excepciones acotadas por llamada; ids del ejemplo y de Tarkor fijados en tests, sin cambios.
+4. 2026-11-28 — Release `v0.2.0` publicada sobre `6c14104` (autorizada por la persona); test de Tarkor (`tests/test_tarkor_pack.py`) en verde, comprobado solo en local (Steam Deck) con `GW_WMF_DIR=../World-Maker-Fantasy` en `19f3f10d`: 518 hechos; en CI se salta.
+5. 2026-11-28 — MAP-6: `gworld/maps.py` salta rutas inválidas y burgos sin nombre, `parent` solo de regiones existentes, `_C_RIVER` fuera y `_MIN_RECORDS = 45` explicado; `code_of` comprueba el mensaje.
 
 ## Pendiente
 
