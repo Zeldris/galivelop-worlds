@@ -1,4 +1,4 @@
-<!-- galivelop-workflow v0.9.1 -->
+<!-- galivelop-workflow v0.10.1 -->
 # Bitácora (traspaso)
 
 > Léela entera al empezar cualquier sesión. Lo que no está subido no existe: commit + push en cada punto estable,
@@ -9,7 +9,7 @@
 | Campo | Valor |
 |---|---|
 | **Rama** | `claude/rag-3` (desde `ccr-8aaeec3a-h97oxt`, sesión de la nube parada según la persona el 2026-11-28) |
-| **Fase / tarea** | RAG-7 cerrada (tabla ampliada, Q-68 a Q-70: a, a, b): work 0,552 / 0,423, reserva 0,425 / 0,350; solo falla `lugar-acampar`, llevado a RAG-8. Antes: RAG-1 a RAG-6 hechos; 0.2.0 en `main` (PR #5). Presupuesto de compactaciones: 1 |
+| **Fase / tarea** | RAG-7 cerrada (tabla ampliada, Q-68 a Q-70: a, a, b): work 0,552 / 0,423, reserva 0,425 / 0,350; solo falla `lugar-acampar`, llevado a RAG-8. Antes: RAG-1 a RAG-6 hechos; 0.2.0 en `main` (PR #5); flujo 0.10.1 (PR #7) fusionado en la rama. Presupuesto de compactaciones: 1 |
 | **Último punto estable** | Revisión de bloque de RAG-6 (`Findings: 6`, `9fc00b3`); check en verde (440 tests, Tarkor en local) |
 | **Siguiente paso** | Llevar la 0.4 a `main` (Q-70: b) por las tres fases de `AGENTS.md`: revisión del diff desde la última revisión de bloque, `gw-opt-tokens` + retro presentadas a la persona, `reviewed.sh` y PR. Luego RAG-8. CHK-1 sigue esperando Q-58 |
 | **Check** | `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `python3 .claude/gw/scripts/tests-after-main.py`, `python3 -m unittest discover -s tests -t .`, `python3 .claude/gw/scripts/ci-local.py --validate`: verde (los tests ya van en el check) |
