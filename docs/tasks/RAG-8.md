@@ -57,9 +57,15 @@ Entender la diferencia de acierto entre gworld y WMF con el mismo modelo (Q-66: 
 
     Estricto con trozo 130 baja (0,539 / 0,411; con encabezado 0,528 / 0,402). Lo mejor, la forma de WMF, sube unos
     0,05: lejos de 0,815.
-  - Pendiente: la inserción por nombre propio (aproximación: nombres propios de los últimos encabezados, palabra en
-    mayúscula al menos 3 veces más que en minúscula; 275 hechos con clave, 136 casos work casan) y el corpus reducido
-    (indexar solo los hechos de la tabla, para separar el tamaño del canon). Script de experimentos:
+  - Inserción por nombre propio, aproximada: claves sacadas de los últimos encabezados (una palabra cuenta como nombre propio si
+    sale en mayúscula al menos 3 veces más que en minúscula; 275 hechos con clave, 136 casos work casan). Pone al
+    principio hasta 2 hechos cuyo nombre entero sale en la pregunta. Estricto sobre la línea base: 0,539 / 0,350,
+    reserva 0,450 / 0,331. Laxo y un hecho por puesto: 0,588 / 0,384, reserva 0,525 / 0,388. Con trozo 65 y
+    encabezado: 0,627 / 0,412, reserva 0,650 / 0,465. Baja el MRR en todos y el recall de work; sube el de la
+    reserva. No dice cuánto aporta la de WMF, que usa su propia lista de entidades; la aproximación cuela claves
+    como «enciclopedia».
+  - Pendiente: el corpus reducido (indexar solo los hechos de la tabla, para separar el tamaño del canon; opción
+    `--onlymapped` del script, sin medir). Script de experimentos:
     `$CLAUDE_JOB_DIR/tmp/exp.py` de la sesión (temporal; se rehace con lo descrito aquí si se pierde).
 
 ## Verification
