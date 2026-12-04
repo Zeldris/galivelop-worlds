@@ -43,7 +43,24 @@ Entender la diferencia de acierto entre gworld y WMF con el mismo modelo (Q-66: 
   - En los fallos dominan fragmentos «comodín»: «Otros personajes del presente…» sale 40 veces en 209 fallos,
     «Gorhorn…» 28, «Descripción» 24.
   - Con trozo 65 o 100, el trozo de «Keseg Sael» de la tabla queda partido entre dos fragmentos; con 130, cabe.
-  - Pendiente: trozo 130 y 65, con y sin último encabezado; la inserción por nombre propio.
+  - Trozo y encabezado. «Laxo» = acierto por hecho, sin exigir el `trozo` de la tabla (con 65 palabras el estricto
+    no se puede medir). Laxo, la línea base da 0,579 / 0,456, reserva 0,525 / 0,415 (el `trozo` cuesta 0,027 en work
+    y 0,100 en reserva). Laxo y un hecho por puesto:
+
+    | Variante | work recall / MRR | reserva recall / MRR |
+    |---|---|---|
+    | trozo 200 | 0,601 / 0,462 | 0,525 / 0,415 |
+    | trozo 130 | 0,620 / 0,475 | 0,550 / 0,375 |
+    | trozo 130 + último encabezado | 0,631 / 0,481 | 0,525 / 0,417 |
+    | trozo 65 | 0,601 / 0,465 | 0,600 / 0,454 |
+    | trozo 65 + último encabezado (como WMF) | 0,648 / 0,494 | 0,600 / 0,481 |
+
+    Estricto con trozo 130 baja (0,539 / 0,411; con encabezado 0,528 / 0,402). Lo mejor, la forma de WMF, sube unos
+    0,05: lejos de 0,815.
+  - Pendiente: la inserción por nombre propio (aproximación: nombres propios de los últimos encabezados, palabra en
+    mayúscula al menos 3 veces más que en minúscula; 275 hechos con clave, 136 casos work casan) y el corpus reducido
+    (indexar solo los hechos de la tabla, para separar el tamaño del canon). Script de experimentos:
+    `$CLAUDE_JOB_DIR/tmp/exp.py` de la sesión (temporal; se rehace con lo descrito aquí si se pierde).
 
 ## Verification
 

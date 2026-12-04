@@ -11,7 +11,7 @@
 | **Rama** | `claude/rag-3` (desde `ccr-8aaeec3a-h97oxt`, sesión de la nube parada según la persona el 2026-11-28) |
 | **Fase / tarea** | RAG-8 en curso: diagnóstico de la diferencia con WMF (paso 1 en la [ficha](tasks/RAG-8.md)). 0.4.0 en `main` (PR #8, `53798a0`). Sigue RAG-9 (leves de `gworld/retrieval.py`). Presupuesto de compactaciones: 1 |
 | **Último punto estable** | 0.4.0 en `main`; CI del PR #8 en verde sobre `ae166b7` |
-| **Siguiente paso** | RAG-8: medir trozo 130 y 65 (con y sin último encabezado) y la inserción por nombre propio; luego presentar causas y cambios a la persona. La etiqueta y la release `v0.4.0` sobre `53798a0` esperan a que la persona las pida. CHK-1 sigue esperando Q-58 |
+| **Siguiente paso** | RAG-8: medir la inserción por nombre propio y el corpus reducido (ver la ficha); luego presentar causas y cambios a la persona. La etiqueta y la release `v0.4.0` sobre `53798a0` esperan a que la persona las pida. CHK-1 sigue esperando Q-58 |
 | **Check** | `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `python3 .claude/gw/scripts/tests-after-main.py`, `python3 -m unittest discover -s tests -t .`, `python3 .claude/gw/scripts/ci-local.py --validate`: verde (los tests ya van en el check) |
 
 ## Para la próxima publicación
