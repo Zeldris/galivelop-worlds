@@ -425,3 +425,237 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: no; si se adelanta 0.4, el barrido de topology.py va dentro de 0.4
 - Answer: no
 - Answered: 2026-11-28
+
+## Q-48
+- Refs: RAG-3
+- Status: answered
+- Asked: 2026-11-28
+- Question: grun ya publicó el protocolo como grun.lock/1 (solo cambia el campo schema; /0 queda superado y su test lo rechaza). ¿a) implemento /1; b) /0 como dice la ADR?
+- Recommendation: a: grun.lock/1 (mismo flock y ruta; el registro escribe schema grun.lock/1) y se corrige ADR 0006 y el plan
+- Answer: a
+- Answered: 2026-11-28
+
+## Q-49
+- Refs: RAG-3
+- Status: answered
+- Asked: 2026-11-28
+- Question: WMF cambió su modelo de embeddings por defecto a bge-m3 (1024 dims); nomic-embed-text (768) queda en evals viejas. ¿Modelo por defecto: a) bge-m3; b) nomic-embed-text como dice la ADR?
+- Recommendation: a: bge-m3, que es el de WMF hoy (la ADR dice «el de WMF») y hace comparable RAG-5 con sus rag-casos; nomic-embed-text sigue valiendo pasándolo a mano
+- Answer: a
+- Answered: 2026-11-28
+
+## Q-50
+- Refs: RAG-3
+- Status: answered
+- Asked: 2026-11-28
+- Question: ¿Cómo toma gworld el candado? a) implementación propia con fcntl.flock (stdlib) según el protocolo; b) importar grun como extra opcional
+- Recommendation: a: candado propio con fcntl (stdlib) siguiendo el protocolo, sin depender de grun; fuera de POSIX, error claro
+- Answer: a
+- Answered: 2026-11-28
+
+## Q-51
+- Refs: RAG-4
+- Status: answered
+- Asked: 2026-11-29
+- Question: ¿Qué hace index(canon) con un índice ya hecho? a) lo rehace entero y lo sustituye de golpe (Store.replace atómico); b) añade o sustituye por id sin borrar los fragmentos que ya no están; c) incremental: solo embebe los fragmentos nuevos
+- Recommendation: a: index rehace el índice entero y lo cambia de golpe con un Store.replace (en SQLite, una transacción); así no quedan fragmentos de hechos borrados ni un índice a medias si falla, y reindexar con otro modelo es volver a indexar. Reutilizar vectores de fragmentos sin cambios queda para después
+- Answer: a
+- Answered: 2026-11-29
+
+## Q-52
+- Refs: RAG-4
+- Status: answered
+- Asked: 2026-11-29
+- Question: ¿Cómo se fija la versión del modelo frente a un ollama pull a mitad? a) meta leído antes y después de indexar, fallo si cambia; retrieve lo lee una vez; b) caché de version por instancia del Embedder; c) leer /api/tags bajo el candado en cada embed
+- Recommendation: a: leer embedder.meta antes y después de indexar y fallar si cambió; retrieve lo lee una vez y comprueba el índice antes de gastar GPU en la consulta. Queda una ventana pequeña (un ollama pull entre la lectura y el embed), apuntada como observación
+- Answer: a
+- Answered: 2026-11-29
+
+## Q-53
+- Refs: RAG-4
+- Status: answered
+- Asked: 2026-11-29
+- Question: ¿Qué leves de RAG-3 entran en RAG-4? a) reentrada del candado, search en transacción y ROLLBACK guardado; b) solo la reentrada del candado; c) todos los leves de RAG-3
+- Recommendation: a: entran la reentrada por hilo de machine_lock.hold, search en una transacción y el ROLLBACK solo con transacción activa en SqliteStore (son el camino de retrieve e index); los demás leves de RAG-3 siguen en pendientes
+- Answer: a
+- Answered: 2026-11-29
+
+## Q-54
+- Refs: RAG-5
+- Status: answered
+- Asked: 2026-11-29
+- Question: ¿Qué cuenta como acierto, si solo 2 de los 22 títulos esperados de rag-casos.jsonl (6 de 81 en rag-casos-b) casan con un encabezado del canon de docs/rpgtarkor? WMF compara títulos de loreChunks.ts, otro corpus. a) tabla de correspondencia título → fact_ids del canon, guardada en el repo; b) indexar el corpus de loreChunks de WMF tal cual (compara 1:1 con WMF, pero no mide nuestro canon); c) casos nuevos escritos sobre el canon
+- Recommendation: a: una tabla título de WMF → ids de hecho del canon, guardada en el repo; un script propone las parejas por encabezado y texto, y la persona revisa las dudosas. Así se mide el canon que Tarkor consumirá en W6. Los casos sin pareja quedan fuera y se cuentan aparte
+- Answer: a
+- Answered: 2026-11-29
+
+## Q-55
+- Refs: RAG-5
+- Status: answered
+- Asked: 2026-11-29
+- Question: ¿Con qué forma sale la medida? a) JSON con la forma de rag-eval --json de WMF, para gve record; b) un formato propio gworld.rageval/0 con su esquema; c) solo el resumen por pantalla
+- Recommendation: a: la misma forma que rag-eval --json de WMF (config con topK, trozo y modelo; casos con pregunta, esperados, devueltos y puesto), para que gve record --work/--reserve la lea sin cambios. Cada devuelto lleva su encabezado como titulo y el fact_id como campo extra
+- Answer: a
+- Answered: 2026-11-29
+
+## Q-56
+- Refs: RAG-5
+- Status: answered
+- Asked: 2026-11-29
+- Question: ¿Qué umbral decide RAG-5, si el GVE no tiene umbral absoluto? a) línea base propia en la primera pasada real, luego la regla de compare del GVE, y todos los casos con debe_pasar en el top 4; b) no quedar por debajo de WMF con bge-m3 (0,815/0,665 en work, 0,875 en reserva); c) umbral fijo de recall@4 ≥ 0,9
+- Recommendation: a: con otro corpus, los números de WMF no son comparables. La primera pasada real con bge-m3 fija la línea base de gworld (recall@4 y MRR por lote, apuntada en el registro); desde ahí se aplica la regla de compare del GVE (no bajar MRR ni recall@4 en work, ni MRR en reserva). Sale con 1 si un caso con debe_pasar no queda en el top 4, como rag-eval. Los 0,815/0,665 de WMF se apuntan solo como referencia
+- Answer: a
+- Answered: 2026-11-29
+
+## Q-57
+- Refs: RAG-5
+- Status: answered
+- Asked: 2026-11-29
+- Question: ¿De dónde se leen los casos y qué corre en CI? a) en su sitio, en WMF (wmf_dir()); lotes work y reserva como WMF; en CI, Embedder falso; la pasada real, pendiente de la persona; b) copiar los casos al repo como fixture; c) solo la pasada real, sin tests
+- Recommendation: a: los casos se leen en su sitio, en la carpeta de WMF (wmf_dir(), como PCK-7, sin copiar contenido CC BY-NC-SA). work = rag-casos + rag-casos-b y reserva aparte, como WMF. En CI, tests con Embedder falso y un canon de prueba; la pasada real con Ollama y bge-m3 queda pendiente de la persona en su equipo
+- Answer: a
+- Answered: 2026-11-29
+
+## Q-58
+- Refs: RAG-5
+- Status: answered
+- Asked: 2026-11-29
+- Question: ¿Se corrige el plan, que da el GVE por «sin acceso»? a) sí, con el motivo real del bloqueo de CHK-1 (no hay batería de contradicciones); b) no, se deja para CHK-1
+- Recommendation: a: sí. Corregir el plan (el GVE está en ../galivelop-evaluator) y apuntar que no tiene batería de contradicciones (narration.py solo mide cobertura de entidades, D19): CHK-1 sigue bloqueado por ese motivo, no por falta de acceso
+- Answer: a
+- Answered: 2026-11-29
+
+## Q-59
+- Refs: RAG-5
+- Status: answered
+- Asked: 2026-11-29
+- Question: ¿Cómo se revisa la propuesta de la tabla? Son 90 títulos: 7 seguros (encabezado igual), 48 con un candidato claro (≥ 30 puntos y el triple que el segundo) y 25 flojos (< 10 puntos). a) un subagente decide por el texto de cada fragmento y tú revisas los dudosos y una muestra; b) tú revisas los 83 no seguros; c) se aceptan los 7 seguros y los 48 claros, y los 25 flojos quedan sin pareja
+- Recommendation: a: un subagente sonnet compara el texto de cada fragmento de loreChunks.ts de WMF con el de sus candidatos del canon y deja cada título como pareja (una o varias ubicaciones), sin pareja (el canon no lo trae) o dudoso, con una línea de motivo. Tú revisas solo los dudosos y una muestra de 10 de los demás; lo que corrijas en la muestra dice si hay que mirar el resto
+- Answer: a
+- Answered: 2026-11-29
+
+## Q-60
+- Refs: RAG-5
+- Status: answered
+- Asked: 2026-11-29
+- Question: ¿Cómo se evita que un hecho grande compartido infle el acierto? 11 títulos apuntan al mismo hecho de npcs.md, que da 20 fragmentos: una consulta sobre un personaje acierta con un fragmento de cualquier otro. a) ubicaciones con «trozo» literal, que el devuelto tiene que contener, en los hechos compartidos; b) se deja así y se mira el acierto por tipo de caso en la pasada real; c) dejar sin pareja los títulos que caen en un hecho compartido
+- Recommendation: a: una ubicación puede llevar «trozo», un fragmento literal del texto del hecho; con él, un devuelto solo acierta si su texto lo contiene. Se usa en los hechos que comparten varios títulos y se trocean en muchos fragmentos (npcs.md: 11 títulos sobre 20 fragmentos; Orcos de razas.md: 4 sobre 16); un subagente rellena los trozos. Las demás ubicaciones siguen igual
+- Answer: a
+- Answered: 2026-12-03
+
+## Q-61
+- Refs: RAG-5
+- Status: answered
+- Asked: 2026-11-29
+- Question: ¿Qué se hace con el único dudoso de la tabla, «Relaciones entre facciones de Berig (posturas iniciales y conflicto abierto)»? a) sin pareja; b) pareja con sus dos candidatos de facciones-diplomacia.md
+- Recommendation: a: sin pareja. Queda fuera de la medida y se cuenta aparte: el canon solo trae el bando del conflicto, no la matriz de posturas, y con esos candidatos el caso premiaría hechos que no responden la pregunta
+- Answer: a
+- Answered: 2026-12-03
+
+## Q-62
+- Refs: RAG-5
+- Status: answered
+- Asked: 2026-12-03
+- Question: Dudoso 1, «Relaciones entre facciones de Berig»: a) sin pareja (fuera de la medida, contado aparte) o b) aceptar los dos candidatos de facciones-diplomacia.md como pareja?
+- Recommendation: a) sin pareja: el canon solo tiene el bando del conflicto, no la matriz de posturas; con esos candidatos el caso premiaría hechos que no responden
+- Answer: a
+- Answered: 2026-12-03
+
+## Q-63
+- Refs: RAG-5
+- Status: answered
+- Asked: 2026-12-03
+- Question: Muestra de 10 parejas al azar (semilla 59) en la hoja de revisión: ¿están bien (ok) o cuáles corriges?
+- Recommendation: ok, si al mirar las 10 parejas de la muestra (docs/records/rag-5-revision-tabla.md) ninguna está mal; si corriges 2 o más, reviso la tabla entera
+- Answer: ok
+- Answered: 2026-12-03
+
+## Q-64
+- Refs: RAG-5
+- Status: answered
+- Asked: 2026-12-03
+- Question: Parejas débiles: a) quitar la 2 y dejar la 1, b) dejar las dos, c) quitar las dos?
+- Recommendation: a) quitar la pareja 2 (Ciénaga Troncal: Lodo Negro, Holdo y tributo), que encaja a medias y sin trozo; dejar la 1 (tormenta magnética), que el trozo ya acota
+- Answer: a
+- Answered: 2026-12-03
+
+## Q-65
+- Refs: RAG-6
+- Status: answered
+- Asked: 2026-12-03
+- Question: ¿Qué leves entran en RAG-6? a) los 4: (1) espacios en los encabezados normalizados, que cambia ids si algún encabezado del canon tiene espacios dobles; (2) _FENCE sin comilla invertida en el info string y '# #' sin dar un encabezado '#'; (3) .md sin distinguir mayúsculas, y canon_digest hashea solo lo que da hechos; (4) el grep de escrituras de tests/test_canon.py sin falsos positivos con open() de lectura y viendo shutil.copy*, os.replace, unlink, touch y os.open; b) solo (2), (3) y (4), y (1) sigue como pendiente; c) otra selección (di los números)
+- Recommendation: a) entran los 4; el de los espacios solo si no cambia ningún id del mundo de ejemplo, de Tarkor ni de la tabla de RAG-5 (lo compruebo con un test antes de tocar nada)
+- Answer: a
+- Answered: 2026-12-03
+
+## Q-66
+- Refs: RAG-5
+- Status: answered
+- Asked: 2026-12-03
+- Question: Línea base de RAG-5 con bge-m3 (digest 79076464…, top 4, trozo 200): work n=466 recall@4 0,532 MRR 0,405 (6 sin pareja); reserva n=40 recall@4 0,425 MRR 0,350. Muy por debajo de la referencia de WMF (0,815 / 0,665; reserva 0,875). ¿a) apuntarla tal cual como línea base y cerrar RAG-5, o b) no cerrar y estudiar antes la diferencia?
+- Recommendation: a) se apunta tal cual como línea base de gworld (Q-56 lo fija así) y la diferencia con WMF se abre como tarea aparte; los 6 debe_pasar quedan apuntados como fallos conocidos
+- Answer: a
+- Answered: 2026-12-03
+
+## Q-67
+- Refs: RAG-5
+- Status: answered
+- Asked: 2026-12-03
+- Question: La orden sale con 1: 6 casos con debe_pasar quedan fuera del top 4 (lugar-acampar, p272-ulkha-maktor, su -compuesta y -en, a-hagar-kiugh-del-clan-helsig-amigo-de-gor-1 y su -en). ¿a) tarea nueva para estudiarlos (tabla o recuperación), o b) quitarles debe_pasar en gworld?
+- Recommendation: a) investigar primero los 6 debe_pasar en una tarea nueva (RAG-7), sin tocar la línea base; la orden sigue saliendo con 1 hasta entonces
+- Answer: a
+- Answered: 2026-12-03
+
+## Q-68
+- Refs: RAG-7
+- Status: answered
+- Asked: 2026-12-03
+- Question: Hagar (×2) y Maktor (×3) fallan porque la tabla solo admite una sección y los devueltos del top 4 también responden. Propuesta de parejas nuevas: «Hagar Kiugh, del Clan Helsig» → clanes-orcos.md > Clan Helsig (trozo «forjó una amistad real con un orco de la tribu») y personajes.md > 5. ORCOS — Gorhorn (trozo «con quien entabló amistad durante esos 3 meses»); «Clan Maktor — aniquilado dos veces» → clanes-orcos.md > Historia profunda > El primer golpe (sin trozo) y > Clan Serhu (trozo «aniquilaban lo que quedaba de los Maktor»). ¿a) añadirlas, b) añadir solo algunas (di cuáles), c) no tocar la tabla y llevar los 5 a RAG-8?
+- Recommendation: a) se amplía la tabla con trozo (acotado a lo que responde, no a la sección entera); con eso pasan los 5 casos y la línea base solo puede subir. La revisas tú antes de medir
+- Answer: a
+- Answered: 2026-12-03
+
+## Q-69
+- Refs: RAG-7
+- Status: answered
+- Asked: 2026-12-03
+- Question: lugar-acampar falla por recuperación: el texto de La Hondonada del Eco no contiene ni «Hondonada» ni «acampar» (solo el encabezado, que no se embebe). Embeber encabezados lo arregla pero no mejora el total (ruta entera: work 0,532 igual y reserva 0,425→0,400; solo el último: work 0,521 y rompe 3 debe_pasar). ¿a) dejarlo como fallo conocido y llevarlo a RAG-8, b) seguir probando variantes en RAG-7 (p. ej. encabezado solo en hechos cortos), c) otra?
+- Recommendation: a) acampar se queda como fallo conocido y pasa a RAG-8 junto con el troceo de npcs.md; RAG-7 se cierra con la orden saliendo con 1 solo por ese caso (cambia su criterio de aceptación)
+- Answer: a
+- Answered: 2026-12-03
+
+## Q-70
+- Refs: RAG-7
+- Status: answered
+- Asked: 2026-12-03
+- Question: ¿La 0.4 (W3 RAG) va a main a) antes de seguir con RAG-7, b) al cerrar RAG-7, o c) después de RAG-8?
+- Recommendation: b) la 0.4 va a main al cerrar RAG-7, antes de RAG-8: RAG-8 es una investigación abierta y no tiene por qué retener lo ya revisado
+- Answer: b
+- Answered: 2026-12-03
+
+## Q-71
+- Refs: RAG-7
+- Status: answered
+- Asked: 2026-12-04
+- Question: Retro de la 0.4 (docs/records/retro-2026-12-04-0-4-rag.md): a) aplicar 1 (regla de revisión en gw-selector.md) y 2 (notas de gw-opt-tokens), 3 y 4 al flujo y barrido RAG-9; b) otra selección; c) rechazar?
+- Recommendation: a: aplicar 1 y 2, mandar 3 y 4 al flujo y abrir RAG-9
+- Answer: a
+- Answered: 2026-12-04
+
+## Q-72
+- Refs: RAG-7
+- Status: answered
+- Asked: 2026-12-04
+- Question: ¿Con qué versión va la 0.4 a main? a) 0.4.0 con notas en docs/releases/v0.4.0.md; b) 0.3.0; c) sin subir versión (se queda 0.2.0)
+- Recommendation: a: 0.4.0 (sigue la numeración del plan; la 0.3 queda pendiente)
+- Answer: a
+- Answered: 2026-12-04
+
+## Q-73
+- Refs: RAG-7
+- Status: answered
+- Asked: 2026-12-04
+- Question: Hubo medidas con un modelo de IA local (bge-m3): a) lanzas /gw-opt-ai antes del PR; b) se sigue sin ella
+- Recommendation: b: seguir sin ella; la 0.4 solo cambió la tabla de evaluación desde la última medida
+- Answer: b
+- Answered: 2026-12-04

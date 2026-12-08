@@ -4,6 +4,7 @@ Se salta si no hay WMF: se localiza con GW_WMF_DIR o en ../World-Maker-Fantasy j
 Si GW_TARKOR_INDEX_OUT apunta a un archivo, se escribe ahí el índice para inspeccionarlo.
 """
 
+import hashlib
 import json
 import os
 import shutil
@@ -16,6 +17,8 @@ from gworld.canon import canon_index
 from gworld.pack import canon_digest, load_pack
 from tests.wmf import wmf_dir
 
+# RAG-6: número y sha256 de los ids de hecho de Tarkor, ordenados y unidos por "\n" (invariante 5).
+TARKOR_FACT_IDS = (518, "50a9935313d9440c022ee564c7c3d82d83820810529796def03bc37e203579db")
 
 
 def wmf_canon() -> Path | None:
@@ -66,6 +69,9 @@ class TarkorPackTest(unittest.TestCase):
         self.assertEqual(index, again)
         ids = [f["id"] for f in index["facts"]]
         self.assertEqual(len(set(ids)), len(ids))
+        sorted_ids = sorted(ids)
+        self.assertEqual((len(sorted_ids), hashlib.sha256("\n".join(sorted_ids).encode("utf-8")).hexdigest()),
+                         TARKOR_FACT_IDS)
         files = {f["file"] for f in index["facts"]}
         self.assertEqual(sorted(files), md_files)
         out = os.environ.get("GW_TARKOR_INDEX_OUT")

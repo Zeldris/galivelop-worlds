@@ -1,14 +1,19 @@
 """PCK-6: el mundo de ejemplo carga solo, y el núcleo no nombra términos de Tarkor (invariante 9)."""
 
+import hashlib
 import re
 import unittest
 from pathlib import Path
 
-from gworld.canon import canon_index
+from gworld.canon import canon_index, read_facts
 from gworld.pack import canon_digest, load_pack
 
 ROOT = Path(__file__).resolve().parent.parent
 EXAMPLE = ROOT / "examples" / "valle-brumas"
+
+# RAG-6: sha256 de los ids de hecho del canon de ejemplo, ordenados y unidos por "\n". Un cambio de
+# troceo o de normalización que cambie ids lo hace fallar (invariante 5).
+EXAMPLE_FACT_IDS = (7, "bddd929fe14664ee5ed05755442491365e950eb35b3da1bbb2aaf986cc1dd12d")
 
 # Lista única de términos de Tarkor (docs/ddd.md, invariante 9). No se escanea este archivo.
 TARKOR_TERMS = (
@@ -35,6 +40,10 @@ class ExampleWorldTest(unittest.TestCase):
         pack = load_pack(EXAMPLE)
         self.assertEqual(pack.ref.id, "valle-brumas")
         self.assertEqual(pack.ref.sha256, canon_digest(EXAMPLE / "canon"))
+
+    def test_ids_de_hecho_fijos(self):
+        ids = sorted(f.id for f in read_facts(EXAMPLE / "canon"))
+        self.assertEqual((len(ids), hashlib.sha256("\n".join(ids).encode("utf-8")).hexdigest()), EXAMPLE_FACT_IDS)
 
     def test_indice_con_ids_validos(self):
         index = canon_index(load_pack(EXAMPLE))

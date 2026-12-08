@@ -1,10 +1,10 @@
 """Lector del canon de solo lectura (PCK-5; ADR 0005, invariantes 4 y 5).
 
-Trocea cada ``.md`` del canon (recursivo, orden por ruta relativa POSIX en bytes UTF-8) en un ``Fact``
+Trocea cada ``.md`` del canon (la extensión sin distinguir mayúsculas) (recursivo, orden por ruta relativa POSIX en bytes UTF-8) en un ``Fact``
 por sección. No escribe nada: solo ``Path.read_bytes``.
 
 Troceo: encabezados ATX (``#`` a ``######``, hasta 3 espacios de sangría, ``#`` finales de cierre
-quitados). Se ignoran los de dentro de bloques cercados (``` o ~~~). Los de Setext no cuentan. El
+quitados; el texto del encabezado colapsa espacios y tabuladores). Se ignoran los de dentro de bloques cercados (``` o ~~~). Los de Setext no cuentan. El
 texto previo al primer encabezado es una sección con ``headings == []``. Cada sección lleva el texto
 hasta el siguiente encabezado de cualquier nivel, sin la línea del encabezado. Las secciones de texto
 vacío no dan ``Fact``.
@@ -33,12 +33,13 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from gworld.pack import PackError, WorldPack, canon_digest
+from gworld.pack import PackError, WorldPack, canon_digest, is_canon_file
 from gworld.schema import validate
 from gworld.schemas import load_schema
 
 _HEADING = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$")
-_FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+# Una cerca de comillas invertidas no lleva comilla invertida en el info string (CommonMark).
+_FENCE = re.compile(r"^ {0,3}(`{3,}(?=[^`]*$)|~{3,})")
 
 
 @dataclass(frozen=True)
@@ -101,7 +102,10 @@ def split_sections(source: str) -> list[tuple[tuple[str, ...], str]]:
             level = len(h.group(1))
             while stack and stack[-1][0] >= level:
                 stack.pop()
-            stack.append((level, (h.group(2) or "").strip()))
+            title = re.sub(r"[ \t]+", " ", (h.group(2) or "").strip())
+            if re.fullmatch(r"#+", title):  # «# #»: la secuencia de cierre se quita, queda vacío
+                title = ""
+            stack.append((level, title))
             continue
         buf.append(line)
     flush()
@@ -119,7 +123,7 @@ def _files(path: Path) -> list[tuple[str, Path]]:
     for dirpath, dirnames, filenames in os.walk(path, followlinks=False, onerror=onerror):
         for name in filenames:
             f = Path(dirpath, name)
-            if not name.endswith(".md") or not f.is_file():
+            if not is_canon_file(name) or not f.is_file():
                 continue
             if f.is_symlink() and base not in f.resolve().parents:
                 raise PackError("canon_outside", f"el archivo del canon {f} apunta fuera del canon")

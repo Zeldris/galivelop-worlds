@@ -62,14 +62,21 @@ def _read(f: Path) -> bytes:
         raise PackError("unreadable", f"no se puede leer {f}: {e}") from e
 
 
+def is_canon_file(name: str) -> bool:
+    """Si un archivo de un canon-directorio cuenta como canon: nombre acabado en ``.md`` sin distinguir mayúsculas."""
+    return name.lower().endswith(".md")
+
+
 def canon_digest(path: "str | os.PathLike") -> str:
     """Huella del canon, ``"sha256:<hex>"``.
 
-    Archivo: sha256 de sus bytes. Directorio: todos los archivos regulares bajo él (recursivo,
-    sin seguir symlinks a directorios), ordenados por ruta relativa POSIX en bytes UTF-8; por
-    cada uno se añade al hash ``ruta_relativa_utf8 + b"\\0" + sha256(contenido).digest()``.
+    Archivo: sha256 de sus bytes. Directorio: los archivos regulares bajo él (recursivo,
+    sin seguir symlinks a directorios) cuyo nombre acaba en ``.md`` sin distinguir mayúsculas
+    (``is_canon_file``, el mismo filtro que ``gworld.canon``), ordenados por ruta relativa
+    POSIX en bytes UTF-8; por cada uno se añade al hash ``ruta_relativa_utf8 + b"\\0" + sha256(contenido).digest()``.
     Determinista e independiente del SO. Un symlink a archivo que apunta fuera del directorio
-    del canon da ``PackError('canon_outside')``.
+    del canon da ``PackError('canon_outside')``; esa comprobación y la de archivos especiales
+    (``canon_special``) se aplican a todos los archivos, también a los que no son ``.md``.
     """
     p = Path(path)
     if p.is_file():
@@ -93,6 +100,8 @@ def canon_digest(path: "str | os.PathLike") -> str:
                 continue
             if f.is_symlink() and not _inside(f.resolve(), base):
                 raise PackError("canon_outside", f"el archivo del canon {f} apunta fuera del canon")
+            if not is_canon_file(name):
+                continue
             try:
                 rel = f.relative_to(p).as_posix().encode("utf-8")
             except UnicodeEncodeError as e:
