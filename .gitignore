@@ -7,6 +7,8 @@
 !.env.template
 .claude/settings.local.json
 *.gw-tmp
+__pycache__/
+.claude/worktrees/
 # python
 __pycache__/
 *.py[cod]

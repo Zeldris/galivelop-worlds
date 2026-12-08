@@ -102,6 +102,15 @@
             "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/gw/scripts/review-before-main.sh"
           }
         ]
+      },
+      {
+        "matcher": "^mcp__.*github.*__|^Bash$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/gw/scripts/review-before-main.sh"
+          }
+        ]
       }
     ],
     "Stop": [
