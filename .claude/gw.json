@@ -14,6 +14,9 @@
     },
     "ui": []
   },
+  "gvsd": {
+    "enabled": true
+  },
   "log": "docs/handoff.md",
   "logSize": 20000,
   "reviewTrivialLines": 30,
