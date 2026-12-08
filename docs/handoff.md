@@ -1,4 +1,4 @@
-<!-- galivelop-workflow v0.10.1 -->
+<!-- galivelop-workflow v0.10.2 -->
 # Bitácora (traspaso)
 
 > Léela entera al empezar cualquier sesión. Lo que no está subido no existe: commit + push en cada punto estable,
@@ -8,10 +8,11 @@
 
 | Campo | Valor |
 |---|---|
-| **Rama** | `claude/rag-3` (desde `ccr-8aaeec3a-h97oxt`, sesión de la nube parada según la persona el 2026-11-28) |
+| **Rama** | `claude/gw-update-0.10.1-pr` (flujo 0.10.2; la 0.4 de `claude/rag-3` ya está en `main`, PR #8) |
 | **Fase / tarea** | RAG-7 cerrada (tabla ampliada, Q-68 a Q-70: a, a, b): work 0,552 / 0,423, reserva 0,425 / 0,350; solo falla `lugar-acampar`, llevado a RAG-8. Antes: RAG-1 a RAG-6 hechos; 0.2.0 en `main` (PR #5); flujo 0.10.1 (PR #7) fusionado en la rama. Presupuesto de compactaciones: 1 |
 | **Último punto estable** | Fase 1 de la 0.4: revisión desde `9fc00b3` sin graves ni medios, 5 leves (4 a pendientes, la bitácora arreglada); check en verde (440 tests) y CI de `0422dfe` en verde |
-| **Siguiente paso** | Llevar la 0.4 a `main` (Q-70: b) retro y versión decididas (Q-71 a Q-73: a, a, b) y aplicadas; fase 3 hecha con PR de `claude/rag-3` a `main`; falta que la persona confirme la fusión (con el CI en verde). Tras fusionar: etiqueta y release `v0.4.0` si la persona lo pide. Notas en `docs/releases/v0.4.0.md`. Luego RAG-8. CHK-1 sigue esperando Q-58 |
+| **Siguiente paso** | Fusionar el PR de la actualización 0.10.2 con el CI en verde. Después, RAG-8; etiqueta y release `v0.4.0` si la persona lo pide. CHK-1 sigue esperando Q-58 |
+| **Actualización del flujo (rama `claude/gw-update-0.10.1-pr`)** | 0.10.2 aplicada; fases 1-2 hechas (retro decidida: propuesta 2 aplicada, resto sin cambios); fase 3 y PR a `main` con confirmación de la persona (Q-74: sí). |
 | **Check** | `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `python3 .claude/gw/scripts/tests-after-main.py`, `python3 -m unittest discover -s tests -t .`, `python3 .claude/gw/scripts/ci-local.py --validate`: verde (los tests ya van en el check) |
 
 ## Para la próxima publicación
