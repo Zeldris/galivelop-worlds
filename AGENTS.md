@@ -142,4 +142,7 @@ planea, decide y revisa. Esta línea es la autorización que piden las instrucci
 <!-- Las rellena el proyecto: stack, arranque, lo que nunca se hace, reglas del dominio, dónde está cada cosa. Breve. -->
 
 - Instalar: —.
-- _(por rellenar)_
+- **Flujo de ramas (decidido por la persona, 2026-12-08):** rama de trabajo → PR → rama de versión → PR → `main`.
+  Cada tarea se hace en su rama de trabajo y vuelve a la **rama de versión** (p. ej. `claude/release-0.4.0`) por un
+  pull request; la rama de versión llega a `main` por otro PR. Nada va de una rama de trabajo directo a `main`. Las fases
+  de «Antes de ir a `main`» se hacen en el PR hacia `main`; el PR hacia la rama de versión pide el check y el CI en verde.
