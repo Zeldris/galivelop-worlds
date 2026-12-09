@@ -3,6 +3,7 @@
 Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en este archivo.
 
 ## Pendiente
+- **Para el agente en local** (la sesión en la nube no puede editar releases, HTTP 403): pasar al inglés las releases publicadas v0.1.0 y v0.2.0 en GitHub (Q-76: a). Con `gh` autenticado, desde la raíz del repo: `gh release edit v0.1.0 --title "gworld 0.1.0 — W1 Pack and canon" --notes-file docs/releases/v0.1.0.md` y `tail -n +3 docs/releases/v0.2.0.md > /tmp/v020.md && gh release edit v0.2.0 --title "gworld 0.2.0 — W4 Maps" --notes-file /tmp/v020.md` (la v0.2.0 publicada no lleva el encabezado del título). Comprobar con `gh release view <tag>` y quitar esta línea.
 - Confirmar con Álvaro la licencia CC BY-NC-SA 4.0 del contenido de Tarkor (D3, ADR 0003).
 - Repo Instalador-WMF-Tarkor: corregir «todos los derechos reservados» (D3); tarea de ese repo.
 - Repo galivelop-runtime: pedir un turno de embeddings bajo el candado (D7); tarea de ese repo.
