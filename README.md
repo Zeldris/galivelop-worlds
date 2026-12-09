@@ -1,8 +1,12 @@
 # galivelop-worlds
-Kit para hacer mundos de ficción vivos con IA local: motor de mundo por turnos, generador de mapas por semilla, RAG
-del lore y comprobador de canon. En diseño (ver `docs/handoff.md`).
 
-## Licencia
+A kit for building living fiction worlds with local AI: a turn-based world engine, a seeded map generator, RAG over
+the lore and a canon checker. The Python package is `gworld`: standard library only, Python 3.10 or later.
 
-El código va bajo licencia MIT ([LICENSE](LICENSE)). Cada paquete de mundo declara su propia licencia, y el kit no la
-mezcla con la MIT.
+Status: in development. Released so far: 0.1 (world packs and canon), 0.2 (maps) and 0.4 (RAG). Contracts are
+versioned `/0` and may change before 1.0.
+
+## License
+
+The code is under the MIT license ([LICENSE](LICENSE)). Each world pack declares its own license, and the kit does not
+mix it with the MIT one.
