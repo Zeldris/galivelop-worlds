@@ -8,24 +8,23 @@
 
 | Campo | Valor |
 |---|---|
-| **Rama** | `claude/gw-update-0.10.1-pr` (flujo 0.10.2; la 0.4 de `claude/rag-3` ya está en `main`, PR #8) |
-| **Fase / tarea** | RAG-7 cerrada (tabla ampliada, Q-68 a Q-70: a, a, b): work 0,552 / 0,423, reserva 0,425 / 0,350; solo falla `lugar-acampar`, llevado a RAG-8. Antes: RAG-1 a RAG-6 hechos; 0.2.0 en `main` (PR #5); flujo 0.10.1 (PR #7) fusionado en la rama. Presupuesto de compactaciones: 1 |
-| **Último punto estable** | Fase 1 de la 0.4: revisión desde `9fc00b3` sin graves ni medios, 5 leves (4 a pendientes, la bitácora arreglada); check en verde (440 tests) y CI de `0422dfe` en verde |
-| **Siguiente paso** | Fusionar el PR de la actualización 0.10.2 con el CI en verde. Después, RAG-8; etiqueta y release `v0.4.0` si la persona lo pide. CHK-1 sigue esperando Q-58 |
-| **Actualización del flujo (rama `claude/gw-update-0.10.1-pr`)** | 0.10.2 aplicada; fases 1-2 hechas (retro decidida: propuesta 2 aplicada, resto sin cambios); fase 3 y PR a `main` con confirmación de la persona (Q-74: sí). |
+| **Rama** | `claude/rag-3` (desde `ccr-8aaeec3a-h97oxt`, sesión de la nube parada según la persona el 2026-11-28) |
+| **Fase / tarea** | RAG-8 en pausa por la persona (paso 1 en la [ficha](tasks/RAG-8.md)). 0.4.0 en `main` y publicada. Lo público en inglés, a `main` por el PR desde `claude/release-0.4.0`. Sigue RAG-9 (leves de `gworld/retrieval.py`). Presupuesto de compactaciones: 1 |
+| **Último punto estable** | CI en verde en `claude/rag-3` (`84d1b27`) |
+| **Siguiente paso** | Flujo de ramas (AGENTS.md, «Reglas del proyecto»): rama de trabajo → PR → rama de versión (`claude/release-0.4.0`) → PR → `main`. Cuando la persona lo pida, RAG-8: medir el corpus reducido (el modo automático denegó arrancar Ollama: pedir permiso antes). CHK-1 sigue esperando Q-58 |
 | **Check** | `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `python3 .claude/gw/scripts/tests-after-main.py`, `python3 -m unittest discover -s tests -t .`, `python3 .claude/gw/scripts/ci-local.py --validate`: verde (los tests ya van en el check) |
 
 ## Para la próxima publicación
 
-- 0.4.0 (W3 RAG), RAG-1 a RAG-7: troceo del canon, `Store` SQLite y `Embedder` Ollama con `grun.lock/1`, `index`/`retrieve`, evaluación con umbral y línea base con `bge-m3`, y leves de `gworld/canon.py`. RAG-8 queda abierta.
+_(nada todavía)_
 
 ## Hecho (5 últimas)
 
-1. 2026-12-03 — RAG-7: 4 ubicaciones nuevas en `tools/rag_mapa_tarkor.json` (Hagar y Maktor); work 0,532 → 0,552, reserva igual; `lugar-acampar` y el troceo de `npcs.md` pasan a RAG-8.
-2. 2026-12-03 — RAG-5: primera pasada real y línea base con `bge-m3` (Q-66, Q-67); detalle en [RAG-5](tasks/RAG-5.md).
-3. 2026-12-03 — RAG-6: leves de `gworld/canon.py` (espacios en encabezados, `_FENCE`, `# #`, `.md` sin mayúsculas) y `canon_digest` solo de `.md`; detector de escrituras con `ast` y excepciones acotadas por llamada; ids del ejemplo y de Tarkor fijados en tests, sin cambios.
-4. 2026-11-28 — Release `v0.2.0` publicada sobre `6c14104` (autorizada por la persona); test de Tarkor (`tests/test_tarkor_pack.py`) en verde, comprobado solo en local (Steam Deck) con `GW_WMF_DIR=../World-Maker-Fantasy` en `19f3f10d`: 518 hechos; en CI se salta.
-5. 2026-11-28 — MAP-6: `gworld/maps.py` salta rutas inválidas y burgos sin nombre, `parent` solo de regiones existentes, `_C_RIVER` fuera y `_MIN_RECORDS = 45` explicado; `code_of` comprueba el mensaje.
+1. 2026-12-10 — Etiqueta y release `v0.4.0` publicadas en GitHub sobre `53798a0` (autorizadas por la persona), con las notas en inglés.
+2. 2026-12-10 — Lo público en inglés completo (Q-74 a Q-76): releases `v0.1.0` y `v0.2.0` traducidas en GitHub (README y notas ya en `claude/release-0.4.0`, PR #11); `main` y la rama de versión fusionadas en `claude/rag-3`.
+3. 2026-12-04 — 0.4.0 publicada en `main` (PR #8, `53798a0`): W3 RAG, notas en `docs/releases/v0.4.0.md`; retro aplicada (Q-71) y RAG-9 abierta.
+4. 2026-12-03 — RAG-7: 4 ubicaciones nuevas en `tools/rag_mapa_tarkor.json` (Hagar y Maktor); work 0,532 → 0,552, reserva igual; `lugar-acampar` y el troceo de `npcs.md` pasan a RAG-8.
+5. 2026-12-03 — RAG-5: primera pasada real y línea base con `bge-m3` (Q-66, Q-67); detalle en [RAG-5](tasks/RAG-5.md).
 
 ## Pendiente
 
