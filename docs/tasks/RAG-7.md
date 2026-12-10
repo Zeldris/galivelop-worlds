@@ -4,7 +4,7 @@ Related: RAG-5
 
 ## Goal
 
-Saber por qué 6 casos con `debe_pasar` de WMF quedan fuera del top 4 de `retrieve` sobre el canon de Tarkor (`lugar-acampar`, `p272-ulkha-maktor`, `p272-ulkha-maktor-compuesta`, `p272-ulkha-maktor-en`, `a-hagar-kiugh-del-clan-helsig-amigo-de-gor-1` y su `-en`) y arreglarlo, para que `python3 -m tools.rag_eval` salga con 0. Decidido en Q-67: a. Baseline de RAG-5 (2026-12-03, `bge-m3` digest `7907646426070047…`, top 4, trozo 200): work n=466 recall@4 0,532 MRR 0,405; reserva n=40 recall@4 0,425 MRR 0,350. Referencia de WMF: work 0,815 / 0,665, reserva 0,875.
+Saber por qué 6 casos con `debe_pasar` de WMF quedan fuera del top 4 de `retrieve` sobre el canon de Tarkor (`lugar-acampar`, `p272-ulkha-maktor`, `p272-ulkha-maktor-compuesta`, `p272-ulkha-maktor-en`, `a-hagar-kiugh-del-clan-helsig-amigo-de-gor-1` y su `-en`) y arreglarlo, para que `python3 -m tools.rag_eval` salga con 0. Decidido en Q-67: a. Baseline de RAG-5 (2026-12-03, `bge-m3` digest `7907646426070047…`, top 4, trozo 200): work n=466 recall@4 0,532 MRR 0,405; reserva n=40 recall@4 0,425 MRR 0,350. Referencia de WMF: work 0,815 / 0,665, reserva 0,875 / 0,662 (fuente en [RAG-8](RAG-8.md)).
 
 ## Scope
 
