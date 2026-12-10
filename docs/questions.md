@@ -659,3 +659,30 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: b: seguir sin ella; la 0.4 solo cambió la tabla de evaluación desde la última medida
 - Answer: b
 - Answered: 2026-12-04
+
+## Q-74
+- Refs:
+- Status: answered
+- Asked: 2026-12-09
+- Question: Lo público (README, pyproject, notas de release): a) solo inglés; b) inglés primero y una copia en español (README.es.md)
+- Recommendation: a: solo inglés; la documentación interna (bitácora, plan, ADR, tareas) sigue en español
+- Answer: a
+- Answered: 2026-12-09
+
+## Q-75
+- Refs:
+- Status: answered
+- Asked: 2026-12-09
+- Question: Títulos y descripciones de PR, y mensajes de commit: a) PR en inglés, commits en español; b) PR y commits en inglés; c) todo sigue en español
+- Recommendation: a: los PR y las releases nuevas en inglés; los commits siguen en español, como la bitácora
+- Answer: a
+- Answered: 2026-12-09
+
+## Q-76
+- Refs:
+- Status: answered
+- Asked: 2026-12-09
+- Question: Releases ya publicadas (v0.1.0, v0.2.0): a) traducir su título y sus notas en GitHub; b) dejarlas como están y solo las nuevas en inglés
+- Recommendation: a: sí, traducir títulos y notas de v0.1.0 y v0.2.0 en GitHub
+- Answer: a
+- Answered: 2026-12-09
