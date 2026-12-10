@@ -9,9 +9,9 @@
 | Campo | Valor |
 |---|---|
 | **Rama** | `claude/rag-3` (desde `ccr-8aaeec3a-h97oxt`, sesión de la nube parada según la persona el 2026-11-28) |
-| **Fase / tarea** | RAG-8 en curso: diagnóstico de la diferencia con WMF (paso 1 en la [ficha](tasks/RAG-8.md)). 0.4.0 en `main` (PR #8, `53798a0`). Sigue RAG-9 (leves de `gworld/retrieval.py`). Presupuesto de compactaciones: 1 |
-| **Último punto estable** | 0.4.0 en `main`; CI del PR #8 en verde sobre `ae166b7` |
-| **Siguiente paso** | Flujo de ramas (AGENTS.md, «Reglas del proyecto»): rama de trabajo → PR → rama de versión (`claude/release-0.4.0`) → PR → `main`. RAG-8: medir el corpus reducido (ver la ficha); luego presentar a la persona las causas y los cambios posibles (trozo 65 + encabezado + un hecho por puesto es lo mejor medido). CHK-1 sigue esperando Q-58 |
+| **Fase / tarea** | RAG-8 en pausa por la persona (paso 1 en la [ficha](tasks/RAG-8.md)). 0.4.0 en `main` y publicada. Lo público en inglés, a `main` por el PR desde `claude/release-0.4.0`. Sigue RAG-9 (leves de `gworld/retrieval.py`). Presupuesto de compactaciones: 1 |
+| **Último punto estable** | CI en verde en `claude/rag-3` (`84d1b27`) |
+| **Siguiente paso** | Flujo de ramas (AGENTS.md, «Reglas del proyecto»): rama de trabajo → PR → rama de versión (`claude/release-0.4.0`) → PR → `main`. Cuando la persona lo pida, RAG-8: medir el corpus reducido (el modo automático denegó arrancar Ollama: pedir permiso antes). CHK-1 sigue esperando Q-58 |
 | **Check** | `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `python3 .claude/gw/scripts/tests-after-main.py`, `python3 -m unittest discover -s tests -t .`, `python3 .claude/gw/scripts/ci-local.py --validate`: verde (los tests ya van en el check) |
 
 ## Para la próxima publicación

@@ -146,3 +146,5 @@ planea, decide y revisa. Esta línea es la autorización que piden las instrucci
   Cada tarea se hace en su rama de trabajo y vuelve a la **rama de versión** (p. ej. `claude/release-0.4.0`) por un
   pull request; la rama de versión llega a `main` por otro PR. Nada va de una rama de trabajo directo a `main`. Las fases
   de «Antes de ir a `main`» se hacen en el PR hacia `main`; el PR hacia la rama de versión pide el check y el CI en verde.
+- **Al empezar la sesión**, lee también la bitácora y los pendientes de la rama de versión
+  (`git show origin/<rama de versión>:docs/handoff.md`): puede llevar encargos que tu rama no tiene.
